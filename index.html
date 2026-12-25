@@ -295,6 +295,18 @@ const CULTURE = [
   "Institutions et textes",
   "La profession en chiffres"
 ];
+// rubriques de l'accueil : culture générale, puis les six sections du programme (arrêté du 30 avril 2012, annexe)
+const SECTIONS = [
+  {id: 'culture', name: 'Culture générale', nums: 'Thèmes 0-1 à 0-4', themes: CULTURE},
+  ...[
+    ['Les règles déontologiques', 1, 8],
+    ['Organisation professionnelle', 9, 10],
+    ['Exercice professionnel', 11, 22],
+    ["Les modes et structures juridiques d'exercice de la profession", 23, 27],
+    ['Les honoraires, la comptabilité et la fiscalité', 28, 31],
+    ['La responsabilité civile professionnelle', 32, 34]
+  ].map(([name, a, b], i) => ({id: 'section' + (i + 1), name, nums: `Thèmes ${a} ${b - a > 1 ? 'à' : 'et'} ${b}`, themes: PROGRAMME.slice(a - 1, b)}))
+];
 // numéro du thème, ou -1 s'il n'est pas dans la liste
 const themeNum = t => t === THEME0 ? 0 : (PROGRAMME.indexOf(t) + 1 || -1);
 const themeKey = t => { const c = CULTURE.indexOf(t); if (c >= 0) return (c + 1) / 10; const n = themeNum(t); return n < 0 ? 999 : n; };
@@ -437,8 +449,8 @@ const after = {};
 
 /* ---------- accueil : choix du thème ---------- */
 const MAJ = '25 décembre 2026'; // remplacée à chaque publication
-let cultureOpen = false; // garde la rubrique ouverte au retour d’un QCM
-after.home = () => { $('culture')?.addEventListener('toggle', e => { cultureOpen = e.target.open; }); };
+const openGroups = new Set(); // garde les rubriques ouvertes au retour d’un QCM
+after.home = () => { for (const d of document.querySelectorAll('.tgroup')) d.addEventListener('toggle', () => { d.open ? openGroups.add(d.id) : openGroups.delete(d.id); }); };
 function vHome() {
   const n = db.questions.length;
   if (!n) return `<div class="empty"><h2>Aucune question pour l\u2019instant</h2><p>Importez une liste de questions ou ajoutez-les une par une, puis revenez ici pour réviser.</p><button class="btn main" data-go="import">Importer des questions</button></div>`;
@@ -449,7 +461,9 @@ function vHome() {
       <span class="tm">${plural(c, 'question')}</span>
     </button></li>`;
   };
-  const list = themes(true), cult = list.filter(([t]) => CULTURE.includes(t));
+  const count = new Map(themes(true)), known = new Set(SECTIONS.flatMap(x => x.themes));
+  const group = x => `<li><details class="tgroup" id="${x.id}"${openGroups.has(x.id) ? ' open' : ''}><summary><span><span class="tn">${esc(x.name)}</span><span class="tm">${x.nums} · ${plural(x.themes.reduce((k, t) => k + (count.get(t) || 0), 0), 'question')}</span></span></summary>
+      <ul>${x.themes.map(t => card(t, count.get(t) || 0, tlabel(t))).join('')}</ul></details></li>`;
   return `
   <section class="intro">
     <h1>QCM</h1>
@@ -458,9 +472,8 @@ function vHome() {
   <ul class="themes">
     ${n > MINI ? `<li><button class="theme all mini" data-act="mini"><span class="tn">Tous les thèmes (${MINI} questions)</span></button></li>` : ''}
     <li><button class="theme all" data-theme=""><span class="tn">Tous les thèmes (toutes les questions)</span></button></li>
-    <li><details class="tgroup" id="culture"${cultureOpen ? ' open' : ''}><summary><span><span class="tn">0. Culture générale</span><span class="tm">${plural(cult.reduce((s, [, c]) => s + c, 0), 'question')} en ${cult.length} thèmes</span></span></summary>
-      <ul>${cult.map(([t, c]) => card(t, c, tlabel(t))).join('')}</ul></details></li>
-    ${list.filter(([t]) => !CULTURE.includes(t)).map(([t, c]) => card(t, c, tlabel(t))).join('')}
+    ${SECTIONS.map(group).join('')}
+    ${[...count].filter(([t]) => !known.has(t)).map(([t, c]) => card(t, c, tlabel(t))).join('')}
   </ul>`;
 }
 
