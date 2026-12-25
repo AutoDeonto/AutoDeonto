@@ -154,7 +154,7 @@
    "Oui, mais seulement si l'accusé a formé un pourvoi contre l'arrêt"
   ],
   "bonne_reponse": "B",
-  "explication": "Il incombe au juge saisi des poursuites « de se prononcer sur la régularité de la décision du président de la cour d'assises » et, « par suite, de porter une appréciation sur ces motifs ».",
+  "explication": "Il incombe au juge saisi des poursuites « de se prononcer lui-même, sur la régularité de la décision du président de la cour d'assises », et donc d'apprécier les motifs invoqués par l'avocat.",
   "source_type": "Jurisprudence",
   "source_ref": "Cass. 1re civ., 12 juin 2024, n° 22-11.010",
   "source_lien": "https://www.courdecassation.fr/decision/66693a3c532c0d0008221b13"
@@ -172,8 +172,8 @@
   "bonne_reponse": "B",
   "explication": "L'avocat peut critiquer le fonctionnement de la justice ou un magistrat, mais cette liberté « ne s'étend pas aux propos violents qui, exprimant une animosité dirigée personnellement contre le magistrat concerné », le mettent en cause « dans son intégrité morale ».",
   "source_type": "Jurisprudence",
-  "source_ref": "Cass. 1re civ., 17 octobre 2012, n° 11-30.193",
-  "source_lien": "https://www.courdecassation.fr/decision/6137284bcd5801467743064f"
+  "source_ref": "Cass. 1re civ., 4 mai 2012, n° 11-30.193",
+  "source_lien": "https://www.courdecassation.fr/decision/60796f299ba5988459c49c70"
  },
  {
   "id": "lot1-12",
@@ -234,7 +234,7 @@
    "Non, un avocat ne peut jamais accepter un dossier hors de sa spécialité"
   ],
   "bonne_reponse": "B",
-  "explication": "L'avocat n'accepte pas une affaire pour laquelle il n'a pas la compétence nécessaire, « à moins de coopérer avec un avocat ayant cette compétence », ni une affaire dont il ne peut s'occuper promptement.",
+  "explication": "Cette règle vient du code européen, intégré au RIN, qui vise les activités transfrontalières. L'avocat n'accepte pas une affaire pour laquelle il n'a pas la compétence nécessaire, « à moins de coopérer avec un avocat ayant cette compétence », ni une affaire dont il ne peut s'occuper promptement.",
   "source_type": "RIN",
   "source_ref": "Art. 21.3.1",
   "source_lien": "https://cnb.avocat.fr/rin/code-de-deontologie-des-avocats-europeens#article21.3"
@@ -538,7 +538,7 @@
    "Non, mais elle ne peut toujours pas être produite en justice"
   ],
   "bonne_reponse": "B",
-  "explication": "« N'est pas couverte par le secret professionnel une lettre adressée à un avocat par son client dès lors que c'est ce dernier qui l'a rendue publique. » Le secret lie l'avocat, pas le client.",
+  "explication": "Selon la Cour, « l'auteur de cette lettre, qui n'était pas tenu au secret professionnel, en la rendant lui-même publique, lui avait ôté son caractère confidentiel ». Le secret lie l'avocat, pas le client.",
   "source_type": "Jurisprudence",
   "source_ref": "Cass. 1re civ., 4 avril 2006, n° 04-20.735",
   "source_lien": "https://www.courdecassation.fr/decision/60794d4a9ba5988459c48715"
@@ -554,7 +554,7 @@
    "Non, sauf si le bâtonnier en autorise la production"
   ],
   "bonne_reponse": "B",
-  "explication": "La lettre de l'avocat à son client reste confidentielle, « peu important que son auteur, qui ne pouvait en autoriser la divulgation, ait pris l'initiative de la communiquer » à l'expert-comptable.",
+  "explication": "La lettre de l'avocat à son client reste confidentielle, « peu important que la lettre ait été communiquée, pour information, à l'expert-comptable à l'initiative de son auteur qui ne pouvait en autoriser la divulgation ».",
   "source_type": "Jurisprudence",
   "source_ref": "Cass. 1re civ., 14 janvier 2010, n° 08-21.854",
   "source_lien": "https://www.courdecassation.fr/decision/60795cfa9ba5988459c4954b"
@@ -1098,7 +1098,7 @@
    "Oui, c'est un pouvoir propre lié à la discipline du barreau"
   ],
   "bonne_reponse": "C",
-  "explication": "« L'article 17 de la loi du 31 décembre 1971 ne confère pas au bâtonnier le pouvoir de donner injonction à l'avocat de se dessaisir d'un dossier. » Mais le conflit d'intérêts lui-même reste une faute qui peut être poursuivie.",
+  "explication": "À propos de l'article 17 de la loi de 1971, la Cour juge qu'« aucune disposition de ce texte ne confère au bâtonnier le pouvoir de donner injonction à un avocat de se dessaisir d'un dossier ». Mais le conflit d'intérêts lui-même reste une faute qui peut être poursuivie.",
   "source_type": "Jurisprudence",
   "source_ref": "Cass. 1re civ., 28 avril 1998, n° 95-22.242",
   "source_lien": "https://www.courdecassation.fr/decision/60794ccc9ba5988459c4713c"
@@ -1114,7 +1114,7 @@
    "Oui, devant la cour d'appel, dans le mois de la notification de l'avis"
   ],
   "bonne_reponse": "B",
-  "explication": "L'avis « ne présente aucun caractère contraignant, son destinataire n'étant pas tenu de le suivre » : ce n'est pas une décision faisant grief.",
+  "explication": "L'avis « ne présentait aucun caractère contraignant, son destinataire n'étant pas tenu de le suivre » : ce n'est pas une décision faisant grief.",
   "source_type": "Jurisprudence",
   "source_ref": "Cass. 1re civ., 3 mai 2018, n° 17-17.717",
   "source_lien": "https://www.courdecassation.fr/decision/5fca92179f7b5f85f85e5139"
@@ -1956,9 +1956,9 @@
   "theme": 31,
   "question": "Avec l'accord de son client, un avocat dépose des fonds clients sur son compte professionnel au lieu de la CARPA. Que risque-t-il ?",
   "choix": [
-   "Rien, l'accord du client régularise le dépôt",
-   "Une simple régularisation demandée par la CARPA",
-   "Une sanction disciplinaire seulement",
+   "Rien, l'accord du client couvre le dépôt s'il est donné par écrit",
+   "Une simple demande de régularisation de la CARPA, sans autre suite",
+   "Une sanction disciplinaire seulement, faute de plainte du client",
    "Une sanction disciplinaire et une condamnation pour abus de confiance"
   ],
   "bonne_reponse": "D",
@@ -2217,7 +2217,7 @@
    "Oui, mais seulement si elle a été payée pour cela"
   ],
   "bonne_reponse": "B",
-  "explication": "« L'habitude n'est pas un élément constitutif du délit prévu et réprimé par les articles 4 et 72. » Cet arrêt de 2013 revient sur la solution inverse de 2008. Pour la consultation illégale (art. 54), au contraire, la loi exige une activité habituelle et rémunérée.",
+  "explication": "« L'habitude n'est pas un élément constitutif du délit prévu et réprimé par les articles 4 et 72. » Cet arrêt de 2013 revient sur la solution inverse de 2008 (Cass. crim., 21 octobre 2008, n° 08-82.436). Pour la consultation illégale (art. 54), au contraire, la loi exige une activité habituelle et rémunérée.",
   "source_type": "Jurisprudence",
   "source_ref": "Cass. crim., 5 février 2013, n° 12-81.155",
   "source_lien": "https://www.legifrance.gouv.fr/juri/id/JURITEXT000027050832",
@@ -2825,7 +2825,7 @@
    "Oui, le silence gardé pendant deux mois vaut approbation de la publicité"
   ],
   "bonne_reponse": "A",
-  "explication": "Le CNB le rappelle dans son guide. Dans l'affaire « avocat-divorce.com », la sanction a été maintenue alors que l'ordre, informé de la création du site, n'avait fait aucune remarque (Cass. 1re civ., 4 mai 2012, n° 11-11.180).",
+  "explication": "Le CNB le rappelle dans son guide. Dans l'affaire « avocat-divorce.com », l'avocate a été sanctionnée alors que l'ordre, informé de la création du site, n'avait fait aucune remarque. Ce silence a seulement pesé sur la peine, réduite à un blâme (Cass. 1re civ., 4 mai 2012, n° 11-11.180).",
   "source_type": "Autre",
   "source_ref": "Guide du CNB sur la communication (2023), fiche n° 7",
   "source_lien": "https://cnb.avocat.fr/medias/cnb-vademecum-communication-des-avocats-2023-68f7815619c912.87094910.pdf",
@@ -3385,7 +3385,7 @@
    "Non, une SCI n'étant pas une société d'avocats"
   ],
   "bonne_reponse": "B",
-  "explication": "L'article 1844-7, 5° du code civil, qui parle du « tribunal », « n'exclut la compétence du bâtonnier pour prononcer la dissolution d'une société civile » : la SCI servait à leur activité.",
+  "explication": "L'article 1844-7, 5° du code civil parle du « tribunal », mais il n'exclut pas la compétence du bâtonnier : la SCI servait à leur activité professionnelle.",
   "source_type": "Jurisprudence",
   "source_ref": "Cass. 1re civ., 6 décembre 2023, n° 22-19.372",
   "source_lien": "https://www.courdecassation.fr/decision/65701d26604055831871b02b",
@@ -3417,7 +3417,7 @@
    "Quatre mois, prolongeables une fois de quatre mois"
   ],
   "bonne_reponse": "D",
-  "explication": "Le délai court de la saisine ; la prolongation doit être motivée et justifiée par « la nature ou la complexité du différend ». Le texte écrit maladroitement que le délai « peut être porté à quatre mois » ; le CNB le lit comme une prolongation de quatre mois. Passé ce délai, chaque partie peut saisir la cour d'appel dans le mois.",
+  "explication": "Le délai court de la saisine ; la prolongation doit être motivée et justifiée par « la nature ou la complexité du différend ». Le texte écrit maladroitement que le délai « peut être porté à quatre mois » ; on le comprend comme une prolongation de quatre mois, et le CNB a proposé en 2023 de le réécrire ainsi. Passé ce délai, chaque partie peut saisir la cour d'appel dans le mois.",
   "source_type": "Décret de 1991",
   "source_ref": "Art. 179-5",
   "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000021480362",
@@ -3785,7 +3785,7 @@
    "Le 31 mars"
   ],
   "bonne_reponse": "B",
-  "explication": "« Avant le 1er mars de chaque année et seulement en cas de changement durant l'année qui précède. » Attention : le guide du CNB de 2026 indique le 31 mars dans son chapitre sur les formalités ; ce n'est pas la date du décret.",
+  "explication": "« Avant le 1er mars de chaque année et seulement en cas de changement durant l'année qui précède. » Attention : le guide du CNB de février 2026 donne cette date dans un chapitre et le 31 mars dans un autre. C'est le 1er mars qui compte.",
   "source_type": "Autre",
   "source_ref": "Décret n° 2024-872 du 14 août 2024, art. 111",
   "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000050105071",
@@ -3801,7 +3801,7 @@
    "L'associé qui détient le plus de capital"
   ],
   "bonne_reponse": "C",
-  "explication": "Les gérants de SELARL (art. 58) comme les dirigeants de SELAS (art. 61) « sont des associés exerçant leur activité au sein de la société ». La règle est écartée lorsque la majorité du capital est ouverte selon l'article 81.",
+  "explication": "Les gérants de SELARL (art. 58) comme les dirigeants de SELAS (art. 61) « sont des associés exerçant leur activité au sein de la société ». La règle est écartée lorsque la majorité du capital est ouverte selon l'article 81 (art. 83).",
   "source_type": "Autre",
   "source_ref": "Ordonnance n° 2023-77 du 8 février 2023, art. 58",
   "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000047107323",
@@ -4009,7 +4009,7 @@
    "Aucun, la profession de notaire pouvant être exercée par les avocats"
   ],
   "bonne_reponse": "B",
-  "explication": "La SPE « comprend, parmi ses associés, au moins un membre de chacune des professions qu'elle exerce ». À défaut, elle dispose d'un an pour se mettre en conformité (art. 104).",
+  "explication": "La SPE « comprend, parmi ses associés, au moins un membre de chacune des professions qu'elle exerce ». L'ordonnance donne un an pour régulariser quand une condition de détention du capital n'est plus remplie (art. 104) ; elle ne dit pas expressément que ce délai vaut aussi ici.",
   "source_type": "Autre",
   "source_ref": "Ordonnance n° 2023-77 du 8 février 2023, art. 101",
   "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000047107135",
@@ -4388,10 +4388,10 @@
   "theme": "0-1",
   "question": "Quelle loi a débarrassé le serment de l'avocat de tout caractère politique ?",
   "choix": [
-   "La loi du 15 juin 1982, portée par Robert Badinter",
-   "La loi du 31 décembre 1971, portée par René Pleven",
-   "La loi du 1er décembre 1900, portée par René Viviani",
-   "La loi du 25 janvier 2011, réformant les cours d'appel"
+   "La loi du 15 juin 1982, quand Robert Badinter était ministre",
+   "La loi du 31 décembre 1971, quand René Pleven était ministre",
+   "La loi du 1er décembre 1900, qui a ouvert le barreau aux femmes",
+   "La loi du 25 janvier 2011, qui a supprimé les avoués d'appel"
   ],
   "bonne_reponse": "A",
   "explication": "Jusque-là, l'avocat jurait encore de ne rien dire de contraire aux lois, aux bonnes mœurs, à la sûreté de l'État et à la paix publique.",
@@ -4420,7 +4420,7 @@
   "theme": "0-1",
   "question": "Depuis quand le serment mentionne-t-il la dignité, la conscience, l'indépendance et l'humanité ?",
   "choix": [
-   "1920, avec la protection du titre",
+   "1920, avec la protection du titre d'avocat",
    "1274, dès le premier serment royal",
    "1972, lors de la réforme de la profession",
    "1810, au rétablissement de l'ordre"
@@ -4612,7 +4612,7 @@
   "theme": "0-1",
   "question": "Quelle profession disparaît avec la loi du 25 janvier 2011 ?",
   "choix": [
-   "Celle d'huissier de justice",
+   "Celle de commissaire-priseur judiciaire",
    "Celle de conseil juridique",
    "Celle d'avoué près les cours d'appel",
    "Celle d'avocat aux Conseils"
@@ -4749,7 +4749,7 @@
   "explication": "Philosophe anglais, père de l'utilitarisme. Pour lui, la déontologie sert la recherche du bonheur. Son ouvrage sur le sujet paraît après sa mort, en 1834, mais le mot est attesté en français dès 1825, dans une traduction.",
   "source_type": "Autre",
   "source_ref": "Déontologie de la profession d'avocat, T. Revet, LGDJ, édition 2025, p. 29",
-  "source_lien": "https://bdjur.stj.jus.br/jspui/bitstream/2011/145043/9A_code_francais_deontologie_bailly_FRANCES.pdf"
+  "source_lien": "https://www.conseil-national.medecin.fr/print/13"
  },
  {
   "id": "lot4-3",
@@ -4804,7 +4804,7 @@
   "theme": "0-1",
   "question": "Quel est l'ancêtre du tableau de l'ordre, réglementé par une ordonnance royale de 1327 ?",
   "choix": [
-   "Le matricule",
+   "Le terrier",
    "Le rôle",
    "Le registre des grâces",
    "Le cartulaire"
@@ -5037,7 +5037,7 @@
   "explication": "Le Conseil des barreaux européens, fondé en 1960, est l'auteur du code de déontologie des avocats européens. Il réunit les barreaux de 46 pays, selon son site.",
   "source_type": "Autre",
   "source_ref": "Déontologie de la profession d'avocat, T. Revet, LGDJ, édition 2025, p. 36",
-  "source_lien": "https://www.ccbe.eu/about/who-we-are/"
+  "source_lien": "https://www.ccbe.eu/who-we-are/"
  },
  {
   "id": "lot4-22",
@@ -5146,7 +5146,7 @@
    "Non, il le préside sans en être membre"
   ],
   "bonne_reponse": "D",
-  "explication": "L'article 6 du décret prévoit que le conseil « est présidé par un bâtonnier ». Il est élu à part, avant les membres du conseil, et n'entre pas dans leur nombre.",
+  "explication": "L'article 6 du décret prévoit que le conseil « est présidé par un bâtonnier », élu à part et avant les membres du conseil. On en déduit qu'il n'est pas l'un d'eux, même si aucun texte ne l'écrit expressément.",
   "source_type": "Décret de 1991",
   "source_ref": "Art. 6",
   "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000030044292"
@@ -5684,8 +5684,8 @@
   "theme": 20,
   "question": "Dans quel cas la procédure disciplinaire simplifiée est-elle exclue ?",
   "choix": [
-   "Quand l'avocat a moins de quatre ans d'exercice",
-   "Quand les faits ont été commis à l'audience",
+   "Quand l'avocat a moins de quatre ans d'exercice professionnel",
+   "Quand les faits reprochés ont été commis à l'audience",
    "Quand l'avocat est assisté par un confrère",
    "Quand la poursuite fait suite à la réclamation d'un tiers"
   ],
@@ -5796,10 +5796,10 @@
   "theme": 20,
   "question": "Un avocat est mis en examen pour abus de confiance. Qui peut le suspendre provisoirement ?",
   "choix": [
-   "Le procureur général seul, dès la mise en examen",
+   "Le procureur général seul, dès l'ouverture de l'information judiciaire",
    "Le conseil de l'ordre, à la demande du bâtonnier ou du procureur général",
    "Le conseil de discipline, à la demande du plaignant",
-   "Le bâtonnier seul, après avoir averti le président du CNB"
+   "Le bâtonnier seul, après avoir averti le président du Conseil national"
   ],
   "bonne_reponse": "B",
   "explication": "Il faut une urgence ou un besoin de protection du public. La mesure dure six mois au plus, renouvelable une fois, sauf si l'action publique est engagée pour les mêmes faits.",
@@ -5829,7 +5829,7 @@
   "question": "Qui compose la formation de la cour d'appel qui juge un recours disciplinaire ?",
   "choix": [
    "Trois magistrats et deux représentants des conseils de l'ordre",
-   "Cinq magistrats de la cour, sans aucun avocat",
+   "Cinq magistrats de la cour d'appel, sans aucun représentant des avocats",
    "Trois bâtonniers du ressort et deux magistrats",
    "Deux magistrats et trois anciens bâtonniers"
   ],
@@ -5866,7 +5866,7 @@
    "Un syndicat d'avocats"
   ],
   "bonne_reponse": "C",
-  "explication": "C'est une association régie par la loi de 1901. Le CNB, lui, est un établissement d'utilité publique créé par la loi. La Conférence n'a donc ni pouvoir normatif ni pouvoir disciplinaire.",
+  "explication": "La Cour de cassation parle de « l'association Conférence des bâtonniers des barreaux de France ». Elle n'a ni pouvoir normatif ni pouvoir disciplinaire : la loi de 1971 confie le premier au CNB (art. 21-1) et le second aux juridictions disciplinaires (art. 22).",
   "source_type": "Jurisprudence",
   "source_ref": "Cass. 1re civ., 25 mai 1992, n° 89-10.096",
   "source_lien": "https://www.courdecassation.fr/decision/60794c7e9ba5988459c459d6"
@@ -6170,7 +6170,7 @@
    "Un seul, sauf accord écrit de ses assurés"
   ],
   "bonne_reponse": "C",
-  "explication": "En principe, une partie n'est représentée que par un avocat (CPC, art. 414). Mais un seul avocat risquerait ici un conflit d'intérêts. La Cour admet donc « autant d'avocats que de personnes assurées ».",
+  "explication": "En principe, une partie n'est représentée que par un avocat (CPC, art. 414). Mais un seul avocat risquerait alors un conflit d'intérêts. La Cour admet donc « autant d'avocats que de personnes assurées ».",
   "source_type": "Jurisprudence",
   "source_ref": "Cass. 2e civ., avis, 9 mars 2023, n° 22-70.017",
   "source_lien": "https://www.courdecassation.fr/decision/640988bc6424a5fb02710cee"
@@ -6180,9 +6180,9 @@
   "theme": 5,
   "question": "Un avocat défend ensemble deux parties. Leur adversaire dénonce un conflit d'intérêts entre elles. Est-il recevable à le faire ?",
   "choix": [
-   "Oui, car la règle est d'ordre public",
+   "Oui, car la règle du conflit est d'ordre public",
    "Non, seules ces deux parties peuvent l'invoquer",
-   "Oui, s'il a d'abord saisi le bâtonnier",
+   "Oui, s'il a d'abord saisi le bâtonnier de l'ordre",
    "Non, seul le ministère public le peut"
   ],
   "bonne_reponse": "B",
@@ -6250,7 +6250,7 @@
    "Non, car l'assureur choisit librement l'avocat"
   ],
   "bonne_reponse": "B",
-  "explication": "L'assuré n'ayant pas contesté l'absence de garantie, les juges ont pu écarter le conflit. S'il l'avait contestée, leurs intérêts auraient été opposés.",
+  "explication": "L'assuré n'avait pas contesté l'absence de garantie : les juges ont donc pu écarter le conflit d'intérêts.",
   "source_type": "Jurisprudence",
   "source_ref": "Cass. 1re civ., 29 avril 1997, n° 95-18.407",
   "source_lien": "https://www.courdecassation.fr/decision/613722dccd5801467740267f"
@@ -6404,10 +6404,10 @@
   "theme": 28,
   "question": "Un particulier signe à distance une convention d'honoraires qui ne parle pas du droit de rétractation. De quel délai dispose-t-il pour se rétracter ?",
   "choix": [
-   "14 jours à compter de la signature",
-   "2 mois à compter de la signature",
+   "14 jours à compter de la signature de la convention",
+   "2 mois à compter du premier rendez-vous avec l'avocat",
    "14 jours à compter de la signature, prolongés de 12 mois",
-   "Aucun, la règle ne vise pas les avocats"
+   "Aucun, la règle ne visant pas les conventions d'honoraires"
   ],
   "bonne_reponse": "C",
   "explication": "Sans information, le délai de quatorze jours est « prolongé de douze mois ». Si l'avocat informe son client pendant cette prolongation, il reste quatorze jours à compter de cette information. La Cour de cassation applique ces règles aux conventions d'honoraires (Cass. 2e civ., 6 novembre 2025, n° 24-10.933).",
@@ -6474,7 +6474,7 @@
    "Non, seul le client peut contester l'accord"
   ],
   "bonne_reponse": "A",
-  "explication": "Son devoir d'indépendance ne le prive pas des droits de « tout contractant ». Ici, la dépendance économique et l'avantage excessif retiré par le client caractérisaient la violence.",
+  "explication": "Son devoir d'indépendance ne le prive pas des droits de « tout contractant ». Dans l'affaire jugée, la dépendance économique et l'avantage excessif retiré par le client caractérisaient la violence (aujourd'hui, art. 1143 du code civil).",
   "source_type": "Jurisprudence",
   "source_ref": "Cass. 2e civ., 9 décembre 2021, n° 20-10.096",
   "source_lien": "https://www.courdecassation.fr/decision/61b1aa098a7eb83e4620dc2f"
@@ -6522,7 +6522,7 @@
    "Non, l'interdiction vise les relations avec le client"
   ],
   "bonne_reponse": "D",
-  "explication": "Selon la Cour, l'interdiction de rémunérer l'apport d'affaires (RIN, art. 11.3) « ne concerne que les relations entre l'avocat et son client ». C'est ici un complément de rémunération.",
+  "explication": "Selon la Cour, l'interdiction de rémunérer l'apport d'affaires (RIN, art. 11.3) « ne concerne que les relations entre l'avocat et son client ». Dans l'affaire jugée, c'était un complément de rémunération.",
   "source_type": "Jurisprudence",
   "source_ref": "Cass. 1re civ., 18 février 2015, n° 14-10.460",
   "source_lien": "https://www.courdecassation.fr/decision/607981bb9ba5988459c4a3b9"
@@ -6532,9 +6532,9 @@
   "theme": 24,
   "question": "Un collaborateur libéral est en arrêt maladie pendant sa période d'essai. Le cabinet peut-il rompre le contrat ?",
   "choix": [
-   "Oui, l'essai se rompt librement",
+   "Oui, l'essai se rompt librement, pour tout motif",
    "Non, sauf manquement grave sans lien avec sa santé",
-   "Oui, avec un préavis de huit jours",
+   "Oui, à condition de respecter huit jours de préavis",
    "Non, sauf accord préalable du bâtonnier"
   ],
   "bonne_reponse": "B",
@@ -6754,7 +6754,7 @@
  {
   "id": "lot8-39",
   "theme": 32,
-  "question": "Un avocat sert sciemment de caution à des ventes immobilières fictives. Son assureur doit-il indemniser les victimes ?",
+  "question": "Un avocat donne sciemment une apparence de sérieux à des ventes immobilières fictives. Son assureur doit-il indemniser les victimes ?",
   "choix": [
    "Oui, l'assurance couvre toutes les fautes",
    "Oui, puis il se retourne contre l'avocat",
@@ -6788,10 +6788,10 @@
   "theme": 32,
   "question": "Un client veut agir en responsabilité contre l'avocat qui l'a défendu dans un procès. Quand commence, en principe, le délai de cinq ans ?",
   "choix": [
-   "Le jour de la faute de l'avocat",
+   "Le jour où l'avocat a commis la faute reprochée",
    "À la fin du délai de recours contre la décision",
    "Le jour où la décision est rendue",
-   "Le jour où le client découvre la faute"
+   "Le jour où le client découvre la faute de l'avocat"
   ],
   "bonne_reponse": "B",
   "explication": "Depuis 2023, le délai ne part plus du prononcé de la décision, mais de la fin du délai de recours. Si le client et l'avocat ont cessé leurs relations plus tôt, il part de cette date.",
@@ -6986,7 +6986,7 @@
    "Oui, car toute présence suffit, même par téléphone"
   ],
   "bonne_reponse": "C",
-  "explication": "Une activité ponctuelle, voire discontinue, ne suffit pas à justifier un refus, si les principes essentiels sont respectés. Ici, une suppléance était aussi organisée avec deux avocates.",
+  "explication": "Une activité ponctuelle, voire discontinue, ne suffit pas à justifier un refus, si les principes essentiels sont respectés. Dans l'affaire jugée, une suppléance était aussi organisée avec deux avocates.",
   "source_type": "Jurisprudence",
   "source_ref": "Cass. 1re civ., 31 octobre 2012, n° 11-28.482",
   "source_lien": "https://www.courdecassation.fr/decision/607976639ba5988459c49f41"
@@ -7013,9 +7013,9 @@
   "question": "La compagne d'un suspect sur écoute appelle un avocat pour qu'il le défende. La police peut-elle transcrire cet appel ?",
   "choix": [
    "Oui, elle n'est pas la cliente",
-   "Oui, l'avocat n'est pas encore choisi",
+   "Oui, tant que l'avocat n'a pas été officiellement choisi",
    "Non, sauf indice de participation de l'avocat à une infraction",
-   "Non, sauf autorisation écrite du bâtonnier"
+   "Non, sauf autorisation écrite et préalable du bâtonnier de l'ordre"
   ],
   "bonne_reponse": "C",
   "explication": "La protection s'étend aux échanges sur la défense entre l'avocat et les proches du client, même si l'avocat n'est finalement pas choisi. En revanche, elle ne couvre pas les appels au secrétariat.",
@@ -7092,10 +7092,10 @@
   "theme": 7,
   "question": "Dans laquelle de ces situations l'avocat est-il soumis aux règles contre le blanchiment ?",
   "choix": [
-   "Il plaide un divorce",
-   "Il défend un prévenu devant le tribunal",
+   "Il plaide un divorce contentieux pour une épouse",
+   "Il défend un prévenu devant le tribunal correctionnel",
    "Il assiste un client qui achète un fonds de commerce",
-   "Il conteste un licenciement"
+   "Il conteste le licenciement d'un salarié protégé"
   ],
   "bonne_reponse": "C",
   "explication": "Sont visées notamment les transactions financières ou immobilières, l'achat ou la vente d'un fonds de commerce, la création et la gestion de sociétés, la fiducie et le conseil fiscal.",
@@ -7268,10 +7268,10 @@
   "theme": 29,
   "question": "Un avocat exerce aussi comme fiduciaire. Quelle comptabilité doit-il tenir ?",
   "choix": [
-   "La même, avec une ligne par fiducie",
+   "La même que pour le cabinet, avec une ligne par fiducie",
    "Aucune, le constituant s'en charge",
    "Une comptabilité distincte pour cette activité",
-   "Une comptabilité tenue par la CARPA"
+   "Une comptabilité tenue par la CARPA de son barreau"
   ],
   "bonne_reponse": "C",
   "explication": "Il ouvre aussi un compte spécialement affecté à chacune des fiducies.",
@@ -7316,7 +7316,7 @@
   "theme": 31,
   "question": "À quoi servent les intérêts produits par les fonds déposés à la CARPA ?",
   "choix": [
-   "Ils sont versés aux clients, selon la somme déposée pour chacun",
+   "Ils sont versés aux clients, en proportion de la somme déposée pour chacun d'eux",
    "Ils reviennent aux avocats, selon les sommes qu'ils ont déposées",
    "Ils financent les services collectifs de la profession et l'aide juridictionnelle",
    "Ils sont reversés chaque année au Trésor public, sans affectation"
@@ -7382,8 +7382,8 @@
   "choix": [
    "Il informe son auteur qu'il n'y donne pas suite",
    "Il la classe sans répondre",
-   "Il la transmet au conseil de discipline",
-   "Il convoque les parties en conciliation"
+   "Il la transmet sans avis au conseil de discipline",
+   "Il convoque les deux parties à une conciliation"
   ],
   "bonne_reponse": "A",
   "explication": "Il répond donc toujours à l'auteur. À l'inverse, si la réclamation n'est ni abusive ni manifestement mal fondée, il en informe l'avocat et l'invite à présenter ses observations.",
@@ -7482,7 +7482,7 @@
    "Oui, mais seulement si les époux sont d'accord"
   ],
   "bonne_reponse": "B",
-  "explication": "L'article 115 du décret de 1991 interdit de cumuler avec une autre profession. Or une mission confiée par un juge n'en est pas une.",
+  "explication": "La profession d'avocat est en principe incompatible avec toute autre (code de déontologie, art. 21 ; article 115 du décret de 1991 à l'époque de l'arrêt). Or une mission confiée par un juge n'en est pas une.",
   "source_type": "Jurisprudence",
   "source_ref": "Cass. 1re civ., 19 octobre 2016, n° 15-25.879",
   "source_lien": "https://www.courdecassation.fr/decision/5fd91caf17e324b91c32b92b"
@@ -7514,7 +7514,7 @@
    "Non, car un juge ne peut jamais être critiqué"
   ],
   "bonne_reponse": "A",
-  "explication": "L'avocat peut critiquer la justice et même un magistrat. Mais les propos véhéments mettant en cause l'éthique d'un juge manquent à la délicatesse et à la modération.",
+  "explication": "L'article 41 de la loi de 1881 « n'institue qu'une immunité pénale » : il ne joue pas en matière disciplinaire. L'avocat peut critiquer un magistrat, mais des propos véhéments mettant en cause son éthique manquent à la délicatesse et à la modération.",
   "source_type": "Jurisprudence",
   "source_ref": "Cass. 1re civ., 10 septembre 2015, n° 14-24.208",
   "source_lien": "https://www.courdecassation.fr/decision/607985b99ba5988459c4a54b"
@@ -7556,8 +7556,8 @@
   "theme": 20,
   "question": "Devant la cour d'appel, en matière disciplinaire, qui doit pouvoir parler en dernier ?",
   "choix": [
-   "Le procureur général",
-   "Le bâtonnier",
+   "Le procureur général, garant de la loi",
+   "Le bâtonnier, au nom de son ordre",
    "L'avocat poursuivi ou son défenseur",
    "L'auteur de la réclamation"
   ],
@@ -7686,8 +7686,8 @@
   "choix": [
    "Aucune, elle est interne",
    "L'accord de l'école d'avocats compétente",
-   "L'homologation du CNB",
-   "L'autorisation du bâtonnier"
+   "L'homologation du CNB, pour chaque session",
+   "L'autorisation préalable du bâtonnier"
   ],
   "bonne_reponse": "B",
   "explication": "Le centre régional de formation du siège du cabinet doit donner son accord préalable. Un associé est aussi désigné « correspondant formation ».",
@@ -8101,7 +8101,7 @@
   "question": "Qu'est-ce que la « foi du palais » ?",
   "choix": [
    "Le serment prêté par l'avocat devant la cour d'appel",
-   "La règle qui oblige le juge à croire l'avocat sur parole",
+   "La règle qui oblige le juge à croire sur parole l'avocat qui plaide devant lui",
    "La force probante des actes signés par un avocat",
    "La confiance qui garde secrets les échanges informels entre gens de justice"
   ],
