@@ -228,6 +228,7 @@ mark{background:light-dark(#fff1a8,#5a4b00);color:inherit;border-radius:2px}
 .legal h2{font-size:19px;margin:24px 0 6px}
 .legal p{line-height:1.55}
 .legal p+p{margin-top:8px}
+.legal .photo{display:block;width:100%;max-width:480px;height:auto;margin:16px auto 0;border-radius:12px}
 /* textes justifiés partout, sauf titres, menus et boutons de thèmes */
 #app p:not(.score p,.empty p),#app .qtext,#app .review li,#app .choice>span:last-child,#app .ld,#app .msg li,#app .flat-a>summary span,#app .disc,#app .theme .tm{text-align:justify;-webkit-hyphens:auto;hyphens:auto;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3;hyphenate-limit-chars:6 3 3}
 #app .choice>span:last-child{flex:1}
@@ -451,7 +452,7 @@ function render() {
 const after = {};
 
 /* ---------- accueil : choix du thème ---------- */
-const MAJ = '25 décembre 2026'; // remplacée à chaque publication
+const MAJ = '26 décembre 2026'; // remplacée à chaque publication
 const openGroups = new Set(); // garde les rubriques ouvertes au retour d’un QCM
 after.home = () => { for (const d of document.querySelectorAll('.tgroup')) d.addEventListener('toggle', () => { d.open ? openGroups.add(d.id) : openGroups.delete(d.id); }); };
 function vHome() {
@@ -1028,6 +1029,7 @@ function vApropos() {
     <p>AutoDéonto ne constitue pas un conseil juridique et ne garantit pas la réussite à l’examen. Vous l’utilisez sous votre seule responsabilité.</p>
     <h2>3. Remerciements</h2>
     <p>Je remercie mes deux chats pour leur soutien pendant mes révisions.</p>
+    <img class="photo" src="images/chats.jpg" alt="Un chat noir et blanc et un chat tigré, côte à côte dans une niche en feutre gris" width="1000" height="800" loading="lazy">
   </div>`;
 }
 
