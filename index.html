@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoDéonto</title>
+<link rel="icon" href="images/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="images/favicon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Public Sans";font-style:normal;font-display:swap;font-weight:100 900;src:url(polices/public-sans-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Public Sans";font-style:normal;font-display:swap;font-weight:100 900;src:url(polices/public-sans-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-display:swap;font-weight:200 900;src:url(polices/source-serif-4-latin-ext-opsz-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-display:swap;font-weight:200 900;src:url(polices/source-serif-4-latin-opsz-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15171c);
+--ink:light-dark(#1c1d21,#eceef2);
+--soft:light-dark(#5b5f69,#a6abb6);
+--line:light-dark(#dfe1e6,#2f333c);
+--panel:light-dark(#f2f3f6,#1e2128);
+--acc:light-dark(#1f3fbf,#8fa6ff);
+--acc-ink:light-dark(#ffffff,#0f1530);
+--acc-bg:light-dark(#1f3fbf,#2a3f9e);
+--ok:light-dark(#137345,#5fd49a);
+--ok-bg:light-dark(#e5f4ec,#143524);
+--ko:light-dark(#b8232b,#ff8a8f);
+--ko-bg:light-dark(#fbe9ea,#3a1a1d);
+--serif:"Source Serif 4",Georgia,serif;
+--sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:1.15}
+p{margin:0}
+a{color:var(--acc)}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 48px}
+header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.bar{max-width:680px;margin:0 auto;padding:12px 16px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:700;font-size:20px;letter-spacing:-.01em}
+.brand span{color:var(--soft);font-weight:500}
+nav{max-width:680px;margin:0 auto;padding:0 8px;display:flex}
+nav a{flex:1 1 auto;text-align:center;padding:12px 4px 11px;color:var(--soft);text-decoration:none;font-weight:600;font-size:15px;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.main{background:var(--acc-bg);border-color:var(--acc-bg);color:#fff}
+.btn.full{width:100%}
+.btn.small{min-height:40px;padding:6px 12px;font-size:15px}
+.btn.danger{color:var(--ko);border-color:var(--ko)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;padding:8px 0;color:var(--acc);font-weight:600;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+input[type=text],input[type=url],input[type=search],select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+textarea{min-height:88px;resize:vertical;line-height:1.45}
+.field{margin:0 0 18px}
+.hint{color:var(--soft);font-size:14px;margin-top:6px}
+.muted{color:var(--soft)}
+.sec{margin-top:28px}
+.sec h2{font-size:20px;margin-bottom:12px}
+/* accueil */
+.intro{padding:24px 0 6px}
+.intro h1{font-size:34px;letter-spacing:-.02em;line-height:1.05}
+.intro p{margin-top:10px;color:var(--soft);font-size:17px;max-width:34em}
+.themes{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.theme{display:block;width:100%;text-align:left;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer}
+.theme:not(:disabled):hover{border-color:var(--acc)}
+.theme .tn{display:block;font-weight:700;font-size:19px;line-height:1.25}
+.theme .tm{display:block;color:var(--soft);font-size:15px;margin-top:3px}
+.theme .tb{display:block;height:6px;background:var(--panel);border-radius:3px;margin-top:10px;overflow:hidden}
+.theme .tb i{display:block;height:100%}
+.theme.none{cursor:default;background:var(--panel);border-color:transparent}
+.theme.none .tn{font-weight:600;font-size:17px;color:var(--soft)}
+.theme.none .tm{font-size:14px}
+.tgroup{border:1px solid var(--line);border-radius:14px}
+.tgroup>summary{display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;list-style:none;border-radius:14px}
+.tgroup>summary::-webkit-details-marker{display:none}
+.tgroup>summary>span{flex:1}
+.tgroup>summary::after{content:'';flex:none;width:9px;height:9px;margin:-4px 5px 0 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tgroup[open]>summary::after{transform:rotate(225deg);margin-top:5px}
+.tgroup .tn{display:block;font-weight:700;font-size:19px;line-height:1.25}
+.tgroup .tm{display:block;color:var(--soft);font-size:15px;margin-top:3px}
+.tgroup ul{list-style:none;margin:0;padding:0 10px 10px;display:grid;gap:8px}
+.tgroup .theme{padding:13px 14px;border-radius:10px}
+.tgroup .theme .tn{font-size:17px}
+.theme.all{background:var(--acc-bg);border-color:var(--acc-bg);color:#fff}
+.theme.all .tm{color:#fff;opacity:.85}
+.row2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:24px 20px;margin-top:24px;text-align:center}
+.empty h2{font-size:21px;margin-bottom:8px}
+.empty p{color:var(--soft);margin-bottom:16px}
+.note{background:var(--panel);border-radius:10px;padding:12px 14px;font-size:15px;margin-top:16px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+/* quiz */
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px}
+.qcount{font-weight:700;font-size:15px}
+.qtheme{color:var(--soft);font-size:14px;text-align:right;flex:none}
+.qsub{color:var(--soft);font-size:14px;margin-top:2px}
+.qtext{font-family:var(--serif);font-size:23px;line-height:1.35;margin:20px 0 20px;font-weight:600}
+.choices{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.choice{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;padding:14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-size:17px;line-height:1.4;min-height:56px}
+.choice .l{flex:none;width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font-weight:700;font-size:15px;background:var(--panel);margin-top:-2px}
+.choice[aria-pressed=true]{border-color:var(--acc)}
+.choice[aria-pressed=true] .l{background:var(--acc);color:var(--acc-ink)}
+.choice.good{border-color:var(--ok);background:var(--ok-bg)}
+.choice.good .l{background:var(--ok);color:var(--bg)}
+.choice.bad{border-color:var(--ko);background:var(--ko-bg)}
+.choice.bad .l{background:var(--ko);color:var(--bg)}
+.choice:disabled{cursor:default;opacity:1}
+.qact{display:flex;gap:10px;margin-top:22px}
+.qact .btn{flex:1}
+.verdict{margin-top:22px;border-radius:12px;padding:16px;border-left:5px solid}
+.verdict.ok{background:var(--ok-bg);border-color:var(--ok)}
+.verdict.ko{background:var(--ko-bg);border-color:var(--ko)}
+.verdict h3{font-size:18px;margin-bottom:6px}
+.verdict .ans{margin-bottom:8px}
+.src{margin-top:10px;font-size:15px;color:var(--soft)}
+.src b{color:var(--ink);font-weight:600}
+.quit{min-height:44px}
+/* résultat */
+.score{text-align:center;padding:30px 0 10px}
+.score .big{font-size:76px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.score .big small{font-size:34px;color:var(--soft);font-weight:600}
+.score p{margin-top:10px;color:var(--soft)}
+.review{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.review li{border:1px solid var(--line);border-radius:12px;padding:16px}
+.review .rq{font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.35;margin-bottom:10px}
+.review .yours{color:var(--ko);margin-bottom:4px}
+.review .right{color:var(--ok);margin-bottom:8px;font-weight:600}
+/* questions */
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px}
+.filters{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:16px}
+.qlist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.qlist li{border:1px solid var(--line);border-radius:12px}
+.qlist button.open{width:100%;text-align:left;background:none;border:0;padding:14px;cursor:pointer;display:block}
+.qlist .t,.qlist .q{display:block}
+.qlist .t{font-size:13px;color:var(--soft);font-weight:600}
+.qlist .q{font-family:var(--serif);font-size:17px;line-height:1.35;margin-top:2px}
+.qlist .ex{font-size:12px;font-weight:700;color:var(--acc);margin-left:6px}
+.qlist .nolink{color:var(--ko)}
+.count{color:var(--soft);font-size:15px;margin-top:14px}
+.choice-edit{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;margin-bottom:8px}
+.choice-edit input[type=radio]{width:24px;height:24px;margin:0 auto;accent-color:var(--ok)}
+.choice-edit .x{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:20px;line-height:1}
+.err{color:var(--ko);font-weight:600;margin-top:8px}
+.msg{border-radius:10px;padding:12px 14px;margin-top:14px}
+.msg.ok{background:var(--ok-bg)}
+.msg.ko{background:var(--ko-bg)}
+.msg ul{margin:6px 0 0;padding-left:20px}
+pre{background:var(--panel);border-radius:10px;padding:14px;font-size:13px;line-height:1.5;overflow-x:auto;margin:10px 0 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.confirm{border:2px solid var(--ko);border-radius:12px;padding:14px;margin-top:14px}
+.confirm p{margin-bottom:12px;font-weight:600}
+/* textes */
+.tbar{padding-top:14px}
+.ttitle{font-size:22px;line-height:1.25;margin-top:4px}
+.disc{background:var(--panel);border-left:4px solid var(--acc);border-radius:8px;padding:12px 14px;font-size:14px;margin-top:14px}
+.disc a{white-space:nowrap}
+.tsearch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:16px}
+.plan-h{font-size:20px;margin:24px 0 8px}
+.plan{list-style:none;margin:0;padding:0}
+.plan button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 0;cursor:pointer;font-size:15px;line-height:1.35;min-height:44px}
+.plan .l1 button{font-weight:700;font-size:16px;padding-top:18px}
+.plan .l2 button{padding-left:14px;font-weight:600}
+.plan .l3 button{padding-left:28px}
+.plan .l4 button{padding-left:42px;color:var(--soft)}
+.plan .l5 button{padding-left:56px;color:var(--soft)}
+.plan .l6 button{padding-left:70px;color:var(--soft)}
+.ab,.ab button{color:var(--soft)}
+.abt{font-size:12px;font-weight:700;color:var(--ko);margin-left:6px}
+.crumbs{color:var(--soft);font-size:14px;margin-top:22px}
+.node-h{font-size:22px;line-height:1.25;margin-top:8px}
+.reading{margin-top:8px}
+.reading .sub{font-size:18px;margin:28px 0 4px;line-height:1.3}
+.art{padding:16px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:17px;line-height:1.55}
+.art h3{font-family:var(--sans);font-size:18px}
+.art p{margin:8px 0 0}
+.art .ainfo{font-family:var(--sans);font-size:14px;background:var(--panel);border-radius:8px;padding:8px 10px}
+.art.hit .ainfo{background:var(--bg)}
+.art .alink{font-family:var(--sans);font-size:14px}
+.art .awarn{font-family:var(--sans);font-size:14px;background:var(--ko-bg);color:var(--ink);border-radius:8px;padding:8px 10px}
+.art h4{font-family:var(--sans);font-size:15px;margin:14px 0 0}
+.art .st{font-family:var(--sans);font-size:13px;color:var(--soft);margin-top:4px}
+.art.hit{background:var(--panel);margin:0 -12px;padding:16px 12px;border-radius:10px}
+.lcat{border-bottom:1px solid var(--line)}
+.intro+.lcat{margin-top:18px;border-top:1px solid var(--line)}
+.lcat summary{display:flex;align-items:center;gap:10px;padding:14px 0;min-height:52px;cursor:pointer;list-style:none}
+.lcat summary::-webkit-details-marker{display:none}
+.lcat summary::after{content:'';flex:none;width:9px;height:9px;margin:-4px 5px 0 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lcat[open] summary::after{transform:rotate(225deg);margin-top:5px}
+.lcat h2{font-size:18px;margin:0;flex:1}
+.lcat .lnb{font-size:14px;color:var(--soft);white-space:nowrap}
+.lcat .muted{font-size:15px;margin:0 0 8px}
+.lcat ul{list-style:none;padding:0;margin:0 0 14px}
+.lcat li{border-top:1px solid var(--line)}
+.lcat a{display:block;padding:12px 0;text-decoration:none;min-height:44px}
+.lcat .ln{display:block;font-weight:600;color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.lcat .ld{display:block;font-size:15px;color:var(--soft);margin-top:2px}
+@media (max-width:480px){nav{padding:0 4px}nav a{font-size:13px;padding:13px 3px 12px;white-space:nowrap}}
+@media (max-width:350px){nav a{font-size:11.5px;padding-left:2px;padding-right:2px}}
+.flat{margin-top:16px;border-top:1px solid var(--line)}
+.flat-a{border-bottom:1px solid var(--line)}
+.flat-a>summary{padding:14px 0;font-weight:600;font-size:17px;cursor:pointer;min-height:44px}
+.flat-a>summary span{display:block;font-weight:400;font-size:15px;color:var(--soft);margin-top:2px}
+.flat-a .art{border-bottom:0;padding:0 0 18px}
+.flat-a .art h3{display:none}
+.abr summary{font-family:var(--sans);font-weight:600;color:var(--soft);cursor:pointer;min-height:32px}
+.abr summary span{font-size:12px;font-weight:700;color:var(--ko);margin-left:6px}
+.pn{justify-content:space-between;margin-top:24px}
+.sn{font-size:15px!important}
+mark{background:light-dark(#fff1a8,#5a4b00);color:inherit;border-radius:2px}
+.warn{background:var(--ko-bg);padding:10px 16px;font-size:14px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (min-width:640px){.intro h1{font-size:44px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.qcount{min-width:0;overflow-wrap:anywhere}
+.maj{max-width:680px;margin:0 auto;padding:9px 16px 0;display:flex;flex-wrap:wrap;gap:0 18px;font-size:12px;line-height:1.4;color:var(--soft)}
+.maj[hidden]{display:none}
+.maj span{white-space:nowrap}
+.maj u{text-underline-offset:2px}
+.tagline{margin:0;font-size:clamp(12px,calc((100vw - 90px)/22.4),14.5px);line-height:1.35;color:var(--soft)}
+.ident{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:46px;height:46px;border-radius:10px;flex:none}
+.ident:has(.tagline[hidden]) .logo{width:30px;height:30px;border-radius:7px}
+.foot{padding:8px 16px 28px;text-align:center;font-size:14px}
+.foot a{display:inline-block;padding:10px;color:inherit}
+.legal h2{font-size:19px;margin:24px 0 6px}
+.legal p{line-height:1.55}
+.legal p+p{margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"><div class="ident"><img class="logo" src="images/logo.svg" alt="" width="46" height="46"><div><div class="brand">AutoDéonto</div><p class="tagline" id="tagline">Réviser la déontologie de l’avocat avec des QCM</p></div></div><button class="link quit" id="quit" hidden>Terminer</button></div>
+  <p class="maj" id="maj" hidden></p>
+  <nav id="nav">
+    <a href="#">QCM</a>
+    <a href="#textes">Sources</a>
+    <a href="#liens">Liens utiles</a>
+    <a href="#a-propos">À propos</a>
+  </nav>
+</header>
+<div id="warn"></div>
+<main class="wrap" id="app" aria-live="polite"><p class="muted" style="padding-top:24px">Chargement…</p></main>
+<footer class="foot" id="foot"><a href="#mentions">Mentions légales</a></footer>
+
+<script>
+{
+const KEY = 'qcm-deonto-v1';
+const LETTERS = 'ABCDEFGH';
+// Programme de l'examen (arrêté du 30 avril 2012, examen de l'article 98-1 du décret n° 91-1197)
+const PROGRAMME = [
+  "Les principes essentiels de la profession d'avocat",
+  "Le secret professionnel",
+  "Le respect du contradictoire",
+  "La confraternité",
+  "Les conflits d'intérêts",
+  "La succession d'avocats dans un même dossier",
+  "La lutte contre le blanchiment des capitaux et le financement du terrorisme",
+  "Le code de déontologie des avocats européens",
+  "Rôle et compétences du conseil de l'ordre et du bâtonnier",
+  "Rôle et compétences du Conseil national des barreaux",
+  "Le domicile professionnel",
+  "Les bureaux secondaires",
+  "Le champ d'activité professionnelle",
+  "Les incompatibilités",
+  "La publicité personnelle de l'avocat",
+  "La formation continue",
+  "La spécialisation",
+  "Le règlement des différends entre avocats",
+  "Les infractions disciplinaires",
+  "La procédure disciplinaire",
+  "L'omission, la suppléance et l'administration provisoire",
+  "La liquidation judiciaire",
+  "L'avocat individuel",
+  "Statut de l'avocat collaborateur libéral ou salarié",
+  "L'avocat associé",
+  "Les structures juridiques d'exercice de la profession d'avocat",
+  "L'interprofessionnalité",
+  "Les honoraires",
+  "La comptabilité",
+  "La fiscalité de l'avocat",
+  "Les maniements de fonds et le fonctionnement de la caisse des règlements pécuniaires des avocats (CARPA)",
+  "L'assurance de responsabilité civile professionnelle",
+  "Les réclamations",
+  "Les mesures préventives"
+];
+const OLD_THEMES = {'Secret professionnel': PROGRAMME[1], 'Serment et principes': PROGRAMME[0], 'Honoraires': PROGRAMME[27]};
+// thème 0 : hors programme officiel, pour les questions de culture générale à l'oral
+const THEME0 = "Histoire et culture générale de la profession"; // ancien intitulé unique, gardé pour les questions personnelles
+const CULTURE = [
+  "Histoire de la profession",
+  "Origine des mots et des symboles de la profession",
+  "Institutions et textes",
+  "La profession en chiffres"
+];
+// numéro du thème, ou -1 s'il n'est pas dans la liste
+const themeNum = t => t === THEME0 ? 0 : (PROGRAMME.indexOf(t) + 1 || -1);
+const themeKey = t => { const c = CULTURE.indexOf(t); if (c >= 0) return (c + 1) / 10; const n = themeNum(t); return n < 0 ? 999 : n; };
+const tlabel = t => { const c = CULTURE.indexOf(t); if (c >= 0) return '0-' + (c + 1) + '. ' + t; const n = themeNum(t); return n >= 0 ? n + '. ' + t : t; };
+// accepte « 2 », 2, « 2. Le secret… » ou l'intitulé exact (sans tenir compte des accents ni de la casse)
+function resolveTheme(v) {
+  const s = String(v ?? '').trim();
+  if (!s) return '';
+  const c = s.match(/^0\s*[-–]\s*(\d)(?!\d)/);
+  if (c && CULTURE[+c[1] - 1]) return CULTURE[+c[1] - 1];
+  const m = s.match(/^(\d{1,2})(?:\s*[.)\-–]\s*.*)?$/);
+  if (m && +m[1] >= 1 && +m[1] <= PROGRAMME.length) return PROGRAMME[+m[1] - 1];
+  if (m && +m[1] === 0) return THEME0;
+  const f = [THEME0, ...CULTURE, ...PROGRAMME].find(t => norm(t) === norm(s.replace(/\.$/, '')));
+  return f || OLD_THEMES[s] || s;
+}
+const SOURCE_TYPES = ['RIN', 'Loi de 1971', 'Décret de 1991', 'Code de déontologie (décret 2023)', 'Code pénal', 'Jurisprudence', 'Autre'];
+
+
+/* ---------- stockage ---------- */
+let canStore = true;
+let db = {questions: [], history: [], gone: []};
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const d = JSON.parse(raw);
+      db.questions = Array.isArray(d.questions) ? d.questions : [];
+      db.history = Array.isArray(d.history) ? d.history : [];
+      db.gone = Array.isArray(d.gone) ? d.gone : [];
+      for (const q of db.questions) q.theme = OLD_THEMES[q.theme] || q.theme;
+      db.questions = db.questions.filter(q => !q.sample);
+      for (const h of db.history) {
+        if (OLD_THEMES[h.theme]) h.theme = OLD_THEMES[h.theme];
+        if (h.per) h.per = Object.fromEntries(Object.entries(h.per).map(([k, v]) => [OLD_THEMES[k] || k, v]));
+      }
+      return;
+    }
+  } catch (e) { canStore = false; }
+  save();
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(db)); }
+  catch (e) { canStore = false; showWarn(); }
+}
+/* questions fournies avec l'appli : ajoutées une fois, corrigées à distance,
+   sans toucher à celles que l'utilisateur a modifiées ou supprimées */
+function forget(list) { for (const q of list) if (q.pack && !db.gone.includes(q.id)) db.gone.push(q.id); }
+async function loadPack() {
+  try {
+    const res = await fetch('questions.json');
+    if (!res.ok) return;
+    const raw = await res.json();
+    const byId = new Map(db.questions.map(q => [q.id, q]));
+    const byText = new Map(db.questions.map(q => [norm(q.q), q]));
+    const before = JSON.stringify(db.questions);
+    for (const item of raw) {
+      if (!item.id || db.gone.includes(item.id)) continue;
+      const q = parseImport(JSON.stringify([item])).ok?.[0];
+      if (!q) continue;
+      const cur = byId.get(item.id);
+      if (cur) { if (!cur.edited) Object.assign(cur, q); }
+      else if (!byText.has(norm(q.q))) db.questions.push({...q, id: item.id, pack: true});
+    }
+    // retire les questions supprimées du site, sauf celles que l’utilisateur a modifiées
+    const ids = new Set(raw.map(r => r.id));
+    if (ids.size) db.questions = db.questions.filter(q => !q.pack || q.edited || ids.has(q.id));
+    if (JSON.stringify(db.questions) === before) return;
+    save();
+    if (view === 'home' || view === 'questions') render();
+  } catch (e) {}
+}
+function showWarn() {
+  document.getElementById('warn').innerHTML = canStore ? '' :
+    '<div class="warn">Ce navigateur ne permet pas d\u2019enregistrer : vos questions et scores seront perdus en fermant la page.</div>';
+}
+
+/* ---------- utilitaires ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+const uid = () => 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function themes(all) {
+  const m = new Map(all ? [...CULTURE, ...PROGRAMME].map(t => [t, 0]) : []);
+  for (const q of db.questions) m.set(q.theme, (m.get(q.theme) || 0) + 1);
+  return [...m].sort((a, b) => themeKey(a[0]) - themeKey(b[0]) || a[0].localeCompare(b[0], 'fr'));
+}
+const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
+function fmtDate(t) {
+  const d = new Date(t);
+  return d.toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'}) + ', ' + d.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
+}
+function sourceHtml(q) {
+  if (!q.stype && !q.sref && !q.surl) return '';
+  const type = {'Autre': '', 'Jurisprudence': '', 'Code de déontologie (décret 2023)': 'Code de déontologie de 2023'}[q.stype] ?? q.stype;
+  const label = [type, type ? q.sref.replace(/^Art\./, 'art.') : q.sref].filter(Boolean).map(esc).join(', ');
+  const livre = /T\. Revet, LGDJ/.test(q.sref); // source papier : pas de lien
+  const link = !livre && q.surl && /^https?:\/\//i.test(q.surl) ? ` <a href="${esc(q.surl)}" target="_blank" rel="noopener">Voir la source</a>` : '';
+  return `<p class="src"><b>Source :</b> ${label || ''}${link}</p>`;
+}
+
+/* ---------- état d'écran ---------- */
+let view = 'home';      // home | quiz | result | questions | edit | import | textes | texte
+let quiz = null;        // {theme, order, pos, pick, checked, done}
+let lastResult = null;
+let editing = null;     // brouillon de question
+let qFilter = {text: '', theme: ''};
+let flash = null;       // message après import ou enregistrement
+let confirmWipe = false;
+
+function routeFromHash() { return routeFromHashStr(location.hash.slice(1)); }
+function routeFromHashStr(h) {
+  if (h === 'questions') return 'questions';
+  if (h === 'textes') return 'textes';
+  if (h === 'liens') return 'liens';
+  if (h === 'mentions') return 'mentions';
+  if (h === 'a-propos') return 'apropos';
+  return 'home';
+}
+
+function render() {
+  const inQuiz = view === 'quiz';
+  $('nav').hidden = inQuiz;
+  $('quit').hidden = !inQuiz;
+  $('foot').hidden = inQuiz;
+  $('tagline').hidden = inQuiz;
+  $('maj').hidden = inQuiz || !db.questions.length;
+  $('maj').innerHTML = `<span><u>Dernière mise à jour</u> : ${MAJ}</span><span><u>Nombre de questions</u> : ${db.questions.length}</span>`;
+  const tab = ['questions', 'edit', 'import', 'mentions'].includes(view) ? '' : ['textes', 'texte'].includes(view) ? '#textes' : view === 'liens' ? '#liens' : view === 'apropos' ? '#a-propos' : '#';
+  for (const a of $('nav').querySelectorAll('a')) {
+    if (!inQuiz && a.getAttribute('href') === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  }
+  const app = $('app');
+  app.innerHTML = ({home: vHome, quiz: vQuiz, result: vResult, questions: vQuestions, edit: vEdit, import: vImport, textes: vTextes, texte: vTexte, liens: vLiens, mentions: vMentions, apropos: vApropos}[view] || vHome)();
+  after[view]?.();
+  snap();
+}
+const after = {};
+
+/* ---------- accueil : choix du thème ---------- */
+const MAJ = '25 décembre 2026'; // remplacée à chaque publication
+let cultureOpen = false; // garde la rubrique ouverte au retour d’un QCM
+after.home = () => { $('culture')?.addEventListener('toggle', e => { cultureOpen = e.target.open; }); };
+function vHome() {
+  const n = db.questions.length;
+  if (!n) return `<div class="empty"><h2>Aucune question pour l\u2019instant</h2><p>Importez une liste de questions ou ajoutez-les une par une, puis revenez ici pour réviser.</p><button class="btn main" data-go="import">Importer des questions</button></div>`;
+  const card = (t, c, label) => {
+    if (!c) return `<li><button class="theme none" disabled><span class="tn">${esc(label)}</span><span class="tm">Aucune question pour l\u2019instant</span></button></li>`;
+    return `<li><button class="theme" data-theme="${esc(t)}">
+      <span class="tn">${esc(label)}</span>
+      <span class="tm">${plural(c, 'question')}</span>
+    </button></li>`;
+  };
+  const list = themes(true), cult = list.filter(([t]) => CULTURE.includes(t));
+  return `
+  <section class="intro">
+    <h1>QCM</h1>
+    <p>Vous trouverez ci-dessous des QCM organisés selon les 34 thèmes du programme fixés par l\u2019<a href="#textes" data-text="arrete-2012">arrêté du 30 avril 2012</a>, ainsi que des QCM de culture générale sur la profession (thèmes 0-1 à 0-4).</p>
+  </section>
+  <ul class="themes">
+    ${n > MINI ? `<li><button class="theme all mini" data-act="mini"><span class="tn">Tous les thèmes (${MINI} questions)</span></button></li>` : ''}
+    <li><button class="theme all" data-theme=""><span class="tn">Tous les thèmes (toutes les questions)</span></button></li>
+    <li><details class="tgroup" id="culture"${cultureOpen ? ' open' : ''}><summary><span><span class="tn">0. Culture générale</span><span class="tm">${plural(cult.reduce((s, [, c]) => s + c, 0), 'question')} en ${cult.length} thèmes</span></span></summary>
+      <ul>${cult.map(([t, c]) => card(t, c, tlabel(t))).join('')}</ul></details></li>
+    ${list.filter(([t]) => !CULTURE.includes(t)).map(([t, c]) => card(t, c, tlabel(t))).join('')}
+  </ul>`;
+}
+
+/* ---------- questions en continu ---------- */
+let lastTheme = '';
+function poolFor(theme) { return db.questions.filter(q => !theme || q.theme === theme).map(q => q.id); }
+// tirage court : un thème différent par question (tant qu'il en reste), sans reprendre le tirage précédent
+const MINI = 20;
+let lastDraw = [];
+function drawMini() {
+  const groups = new Map();
+  for (const q of shuffle(db.questions)) {
+    const g = CULTURE.includes(q.theme) ? THEME0 : q.theme; // la culture générale compte pour un seul thème
+    groups.has(g) ? groups.get(g).push(q.id) : groups.set(g, [q.id]);
+  }
+  const fresh = [], old = [];
+  for (const ids of shuffle([...groups.values()])) {
+    ids.sort((a, b) => lastDraw.includes(a) - lastDraw.includes(b));
+    ids.forEach((id, k) => (lastDraw.includes(id) ? old : fresh).push([k, id]));
+  }
+  fresh.sort((a, b) => a[0] - b[0]);
+  return lastDraw = [...fresh, ...old].slice(0, MINI).map(x => x[1]);
+}
+function startMini() { startQuiz('', drawMini()); quiz.retry = false; quiz.mini = true; render(); }
+function startQuiz(theme, only) {
+  const ids = only ? only.filter(qById) : poolFor(theme);
+  if (!ids.length) return;
+  lastTheme = theme;
+  quiz = {theme, retry: !!only, order: shuffle(ids), pos: 0, pick: null, checked: false, done: []};
+  view = 'quiz';
+  render();
+  scrollTo(0, 0);
+}
+const isLast = () => quiz.pos >= quiz.order.length - 1;
+function prevQuestion() { // relecture seule : la réponse et le bilan ne changent pas
+  const at = quiz.back ?? quiz.pos;
+  if (at < 1) return;
+  quiz.back = at - 1;
+  render(); scrollTo(0, 0);
+}
+function nextQuestion() {
+  if (quiz.back != null) {
+    quiz.back = quiz.back + 1 < quiz.pos ? quiz.back + 1 : null;
+    render(); scrollTo(0, 0);
+    return;
+  }
+  if (isLast()) return finish(true); // toutes les questions ont été vues : écran de fin
+  quiz.pos++;
+  quiz.pick = null; quiz.checked = false;
+  render(); scrollTo(0, 0);
+}
+const qById = id => db.questions.find(q => q.id === id);
+
+function vQuiz() {
+  let q = qById(quiz.order[quiz.pos]);
+  if (!q) {
+    quiz.order = quiz.order.filter(qById);
+    if (!quiz.order.length) { quiz = null; view = 'home'; return vHome(); }
+    quiz.pos = Math.min(quiz.pos, quiz.order.length - 1);
+    q = qById(quiz.order[quiz.pos]);
+  }
+  const seen = quiz.back != null ? quiz.done[quiz.back] : null, old = seen && qById(seen.id);
+  if (old) q = old; else quiz.back = null;
+  const at = old ? quiz.back : quiz.pos;
+  const pick = old ? seen.pick : quiz.pick, show = old ? true : quiz.checked;
+  const items = q.choices.map((c, k) => {
+    const cls = show ? (k === q.answer ? 'good' : (k === pick ? 'bad' : '')) : '';
+    return `<li><button class="choice ${cls}" data-pick="${k}" aria-pressed="${pick === k}" ${show ? 'disabled' : ''}><span class="l">${LETTERS[k]}</span><span>${esc(c)}</span></button></li>`;
+  }).join('');
+  let verdict = '';
+  if (show) {
+    const good = pick === q.answer;
+    verdict = `<div class="verdict ${good ? 'ok' : 'ko'}" id="verdict" tabindex="-1">
+      <h3>${good ? 'Bonne réponse' : 'Mauvaise réponse'}</h3>
+      ${good ? '' : `<p class="ans">La bonne réponse était <b>${LETTERS[q.answer]}</b> : ${esc(q.choices[q.answer])}</p>`}
+      ${q.expl ? `<p>${esc(q.expl)}</p>` : ''}
+      ${sourceHtml(q)}
+    </div>`;
+  }
+  return `
+  <div class="qtop"><span class="qcount">${esc(quiz.theme ? tlabel(quiz.theme) : 'Tous les thèmes')}</span><span class="qtheme">Question ${at + 1} sur ${quiz.order.length}</span></div>
+  ${quiz.retry ? '<p class="qsub">Questions ratées</p>' : ''}${quiz.theme ? '' : `<p class="qsub">${esc(tlabel(q.theme))}</p>`}
+  <h1 class="qtext">${esc(q.q)}</h1>
+  <ul class="choices">${items}</ul>
+  ${verdict}
+  <div class="qact">${at > 0 ? '<button class="btn" data-act="prev">Question précédente</button>' : ''}${show ? `<button class="btn main" data-act="next">${!old && isLast() ? 'Voir le bilan' : 'Question suivante'}</button>` : `<button class="btn main" data-act="check" ${pick === null ? 'disabled' : ''}>Valider</button>`}</div>`;
+}
+after.quiz = () => { if (quiz?.checked && quiz.back == null) { const v = $('verdict'); v?.focus({preventScroll: true}); v?.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } };
+
+function check() {
+  const q = qById(quiz.order[quiz.pos]);
+  quiz.checked = true;
+  quiz.done.push({id: q.id, theme: q.theme, pick: quiz.pick, good: quiz.pick === q.answer});
+  render();
+}
+function finish(all) {
+  all = all === true || (quiz.checked && isLast());
+  const done = quiz.done;
+  const {theme, retry, mini} = quiz;
+  quiz = null;
+  if (!done.length) { view = 'home'; render(); scrollTo(0, 0); return; }
+  const per = {};
+  for (const d of done) { per[d.theme] ??= [0, 0]; per[d.theme][1]++; if (d.good) per[d.theme][0]++; }
+  const entry = {t: Date.now(), mode: 'train', theme, n: done.length, all, retry, mini, ok: done.filter(d => d.good).length, per};
+  lastResult = {...entry, rows: done.map(d => ({id: d.id, pick: d.pick}))};
+  view = 'result';
+  render();
+  scrollTo(0, 0);
+}
+
+function vResult() {
+  const r = lastResult;
+  if (!r) { view = 'home'; return vHome(); }
+  const seen = new Set();
+  const wrong = r.rows.map(x => ({q: qById(x.id), pick: x.pick})).filter(x => x.q && x.pick !== x.q.answer && !seen.has(x.q.id) && seen.add(x.q.id));
+  return `
+  <section class="intro">
+    <h1>${r.retry ? 'Questions ratées revues' : r.all ? (r.theme ? 'Thème terminé' : r.mini ? 'Série terminée' : 'Tout est terminé') : 'Série terminée'}</h1>
+    <p>${r.theme ? esc(tlabel(r.theme)) : 'Tous les thèmes'} · ${plural(r.ok, 'bonne réponse', 'bonnes réponses')} sur ${r.n}</p>
+    ${r.all && !r.retry && !r.mini ? '<p>Vous avez répondu à toutes les questions.</p>' : ''}
+  </section>
+  <div class="actions" style="justify-content:center">${wrong.length ? `<button class="btn main" data-act="redo">Reprendre les questions ratées</button>` : ''}<button class="btn ${wrong.length ? '' : 'main'}" data-act="${r.mini ? 'mini' : 'again'}">${r.mini ? MINI + ' nouvelles questions' : r.retry ? (r.theme ? 'Reprendre tout le thème' : 'Reprendre toutes les questions') : r.all ? 'Recommencer' : 'Continuer ce thème'}</button><button class="btn" data-go="home">Changer de thème</button></div>
+  <section class="sec">
+    <h2>${wrong.length ? `${plural(wrong.length, 'erreur')} à revoir` : 'Aucune erreur'}</h2>
+    ${wrong.length ? `<ul class="review">${wrong.map(({q, pick}) => `<li>
+      <p class="rq">${esc(q.q)}</p>
+      <p class="yours">Votre réponse : ${LETTERS[pick]}. ${esc(q.choices[pick] ?? '')}</p>
+      <p class="right">Bonne réponse : ${LETTERS[q.answer]}. ${esc(q.choices[q.answer])}</p>
+      ${q.expl ? `<p>${esc(q.expl)}</p>` : ''}
+      ${sourceHtml(q)}
+    </li>`).join('')}</ul>` : '<p class="muted">Toutes les réponses sont justes.</p>'}
+  </section>`;
+}
+
+/* ---------- liste des questions ---------- */
+function vQuestions() {
+  const th = themes();
+  const f = norm(qFilter.text);
+  const list = db.questions.slice().sort((a, b) => themeKey(a.theme) - themeKey(b.theme)).filter(q => (!qFilter.theme || q.theme === qFilter.theme) && (!f || norm(q.q + ' ' + q.choices.join(' ') + ' ' + q.theme).includes(f)));
+  const m = flash; flash = null;
+  return `
+  ${m ? `<div class="msg ${m.ok ? 'ok' : 'ko'}" role="status">${m.html}</div>` : ''}
+  <div class="toolbar"><button class="btn main" data-act="new">Ajouter une question</button><button class="btn" data-go="import">Importer</button></div>
+  ${db.questions.length ? `
+  <div class="filters">
+    <div><label for="fText" class="sr">Rechercher</label><input type="search" id="fText" placeholder="Rechercher" value="${esc(qFilter.text)}"></div>
+    <div><label for="fTheme" class="sr">Thème</label><select id="fTheme"><option value="">Tous les thèmes</option>${th.map(([t, c]) => `<option value="${esc(t)}" ${t === qFilter.theme ? 'selected' : ''}>${esc(tlabel(t))} (${c})</option>`).join('')}</select></div>
+  </div>
+  <p class="count">${list.length === db.questions.length ? plural(db.questions.length, 'question') : `${list.length} sur ${db.questions.length}`}</p>
+  <ul class="qlist">${list.map(q => `<li><button class="open" data-edit="${esc(q.id)}"><span class="t">${esc(tlabel(q.theme))}${q.surl ? '' : '<span class="ex nolink">sans lien</span>'}</span><span class="q">${esc(q.q)}</span></button></li>`).join('')}</ul>
+  ${!list.length ? '<p class="muted">Aucune question ne correspond.</p>' : ''}
+  <div class="sec">${confirmWipe ? `<div class="confirm"><p>Supprimer les ${db.questions.length} questions ? Vos statistiques sont conservées.</p><div class="actions"><button class="btn danger" data-act="wipe">Tout supprimer</button><button class="btn" data-act="nowipe">Annuler</button></div></div>` : '<button class="link" style="color:var(--ko)" data-act="askwipe">Supprimer toutes les questions</button>'}</div>
+  ` : `<div class="empty"><h2>Aucune question</h2><p>Ajoutez une question ou importez une liste.</p></div>`}`;
+}
+
+/* ---------- édition ---------- */
+function blankDraft() { return {id: null, theme: qFilter.theme || '', q: '', choices: ['', '', '', ''], answer: null, expl: '', stype: '', sref: '', surl: ''}; }
+function vEdit() {
+  const d = editing;
+  const th = themes();
+  return `
+  <div class="qtop"><h1 style="font-size:24px">${d.id ? 'Modifier la question' : 'Nouvelle question'}</h1></div>
+  <form id="ef" novalidate style="margin-top:18px">
+    <div class="field"><label for="eTheme">Thème</label><select id="eTheme"><option value="">Choisir un thème</option>${themes(true).map(([t]) => `<option value="${esc(t)}" ${t === d.theme ? 'selected' : ''}>${esc(tlabel(t))}</option>`).join('')}</select></div>
+    <div class="field"><label for="eQ">Question</label><textarea id="eQ">${esc(d.q)}</textarea></div>
+    <fieldset class="field" style="border:0;padding:0;margin:0 0 18px">
+      <legend style="font-weight:600;font-size:15px;margin-bottom:4px">Réponses</legend>
+      <p class="hint" style="margin:0 0 10px">Cochez la bonne réponse.</p>
+      <div id="eChoices">${d.choices.map((c, k) => `<div class="choice-edit"><input type="radio" name="good" id="eGood${k}" value="${k}" ${d.answer === k ? 'checked' : ''} aria-label="Bonne réponse ${LETTERS[k]}"><input type="text" id="eC${k}" value="${esc(c)}" placeholder="Réponse ${LETTERS[k]}" aria-label="Réponse ${LETTERS[k]}">${d.choices.length > 2 ? `<button type="button" class="x" data-rm="${k}" aria-label="Retirer la réponse ${LETTERS[k]}">×</button>` : '<span></span>'}</div>`).join('')}</div>
+      ${d.choices.length < 6 ? '<button type="button" class="link" data-act="addChoice">Ajouter une réponse</button>' : ''}
+    </fieldset>
+    <div class="field"><label for="eExpl">Explication</label><textarea id="eExpl">${esc(d.expl)}</textarea></div>
+    <div class="row2">
+      <div class="field"><label for="eSType">Type de source</label><select id="eSType"><option value="">—</option>${[...new Set([...SOURCE_TYPES, d.stype].filter(Boolean))].map(s => `<option ${s === d.stype ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></div>
+      <div class="field"><label for="eSRef">Référence</label><input type="text" id="eSRef" value="${esc(d.sref)}" placeholder="Ex. Art. 2.1"></div>
+    </div>
+    <div class="field"><label for="eSUrl">Lien vers la source</label><input type="url" id="eSUrl" value="${esc(d.surl)}" placeholder="https://www.legifrance.gouv.fr/…"><p class="hint">Par exemple la page Légifrance de l\u2019article ou de la décision.</p></div>
+    <p class="err" id="eErr" role="alert"></p>
+    <div class="actions"><button class="btn main" type="submit">Enregistrer</button><button class="btn" type="button" data-act="cancelEdit">Annuler</button></div>
+    ${d.id ? '<div class="sec"><button type="button" class="link" style="color:var(--ko)" data-act="del">Supprimer cette question</button></div>' : ''}
+  </form>`;
+}
+function readDraft() {
+  if (!$('ef')) return;
+  const g = document.querySelector('input[name=good]:checked');
+  editing.theme = $('eTheme').value;
+  editing.q = $('eQ').value;
+  editing.choices = editing.choices.map((_, k) => $('eC' + k).value);
+  editing.answer = g ? +g.value : null;
+  editing.expl = $('eExpl').value;
+  editing.stype = $('eSType').value;
+  editing.sref = $('eSRef').value;
+  editing.surl = $('eSUrl').value;
+}
+function saveDraft() {
+  readDraft();
+  const d = editing, err = $('eErr');
+  const choices = d.choices.map(c => c.trim());
+  if (!d.theme.trim()) return err.textContent = 'Choisissez un thème.';
+  if (!d.q.trim()) return err.textContent = 'Écrivez la question.';
+  if (choices.some(c => !c)) return err.textContent = 'Remplissez chaque réponse, ou retirez celles qui sont vides.';
+  if (d.answer === null) return err.textContent = 'Cochez la bonne réponse.';
+  if (d.surl.trim() && !/^https?:\/\//i.test(d.surl.trim())) return err.textContent = 'Le lien doit commencer par https://';
+  const q = {id: d.id || uid(), theme: d.theme.trim(), q: d.q.trim(), choices, answer: d.answer, expl: d.expl.trim(), stype: d.stype, sref: d.sref.trim(), surl: d.surl.trim()};
+  const i = db.questions.findIndex(x => x.id === q.id);
+  if (i >= 0 && db.questions[i].pack) { q.pack = true; q.edited = true; }
+  if (i >= 0) db.questions[i] = q; else db.questions.push(q);
+  save();
+  flash = {ok: true, html: i >= 0 ? 'Question modifiée.' : 'Question ajoutée.'};
+  editing = null;
+  view = 'questions';
+  render();
+  scrollTo(0, 0);
+}
+
+/* ---------- import ---------- */
+const FORMAT = `[
+  {
+    "theme": 2,
+    "question": "Le secret professionnel de l'avocat est :",
+    "choix": [
+      "Général, absolu et illimité dans le temps",
+      "Limité à la durée du mandat",
+      "Absolu, sauf accord écrit du client"
+    ],
+    "bonne_reponse": "A",
+    "explication": "Le RIN pose que le secret est général, absolu et illimité dans le temps.",
+    "source_type": "RIN",
+    "source_ref": "Art. 2.1",
+    "source_lien": "https://cnb.avocat.fr/rin/titre-premier-des-principes"
+  }
+]`;
+let importText = '';
+function vImport() {
+  const m = flash; flash = null;
+  return `
+  <div class="qtop"><h1 style="font-size:24px">Importer des questions</h1></div>
+  <p class="muted" style="margin-top:8px">Collez une liste au format ci-dessous, ou choisissez un fichier .json. Une question déjà présente (même texte) est mise à jour au lieu d\u2019être ajoutée en double.</p>
+  ${m ? `<div class="msg ${m.ok ? 'ok' : 'ko'}" role="status">${m.html}</div>` : ''}
+  <div class="field" style="margin-top:18px"><label for="iFile">Fichier</label><input type="file" id="iFile" accept=".json,application/json,text/plain"></div>
+  <div class="field"><label for="iText">Ou collez le texte</label><textarea id="iText" style="min-height:180px;font-size:14px" spellcheck="false">${esc(importText)}</textarea></div>
+  <div class="actions"><button class="btn main" data-act="doImport">Importer</button><button class="btn" data-go="questions">Retour</button></div>
+  <section class="sec">
+    <h2>Format attendu</h2>
+    <p class="muted">« theme » est le numéro du thème dans le programme (1 à 34), ou « 0-1 » à « 0-4 » (entre guillemets) pour la culture générale. « bonne_reponse » est la lettre de la bonne réponse (A, B, C…). De 2 à 6 choix par question. « source_lien » est l\u2019adresse de la source (Légifrance, CNB…) ; les questions sans lien sont signalées dans la liste.</p>
+    <div class="actions" style="margin-top:10px"><button class="btn small" data-act="copyFormat" id="copyBtn">Copier l\u2019exemple</button></div>
+    <pre>${esc(FORMAT)}</pre>
+  </section>`;
+}
+function parseImport(text) {
+  let data;
+  try { data = JSON.parse(text); }
+  catch (e) { return {error: 'Le texte n\u2019est pas au bon format (JSON invalide). Vérifiez les guillemets, les virgules et les crochets.'}; }
+  if (data && !Array.isArray(data) && Array.isArray(data.questions)) data = data.questions;
+  if (!Array.isArray(data)) return {error: 'La liste doit commencer par [ et finir par ].'};
+  const ok = [], bad = [];
+  data.forEach((r, i) => {
+    const n = i + 1;
+    if (!r || typeof r !== 'object') return bad.push(`Question ${n} : ce n\u2019est pas une question.`);
+    const theme = resolveTheme(r.theme ?? r.thème);
+    const q = String(r.question ?? '').trim();
+    const choices = (Array.isArray(r.choix) ? r.choix : Array.isArray(r.choices) ? r.choices : []).map(c => String(c ?? '').trim());
+    let a = r.bonne_reponse ?? r.bonne_réponse ?? r.reponse ?? r.answer;
+    let answer = null;
+    if (typeof a === 'string' && /^[A-Ha-h]$/.test(a.trim())) answer = LETTERS.indexOf(a.trim().toUpperCase());
+    else if (typeof a === 'number' || (typeof a === 'string' && /^\d+$/.test(a.trim()))) answer = +a - 1;
+    if (!q) return bad.push(`Question ${n} : texte de la question manquant.`);
+    if (!theme) return bad.push(`Question ${n} : thème manquant.`);
+    if (choices.length < 2 || choices.length > 6) return bad.push(`Question ${n} : il faut de 2 à 6 choix.`);
+    if (choices.some(c => !c)) return bad.push(`Question ${n} : un des choix est vide.`);
+    if (answer === null || answer < 0 || answer >= choices.length) return bad.push(`Question ${n} : « bonne_reponse » doit être une lettre entre A et ${LETTERS[choices.length - 1]}.`);
+    const surl = String(r.source_lien ?? '').trim();
+    ok.push({theme, q, choices, answer, expl: String(r.explication ?? '').trim(), stype: String(r.source_type ?? '').trim(), sref: String(r.source_ref ?? '').trim(), surl: /^https?:\/\//i.test(surl) ? surl : ''});
+  });
+  return {ok, bad};
+}
+function doImport() {
+  const text = $('iText').value.trim();
+  importText = $('iText').value;
+  if (!text) { flash = {ok: false, html: 'Collez une liste ou choisissez un fichier.'}; return render(); }
+  const r = parseImport(text);
+  if (r.error) { flash = {ok: false, html: esc(r.error)}; return render(); }
+  let added = 0, updated = 0;
+  const byText = new Map(db.questions.map(q => [norm(q.q), q]));
+  for (const q of r.ok) {
+    const ex = byText.get(norm(q.q));
+    if (ex) { Object.assign(ex, q); updated++; }
+    else { const nq = {...q, id: uid()}; db.questions.push(nq); byText.set(norm(q.q), nq); added++; }
+  }
+  save();
+  const parts = [];
+  if (added) parts.push(plural(added, 'question ajoutée', 'questions ajoutées'));
+  if (updated) parts.push(plural(updated, 'question mise à jour', 'questions mises à jour'));
+  const head = parts.length ? parts.join(', ') + '.' : 'Aucune question importée.';
+  const tail = r.bad.length ? `<p style="margin-top:6px"><b>${plural(r.bad.length, 'question ignorée', 'questions ignorées')} :</b></p><ul>${r.bad.slice(0, 30).map(b => `<li>${esc(b)}</li>`).join('')}</ul>${r.bad.length > 30 ? `<p>… et ${r.bad.length - 30} autres.</p>` : ''}` : '';
+  flash = {ok: !r.bad.length && (added + updated) > 0, html: `<b>${head}</b>${tail}`};
+  if (!r.bad.length) { importText = ''; view = 'questions'; }
+  render();
+  scrollTo(0, 0);
+}
+
+/* ---------- textes ---------- */
+const TEXTS = [
+  {id: 'arrete-2012', short: 'Arrêté de 2012 (programme de l\u2019examen)', title: 'Arrêté du 30 avril 2012 fixant le programme et les modalités de l\u2019examen de contrôle des connaissances en déontologie et réglementation professionnelle prévu à l\u2019article 98-1 du décret n° 91-1197 du 27 novembre 1991 organisant la profession d\u2019avocat', file: 'arrete-2012.json',
+   asof: '22 décembre 2026', note: 'copie de Légifrance ; version en vigueur depuis le 1er janvier 2024', url: 'https://www.legifrance.gouv.fr/loda/id/LEGITEXT000025858597', srcName: 'Légifrance'},
+  {id: 'loi-1971', short: 'Loi de 1971', title: 'Loi n° 71-1130 du 31 décembre 1971 portant réforme de certaines professions judiciaires et juridiques', file: 'loi-1971.json',
+   asof: '21 décembre 2026', note: 'copie de Légifrance ; dernière mise à jour des données par Légifrance : 5 août 2026', url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000508793', srcName: 'Légifrance'},
+  {id: 'decret-1991', short: 'Décret de 1991', title: 'Décret n° 91-1197 du 27 novembre 1991 organisant la profession d\u2019avocat', file: 'decret-1991.json',
+   asof: '21 décembre 2026', note: 'copie de Légifrance ; dernière mise à jour des données par Légifrance : 13 mars 2026', url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000356568', srcName: 'Légifrance'},
+  {id: 'code-deontologie-2023', short: 'Code de déontologie (décret de 2023)', title: 'Décret n° 2023-552 du 30 juin 2023 portant code de déontologie des avocats', file: 'code-deontologie-2023.json',
+   asof: '21 décembre 2026', note: 'copie de Légifrance ; dernière mise à jour des données par Légifrance : 31 janvier 2025', url: 'https://www.legifrance.gouv.fr/loda/id/LEGITEXT000047776332', srcName: 'Légifrance'},
+  {id: 'ordonnance-2023-77', short: 'Ordonnance de 2023 (typologie et réglementation des sociétés)', title: 'Ordonnance n° 2023-77 du 8 février 2023 relative à l\u2019exercice en société des professions libérales réglementées', file: 'ordonnance-2023-77.json',
+   asof: '21 décembre 2026', note: 'copie de Légifrance ; dernière mise à jour des données par Légifrance : 1er septembre 2024', url: 'https://www.legifrance.gouv.fr/loda/id/LEGITEXT000047107039', srcName: 'Légifrance'},
+  {id: 'decret-2024-872', short: 'Décret de 2024 (sociétés d\u2019avocats)', title: 'Décret n° 2024-872 du 14 août 2024 relatif à l\u2019exercice en société de la profession d\u2019avocat', file: 'decret-2024-872.json',
+   asof: '25 décembre 2026', note: 'copie de Légifrance ; dernière mise à jour des données par Légifrance : 18 août 2024 ; applicable depuis le 1er septembre 2024', url: 'https://www.legifrance.gouv.fr/loda/id/LEGITEXT000050104959', srcName: 'Légifrance'},
+  {id: 'code-penal', short: 'Code pénal (extraits)', title: 'Secret professionnel, usurpation de titre, violation du secret de l\u2019enquête', file: 'code-penal.json',
+   subjects: {'226-13': 'Secret professionnel : le délit', '226-14': 'Secret professionnel : les exceptions', '433-17': 'Usurpation de titre', '434-7-2': 'Violation du secret de l\u2019enquête ou de l\u2019instruction'},
+   asof: '21 décembre 2026', note: 'extraits de Légifrance ; seuls les articles utiles à la déontologie figurent ici', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006417945', srcName: 'Légifrance'},
+  {id: 'code-procedure-penale', short: 'Code de procédure pénale (extraits)', title: 'Perquisitions chez l\u2019avocat et écoutes', file: 'code-procedure-penale.json',
+   subjects: {'56-1': 'Perquisition chez l\u2019avocat', '56-1-1': 'Document couvert par le secret, trouvé ailleurs que chez l\u2019avocat', '56-1-2': 'Cas où le secret du conseil n\u2019est pas opposable', '100-5': 'Écoutes : transcription des échanges avec un avocat'},
+   asof: '21 décembre 2026', note: 'extraits de Légifrance ; seuls les articles utiles à la déontologie figurent ici', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044568203', srcName: 'Légifrance'},
+  {id: 'code-monetaire-financier', short: 'Code monétaire et financier (extraits)', title: 'Lutte contre le blanchiment et le financement du terrorisme', file: 'code-monetaire-financier.json',
+   subjects: {'L. 561-2': 'Personnes soumises aux obligations', 'L. 561-3': 'Avocats : activités concernées', 'L. 561-15': 'Déclaration de soupçon', 'L. 561-17': 'Avocats : déclaration transmise au bâtonnier'},
+   asof: '21 décembre 2026', note: 'extraits de Légifrance ; seuls les articles utiles à la déontologie figurent ici', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000050361174', srcName: 'Légifrance'},
+  {id: 'rin', short: 'RIN', title: 'Règlement intérieur national (RIN) de la profession d\u2019avocat', file: 'rin.json',
+   asof: '5 novembre 2026', note: 'version consolidée publiée par le CNB dans un document daté du 26 novembre 2026 ; les annexes (cahiers des conditions de vente) ne sont pas reprises ici', url: 'https://cnb.avocat.fr/rin/titre-premier-des-principes', srcName: 'le site du CNB'}
+];
+const textCache = {};
+let reader = null;   // {id, node, q, focus}
+function textById(id) { return TEXTS.find(t => t.id === id); }
+
+async function loadText(id) {
+  if (textCache[id]) return textCache[id];
+  const t = textById(id);
+  const res = await fetch(t.file);
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const items = await res.json();
+  // index des intitulés et de leur contenu
+  const heads = [];
+  items.forEach((it, i) => { if (it.t === 'h') heads.push(i); });
+  for (const i of heads) {
+    let j = i + 1;
+    while (j < items.length && !(items[j].t === 'h' && items[j].lvl <= items[i].lvl)) j++;
+    items[i].end = j;
+  }
+  const doc = {items, heads};
+  textCache[id] = doc;
+  return doc;
+}
+function openText(id, node, focus) {
+  reader = {id, node: node ?? null, q: reader && reader.id === id ? reader.q : '', focus: focus ?? null};
+  view = 'texte';
+  if (location.hash.slice(1) !== 'textes') { navLock = true; location.hash = 'textes'; }
+  render();
+  if (!focus) scrollTo(0, 0);
+}
+
+function vTextes() {
+  return `
+  <section class="intro"><h1>Sources</h1><p>Les textes à consulter pendant vos révisions. Chacun indique à quelle date il est à jour : vérifiez toujours sur la source officielle.</p></section>
+  <ul class="themes">${TEXTS.map(t => t.pending
+    ? `<li><button class="theme none" disabled><span class="tn">${esc(t.short)}</span><span class="tm">${esc(t.title)}</span><span class="tm">Pas encore ajouté</span></button></li>`
+    : `<li><button class="theme" data-text="${esc(t.id)}"><span class="tn">${esc(t.short)}</span><span class="tm">${esc(t.title)}</span><span class="tm">À jour au ${esc(t.asof)}</span></button></li>`).join('')}</ul>`;
+}
+
+function disclaimer(t) {
+  return `<div class="disc"><b>À jour au ${esc(t.asof)}</b> (${esc(t.note)}). Le texte a pu changer depuis.${t.url ? ` <a href="${esc(t.url)}" target="_blank" rel="noopener">Voir sur ${esc(t.srcName)}</a>` : ''}</div>`;
+}
+function artHtml(a, hit, k) {
+  const meta = [a.status, ...a.meta].filter(Boolean).map(esc).join('<br>');
+  const body = a.body.map(p => typeof p === 'string' ? `<p>${esc(p)}</p>` : `<h4>${esc(p.h)}</h4>`).join('');
+  const head = esc(artLabel(a));
+  if (a.ab) return `<details class="art abr" id="art-${k}"${hit ? ' open' : ''}><summary>${head} <span>abrogé</span></summary>${meta ? `<p class="st">${meta}</p>` : ''}${a.warn ? `<p class="awarn">${esc(a.warn)}</p>` : ''}${a.info ? `<p class="ainfo">${esc(a.info)}</p>` : ''}${body}${a.url ? `<p class="alink"><a href="${esc(a.url)}" target="_blank" rel="noopener">Voir l\u2019article sur Légifrance</a></p>` : ''}</details>`;
+  return `<article class="art${hit ? ' hit' : ''}" id="art-${k}"><h3>${head}</h3>${meta ? `<p class="st">${meta}</p>` : ''}${a.warn ? `<p class="awarn">${esc(a.warn)}</p>` : ''}${a.info ? `<p class="ainfo">${esc(a.info)}</p>` : ''}${body}${a.url ? `<p class="alink"><a href="${esc(a.url)}" target="_blank" rel="noopener">Voir l\u2019article sur Légifrance</a></p>` : ''}</article>`;
+}
+const bodyText = x => x.body.map(b => typeof b === 'string' ? b : b.h).join(' ');
+const artLabel = a => a.label ? a.label : (a.pre ? a.num : 'Article ' + a.num);
+function headText(h) { return esc(h.text) + (h.ab ? ' <span class="abt">abrogé</span>' : ''); }
+
+function vTexte() {
+  const t = textById(reader?.id);
+  if (!t) { view = 'textes'; return vTextes(); }
+  const doc = textCache[t.id];
+  if (!doc) {
+    loadText(t.id).then(() => { if (view === 'texte') render(); }).catch(() => { if (view === 'texte') { $('app').innerHTML = `<p class="err" style="margin-top:24px">Le texte n\u2019a pas pu être chargé. Vérifiez votre connexion et rouvrez-le.</p><button class="btn" data-go="textes">Retour aux textes</button>`; } });
+    return `<p class="muted" style="padding-top:24px">Chargement du texte…</p>`;
+  }
+  const top = `<div class="tbar"><button class="link" data-act="${reader.node === null || t.subjects ? 'textList' : 'plan'}">${reader.node === null || t.subjects ? 'Tous les textes' : (reader.q.trim() ? 'Résultats de recherche' : 'Plan')}</button></div>
+  <h1 class="ttitle">${esc(t.subjects ? t.short : t.title)}</h1>
+  ${disclaimer(t)}
+  <form id="tsf" class="tsearch" role="search"><label for="tq" class="sr">Rechercher dans le texte</label><input type="search" id="tq" placeholder="Numéro d\u2019article ou mots" value="${esc(reader.q)}"><button class="btn" type="submit">Chercher</button></form>`;
+  const q = reader.q.trim();
+  if (q && reader.node === null) return top + searchHtml(doc, q, t.subjects);
+  if (t.subjects) { // extraits : quelques articles seulement, donc une simple liste sans livres ni chapitres
+    return top + `<div class="flat">${doc.items.map((x, k) => x.t === 'a' ? `<details class="flat-a" id="art-${k}"${reader.focus === k ? ' open' : ''}><summary>${esc(artLabel(x))}<span>${esc(t.subjects[x.num] || '')}</span></summary>${artHtml(x, false, 'in-' + k)}</details>` : '').join('')}</div>`;
+  }
+  if (reader.node === null) {
+    return top + `<h2 class="plan-h">Plan</h2><ul class="plan">${doc.heads.map(i => {
+      const h = doc.items[i];
+      return `<li class="l${h.lvl}${h.ab ? ' ab' : ''}"><button data-node="${i}">${headText(h)}</button></li>`;
+    }).join('')}</ul>`;
+  }
+  const i = reader.node, h = doc.items[i];
+  const crumbs = [];
+  for (let k = i - 1, lvl = h.lvl; k >= 0 && lvl > 1; k--) {
+    const x = doc.items[k];
+    if (x.t === 'h' && x.lvl < lvl) { crumbs.unshift(x); lvl = x.lvl; }
+  }
+  const content = [];
+  for (let k = i + 1; k < h.end; k++) {
+    const x = doc.items[k];
+    content.push(x.t === 'h' ? `<h2 class="sub l${x.lvl}${x.ab ? ' ab' : ''}">${headText(x)}</h2>` : artHtml(x, reader.focus === k, k));
+  }
+  const prev = (() => { for (let k = doc.heads.indexOf(i) - 1; k >= 0; k--) if (doc.items[doc.heads[k]].lvl <= h.lvl) return doc.heads[k]; return null; })();
+  const next = h.end < doc.items.length ? h.end : null;
+  return top + `
+  ${crumbs.length ? `<p class="crumbs">${crumbs.map(c => esc(c.text)).join(' › ')}</p>` : ''}
+  <h2 class="node-h${h.ab ? ' ab' : ''}">${headText(h)}</h2>
+  <div class="reading">${content.join('') || '<p class="muted">Aucun article.</p>'}</div>
+  <div class="actions pn">${prev !== null ? `<button class="btn" data-node="${prev}">Précédent</button>` : '<span></span>'}${next !== null ? `<button class="btn" data-node="${next}">Suivant</button>` : ''}</div>`;
+}
+
+function nodeOf(doc, k) {
+  // le plus petit intitulé qui contient l'élément k
+  let best = null;
+  for (const i of doc.heads) if (i < k && doc.items[i].end > k) best = i;
+  return best;
+}
+function searchHtml(doc, q, flat) {
+  const num = q.replace(/^(art(icle)?\.?\s*)/i, '').replace(/^L\.?\s*(?=\d)/i, '').trim();
+  const exact = /^\d+(?:er)?(?:[.-]\d+)*(?:\s(?:bis|ter|quater))?$/i.test(num) ? doc.items.findIndex(x => x.t === 'a' && !x.pre && x.num.replace(/^L\. /, '').replace(/er$/, '').toLowerCase() === num.replace(/er$/i, '').toLowerCase()) : -1;
+  const words = norm(q).split(' ').filter(w => w.length > 1);
+  const hits = [];
+  if (words.length) doc.items.forEach((x, k) => {
+    if (x.t !== 'a') return;
+    const full = norm(bodyText(x) + ' ' + (x.label || ''));
+    if (words.every(w => full.includes(w))) hits.push(k);
+  });
+  const snip = x => {
+    const raw = bodyText(x);
+    const n = norm(raw), w = words[0];
+    const p = w ? n.indexOf(w) : 0;
+    const s = Math.max(0, p - 60);
+    let txt = raw.slice(s, s + 200);
+    let out = esc((s ? '…' : '') + txt + (raw.length > s + 200 ? '…' : ''));
+    if (w) out = out.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').split('').map(c => c === 'e' ? '[eéèêë]' : c === 'a' ? '[aàâä]' : c === 'i' ? '[iîï]' : c === 'o' ? '[oôö]' : c === 'u' ? '[uùûü]' : c === 'c' ? '[cç]' : c).join('') + ')', 'gi'), '<mark>$1</mark>');
+    return out;
+  };
+  let headHit = -1;
+  if (!flat && exact < 0 && /^\d/.test(num)) {
+    const want = norm('article ' + num.replace(/er$/i, ''));
+    headHit = doc.heads.find(i => { const t = norm(doc.items[i].text).replace(/^(article \d+)er\b/, '$1'); return t === want || t.startsWith(want + ' ') || t.startsWith(want + ':'); }) ?? -1;
+  }
+  const res = (exact >= 0 ? [exact] : []).concat(hits.filter(k => k !== exact)).slice(0, 60);
+  return `${headHit >= 0 ? `<ul class="qlist" style="margin-top:16px"><li><button class="open" data-node="${headHit}"><span class="t">Article trouvé</span><span class="q sn">${esc(doc.items[headHit].text)}</span></button></li></ul>` : ''}<p class="count">${exact >= 0 ? 'Article trouvé. ' : ''}${hits.length ? plural(hits.length, 'article contient', 'articles contiennent') + ' ces mots' + (hits.length > 60 ? ' (60 premiers affichés)' : '') : (exact >= 0 ? '' : 'Aucun résultat.')}</p>
+  <ul class="qlist">${res.map(k => { const x = doc.items[k]; return `<li><button class="open" data-hit="${k}"><span class="t">${esc(artLabel(x))}${x.ab ? '<span class="ex nolink">abrogé</span>' : ''}</span><span class="q sn">${snip(x)}</span></button></li>`; }).join('')}</ul>
+  <button class="link" data-act="clearSearch">${flat ? 'Revenir aux articles' : 'Revenir au plan'}</button>`;
+}
+after.texte = () => {
+  if (reader?.focus != null) {
+    const doc = textCache[reader.id];
+    const el = $('art-' + reader.focus);
+    if (el) el.scrollIntoView({block: 'start'});
+  }
+};
+
+/* ---------- liens utiles ---------- */
+// une catégorie = un titre et des liens [nom, précision, adresse]
+const LIENS = [
+  {titre: 'L\u2019examen', liens: [
+    ['Calendrier des examens de déontologie', 'Conseil national des barreaux (CNB)', 'https://cnb.avocat.fr/agenda-des-examens-en-deontologie'],
+    ['Arrêté du 30 avril 2012', 'Programme et modalités de l\u2019examen, Légifrance', 'https://www.legifrance.gouv.fr/loda/id/LEGITEXT000025858597']
+  ]},
+  {titre: 'Textes et décisions', liens: [
+    ['Loi du 31 décembre 1971', 'Loi n° 71-1130 sur la profession d\u2019avocat, texte complet à jour, Légifrance', 'https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006068396'],
+    ['Décret du 27 novembre 1991', 'Décret n° 91-1197 organisant la profession d\u2019avocat, texte complet à jour, Légifrance', 'https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006078311'],
+    ['Règlement intérieur national (RIN)', 'Texte officiel et PDF à jour, CNB', 'https://cnb.avocat.fr/reglement-interieur-national-de-la-profession-d-avocat-rin'],
+    ['Code de déontologie annoté', 'RIN et règles propres à Paris (signalées par la lettre P), avec annotations, barreau de Paris', 'https://codedeonto.avocatparis.org/'],
+    ['Décisions disciplinaires', 'Décisions des conseils de discipline classées par thème, Conférence des bâtonniers', 'https://www.conferencedesbatonniers.com/decisions-disciplinaires'],
+    ['Article 98 du décret du 27 novembre 1991', 'Professions dispensées de la formation et du CAPA, Légifrance', 'https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000048506949']
+  ]},
+  {titre: 'Déontologie européenne', liens: [
+    ['Charte de l\u2019avocat européen et code de déontologie des avocats européens', 'Les deux textes dans un PDF, édition 2025, CCBE', 'https://www.ccbe.eu/fileadmin/speciality_distribution/public/documents/DEONTOLOGY/DEON_CoC/FR_DEON_CoC_rev_2025.pdf']
+  ]},
+  {titre: 'Guides du CNB', liens: [
+    ['Lutte contre le blanchiment', 'Guide pratique, 2025 (thème 7)', 'https://cnb.avocat.fr/medias/cnb-guidepratique-lutte-blanchiment-capitaux-et-financement-terrorisme-2025-68f7b32b1b2895.27005953.pdf'],
+    ['L\u2019exercice du droit', 'Vademecum, 2026 (thème 13)', 'https://cnb.avocat.fr/medias/vademecum---l-exercice-du-droit-v6---2026-6af1de8ce28015.68390124.pdf'],
+    ['Activités commerciales dérogatoires', 'Guide pratique, 2023 (thème 14)', 'https://cnb.avocat.fr/medias/guide-pratique---deontologie-et-activites-commerciales-derogatoires---2023-6a9eb41c9dbee3.28750028.pdf'],
+    ['La communication des avocats', 'Vademecum, 2023 (thème 15)', 'https://cnb.avocat.fr/medias/cnb-vademecum-communication-des-avocats-2023-68f7815619c912.87094910.pdf'],
+    ['La spécialisation', 'Guide pratique, 2024 (thème 17)', 'https://cnb.avocat.fr/medias/cnb-guidepratique-la-specialisation-avenir-profession-2024-68f8a8199a8c77.03912480.pdf'],
+    ['La collaboration', 'Guide pratique, 2025 (thème 24)', 'https://cnb.avocat.fr/medias/cnb-guidepratique-de-la-collaboration-2025-68f7a711b33de8.05483935.pdf'],
+    ['Les structures d\u2019exercice', 'Vademecum, 2026 (thème 26)', 'https://cnb.avocat.fr/medias/vademecum---structure-d-exercice-de-la-profession-d-avocat---2026-6abe792d5764a2.81208695.pdf'],
+    ['Déontologie et intelligence artificielle', 'Guide pratique, 2026', 'https://cnb.avocat.fr/medias/guide-deontologie-ia-6a4cef5ea1d577.28126431.pdf'],
+    ['Tous les guides', 'Liste complète sur le site du CNB', 'https://cnb.avocat.fr/guides-pratiques']
+  ]},
+  {titre: 'Les institutions de la profession', liens: [
+    ['Conseil national des barreaux (CNB)', 'Représente la profession au niveau national', 'https://www.cnb.avocat.fr/'],
+    ['Conférence des bâtonniers', 'Représente les barreaux autres que Paris', 'https://www.conferencedesbatonniers.com/'],
+    ['Barreau de Paris', 'Site de l\u2019ordre des avocats de Paris', 'https://www.avocatparis.org/']
+  ]},
+  {titre: 'Les barreaux', liens: [
+    ['Annuaire des barreaux français', 'Coordonnées des ordres, CNB', 'https://cnb.avocat.fr/annuaire-des-barreaux-francais']
+  ]},
+  {titre: 'Les écoles d\u2019avocats', liens: [
+    ['ALIÉNOR', 'Bordeaux', 'https://www.eda-alienor.com/'],
+    ['ECOA', 'Centre-Ouest, Poitiers', 'https://www.avocats-ecoa.fr/'],
+    ['EDA Centre Sud', 'Montpellier', 'https://www.edacentresud.com/'],
+    ['EDAGO', 'Grand Ouest, Bruz (près de Rennes)', 'https://edago.fr/'],
+    ['EDARA', 'Rhône-Alpes, Lyon', 'https://www.edara.fr/'],
+    ['EDASE', 'Sud-Est, Marseille', 'https://www.edase.fr/'],
+    ['EFA', 'Toulouse', 'https://www.efa-toulouse.fr/'],
+    ['EFB', 'Paris, Issy-les-Moulineaux', 'https://www.efb.fr/'],
+    ['ERAGE', 'Grand Est, Strasbourg', 'https://www.erage.eu/'],
+    ['HEDAC', 'Versailles, Viroflay', 'https://www.hedac.fr/'],
+    ['IXAD', 'Nord-Ouest, Lille', 'https://www.ixad.fr/']
+  ]},
+  {titre: 'Les manuels de référence', liens: [
+    ['Déontologie de la profession d\u2019avocat', 'T. Revet, J. Laurent, B. Chaffois, C. Boërio et K. Moya, LGDJ, 10e édition, décembre 2026', 'https://www.lgdj-editions.fr/livres/deontologie-de-la-profession-davocat/9782275165677'],
+    ['Règles de la profession d\u2019avocat 2027/2028', 'S. Bortoluzzi, D. Piau et T. Wickers, Dalloz Action, 19e édition, août 2026', 'https://boutique.lefebvre-dalloz.fr/regles-de-la-profession-d-avocat.html'],
+    ['La déontologie de l\u2019avocat', 'J.-J. Taisne, Dalloz, Connaissance du droit, 13e édition, juin 2025. Ouvrage court (244 pages), surtout utile pour se familiariser avec la matière.', 'https://www.lgdj.fr/la-deontologie-de-l-avocat-9782247240647.html']
+  ]},
+  {titre: 'Podcasts et émissions', liens: [
+    ['La profession d\u2019avocat aujourd\u2019hui', 'Au nom du droit, France Culture, avec Julie Couturier, présidente du CNB. 15 octobre 2026, 59 minutes', 'https://www.radiofrance.fr/franceculture/podcasts/au-nom-du-droit/la-profession-d-avocat-aujourd-hui-8157216'],
+    ['La procédure disciplinaire simplifiée', 'Webinaire du CNB, 26 mars 2025, vidéo YouTube (thème 20)', 'https://www.youtube.com/watch?v=SplgyJecE3k'],
+    ['Secret professionnel, perquisitions, écoutes téléphoniques : comment défendre à l\u2019ère du soupçon ?', 'Débat de la Grande Rentrée des Avocats 2025, avec Vincent Nioré, vidéo YouTube (thème 2)', 'https://www.youtube.com/watch?v=25Y3eC68jX0'],
+    ['Les obligations des avocats en matière de lutte contre le blanchiment et le financement du terrorisme et de gel des avoirs', 'Formation du barreau de Paris, 11 mars 2025, avec David Lévy et Jean-Charles Krebs, vidéo YouTube (thème 7)', 'https://www.youtube.com/watch?v=8dMc9JfloaI'],
+    ['Lutte contre le blanchiment : la mobilisation par l\u2019autorégulation', 'Colloque du CNB, 23 janvier 2025, trois tables rondes en vidéo (thème 7)', 'https://cnb.avocat.fr/lutte-contre-la-fraude-et-le-blanchiment-d-argent-1'],
+    ['L\u2019avocat et le braconnier du droit', 'Débat de la Grande Rentrée des Avocats 2025, avec Jean Brouin, vidéo YouTube (thème 13)', 'https://www.youtube.com/watch?v=uU5gn9ZicK0'],
+    ['Match de déontologie : experts-comptables contre avocats', 'Conférence du barreau de Paris et de l\u2019Ordre des experts-comptables, 2 octobre 2024, sur le secret professionnel et la responsabilité pénale, vidéo YouTube (thème 2)', 'https://www.youtube.com/watch?v=hB5WX7kDuT8']
+  ]}
+];
+function vLiens() {
+  return `
+  <section class="intro"><h1>Liens utiles</h1></section>
+  ${LIENS.map(c => `<details class="lcat"><summary><h2>${esc(c.titre)}</h2><span class="lnb">${plural(c.liens.length, 'lien')}</span></summary>${c.note ? `<p class="muted">${esc(c.note)}</p>` : ''}<ul>${c.liens.map(([n, d, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><span class="ln">${esc(n)}</span><span class="ld">${esc(d)}</span></a></li>`).join('')}</ul></details>`).join('')}`;
+}
+
+/* ---------- à propos ---------- */
+function vApropos() {
+  return `
+  <section class="intro"><h1>À propos</h1></section>
+  <div class="legal">
+    <h2>1. Objet</h2>
+    <p>AutoDéonto est une application web conçue pour apporter une aide aux personnes préparant l’examen de contrôle des connaissances en déontologie et réglementation professionnelle, pour l’accès dérogatoire à la profession d’avocat (<a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000048506949" target="_blank" rel="noopener">article 98 du décret du 27 novembre 1991</a>).</p>
+    <h2>2. Avertissement</h2>
+    <p>AutoDéonto a été développée en grande partie avec une intelligence artificielle et peut donc contenir des erreurs, sur le fond et sur la forme.</p>
+    <p>AutoDéonto est proposée à titre purement informatif, sans garantie d’exactitude, d’exhaustivité ni de mise à jour.</p>
+    <p>AutoDéonto ne remplace ni les textes officiels, ni vos manuels et cours. Il est impératif de toujours vérifier les réponses à la source.</p>
+    <p>AutoDéonto ne constitue pas un conseil juridique et ne garantit pas la réussite à l’examen. Vous l’utilisez sous votre seule responsabilité.</p>
+    <h2>3. Remerciements</h2>
+    <p>Je remercie mes deux chats pour leur soutien pendant mes révisions.</p>
+  </div>`;
+}
+
+/* ---------- mentions légales ---------- */
+function vMentions() {
+  const a = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  return `
+  <section class="intro"><h1>Mentions légales</h1></section>
+  <div class="legal">
+    <h2>Éditeur</h2>
+    <p>AutoDéonto est un site gratuit, édité à titre non professionnel. L’éditeur a choisi de rester anonyme, comme le permet l’${a('https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049568614', 'article 1-1, II, de la loi du 21 juin 2004')}.</p>
+    <p>Contact ou signalement d’une erreur : ${a('https://github.com/AutoDeonto/AutoDeonto/issues', 'page de signalement du site')} (messages publics, compte GitHub nécessaire).</p>
+    <h2>Hébergeur</h2>
+    <p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+    <p>Une demande de droit de réponse s’adresse à l’hébergeur, qui la transmet à l’éditeur.</p>
+    <h2>Données personnelles et cookies</h2>
+    <p>Le site n’a ni compte utilisateur, ni publicité, ni mesure d’audience, et l’éditeur ne dépose aucun cookie.</p>
+    <p>Les questions, avec vos ajouts et modifications, sont enregistrées uniquement dans votre navigateur. L’éditeur n’y a pas accès. Vous pouvez les effacer en supprimant les données du site dans les réglages du navigateur.</p>
+    <p>L’hébergeur, GitHub, enregistre l’adresse IP des visiteurs pour des raisons de sécurité (${a('https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement', 'politique de confidentialité')}).</p>
+    <h2>Contenu</h2>
+    <p>Les questions ont été rédigées avec une intelligence artificielle et peuvent contenir des erreurs : voir l’avertissement de la page <a href="#a-propos">À propos</a>. Seuls les textes officiels font foi.</p>
+  </div>`;
+}
+
+/* ---------- événements ---------- */
+function go(v) {
+  const h = {home: '', questions: 'questions', import: 'questions', edit: 'questions', textes: 'textes', texte: 'textes', liens: 'liens', mentions: 'mentions', apropos: 'a-propos'}[v] ?? '';
+  view = v; confirmWipe = false; editing = v === 'edit' ? editing : null;
+  if (location.hash.slice(1) !== h) { navLock = true; location.hash = h; }
+  render(); scrollTo(0, 0);
+}
+let navLock = false;
+$('nav').addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return;
+  e.preventDefault();
+  go(routeFromHashStr(a.getAttribute('href').slice(1)));
+});
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act],[data-go],[data-pick],[data-edit],[data-rm],[data-theme],[data-text],[data-node],[data-hit]');
+  if (!t || t.disabled) return;
+  if (t.dataset.go) { go(t.dataset.go); return; }
+  if (t.dataset.pick !== undefined) {
+    if (!quiz || quiz.checked || quiz.back != null) return;
+    quiz.pick = +t.dataset.pick;
+    render();
+    return;
+  }
+  if (t.dataset.theme !== undefined) { startQuiz(t.dataset.theme); return; }
+  if (t.dataset.text) { reader = null; openText(t.dataset.text); return; }
+  if (t.dataset.node !== undefined) { reader.node = +t.dataset.node; reader.focus = null; render(); scrollTo(0, 0); return; }
+  if (t.dataset.hit !== undefined) { const k = +t.dataset.hit; openText(reader.id, nodeOf(textCache[reader.id], k), k); return; }
+  if (t.dataset.edit) { const q = qById(t.dataset.edit); if (!q) return; editing = {...blankDraft(), ...q, choices: q.choices.slice()}; view = 'edit'; render(); scrollTo(0, 0); return; }
+  if (t.dataset.rm !== undefined) {
+    readDraft();
+    const k = +t.dataset.rm;
+    editing.choices.splice(k, 1);
+    if (editing.answer === k) editing.answer = null; else if (editing.answer > k) editing.answer--;
+    render(); return;
+  }
+  switch (t.dataset.act) {
+    case 'again': startQuiz(lastTheme); break;
+    case 'mini': startMini(); break;
+    case 'redo': { const mini = lastResult.mini; startQuiz(lastResult.theme, [...new Set(lastResult.rows.filter(x => { const q = qById(x.id); return q && x.pick !== q.answer; }).map(x => x.id))]); if (quiz) quiz.mini = mini; break; }
+    case 'check': check(); break;
+    case 'prev': prevQuestion(); break;
+    case 'next': nextQuestion(); break;
+    case 'new': editing = blankDraft(); view = 'edit'; render(); scrollTo(0, 0); break;
+    case 'addChoice': readDraft(); editing.choices.push(''); render(); $('eC' + (editing.choices.length - 1))?.focus(); break;
+    case 'cancelEdit': editing = null; view = 'questions'; render(); scrollTo(0, 0); break;
+    case 'del': {
+      const id = editing.id;
+      forget(db.questions.filter(q => q.id === id));
+      db.questions = db.questions.filter(q => q.id !== id); save();
+      flash = {ok: true, html: 'Question supprimée.'};
+      editing = null; view = 'questions'; render(); scrollTo(0, 0); break;
+    }
+    case 'askwipe': confirmWipe = true; render(); break;
+    case 'nowipe': confirmWipe = false; render(); break;
+    case 'wipe': forget(db.questions); db.questions = []; confirmWipe = false; save(); flash = {ok: true, html: 'Toutes les questions ont été supprimées.'}; render(); break;
+    case 'doImport': doImport(); break;
+    case 'textList': go('textes'); break;
+    case 'plan': reader.node = null; reader.focus = null; render(); scrollTo(0, 0); break;
+    case 'clearSearch': reader.q = ''; render(); break;
+    case 'copyFormat':
+      navigator.clipboard?.writeText(FORMAT).then(() => { $('copyBtn').textContent = 'Exemple copié'; }, () => { $('copyBtn').textContent = 'Copie impossible : sélectionnez le texte'; });
+      break;
+  }
+});
+$('quit').addEventListener('click', () => { if (quiz) finish(); });
+document.addEventListener('submit', e => {
+  if (e.target.id === 'ef') { e.preventDefault(); saveDraft(); }
+  if (e.target.id === 'tsf') { e.preventDefault(); reader.q = $('tq').value; reader.node = null; reader.focus = null; render(); $('tq')?.blur(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'fText') {
+    qFilter.text = e.target.value;
+    const pos = e.target.selectionStart;
+    render();
+    const f = $('fText'); f.focus(); f.setSelectionRange(pos, pos);
+  } else if (e.target.id === 'iText') { importText = e.target.value; snap(); }
+  else if (view === 'edit') { readDraft(); snap(); }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'fTheme') { qFilter.theme = e.target.value; render(); }
+  if (e.target.id === 'iFile' && e.target.files[0]) {
+    const fr = new FileReader();
+    fr.onload = () => { importText = String(fr.result); $('iText').value = importText; snap(); };
+    fr.readAsText(e.target.files[0]);
+  }
+  if (view === 'edit' && e.target.name === 'good') readDraft();
+});
+addEventListener('hashchange', () => {
+  if (navLock) { navLock = false; return; }
+  if (view === 'quiz') return;
+  const r = routeFromHash();
+  if (r === 'questions' && (view === 'edit' || view === 'import')) return;
+  if (r === 'textes' && view === 'texte') return;
+  view = r; confirmWipe = false; render(); scrollTo(0, 0);
+});
+
+/* ---------- reprise après mise à jour de la page ---------- */
+function snap() {
+  try { window.claude?.hot?.snapshot(() => ({view, quiz, lastResult, editing, importText, lastTheme, reader})); } catch (e) {}
+}
+function start(d) {
+  load();
+  showWarn();
+  view = routeFromHash();
+  if (d && d.view) {
+    ({quiz = null, lastResult = null, editing = null, importText = '', lastTheme = '', reader = null} = d);
+    if (quiz && !Array.isArray(quiz.order)) quiz = null;
+    if (d.view === 'quiz' && quiz) view = 'quiz';
+    else if (d.view === 'result' && lastResult) view = 'result';
+    else if (d.view === 'edit' && editing) view = 'edit';
+    else if (d.view === 'import') view = 'import';
+    else if (d.view === 'texte' && reader && textById(reader.id)) view = 'texte';
+  }
+  render();
+  loadPack();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
