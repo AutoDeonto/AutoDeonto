@@ -62,15 +62,12 @@ nav a[aria-current=page]{color:var(--ink);border-color:var(--acc)}
 .btn.main{background:var(--acc-bg);border-color:var(--acc-bg);color:#fff}
 .btn.full{width:100%}
 .btn.small{min-height:40px;padding:6px 12px;font-size:15px}
-.btn.danger{color:var(--ko);border-color:var(--ko)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .link{background:none;border:0;padding:8px 0;color:var(--acc);font-weight:600;cursor:pointer;min-height:44px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
 input[type=text],input[type=url],input[type=search],select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 textarea{min-height:88px;resize:vertical;line-height:1.45}
-.field{margin:0 0 18px}
-.hint{color:var(--soft);font-size:14px;margin-top:6px}
 .muted{color:var(--soft)}
 .sec{margin-top:28px}
 .sec h2{font-size:20px;margin-bottom:12px}
@@ -101,8 +98,8 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 .tgroup .theme .tn{font-size:17px}
 .theme.all{background:var(--acc-bg);border-color:var(--acc-bg);color:#fff}
 .theme.all .tm{color:#fff;opacity:.85}
-.row2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
 .empty{border:2px dashed var(--line);border-radius:14px;padding:24px 20px;margin-top:24px;text-align:center}
+.loading{padding:32px 0;text-align:center;color:var(--soft)}
 .empty h2{font-size:21px;margin-bottom:8px}
 .empty p{color:var(--soft);margin-bottom:16px}
 .note{background:var(--panel);border-radius:10px;padding:12px 14px;font-size:15px;margin-top:16px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -142,9 +139,6 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 .review .rq{font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.35;margin-bottom:10px}
 .review .yours{color:var(--ko);margin-bottom:4px}
 .review .right{color:var(--ok);margin-bottom:8px;font-weight:600}
-/* questions */
-.toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px}
-.filters{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:16px}
 .qlist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
 .qlist li{border:1px solid var(--line);border-radius:12px}
 .qlist button.open{width:100%;text-align:left;background:none;border:0;padding:14px;cursor:pointer;display:block}
@@ -152,20 +146,9 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 .qlist .t{font-size:13px;color:var(--soft);font-weight:600}
 .qlist .q{font-family:var(--serif);font-size:17px;line-height:1.35;margin-top:2px}
 .qlist .ex{font-size:12px;font-weight:700;color:var(--acc);margin-left:6px}
-.qlist .nolink{color:var(--ko)}
 .count{color:var(--soft);font-size:15px;margin-top:14px}
-.choice-edit{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;margin-bottom:8px}
-.choice-edit input[type=radio]{width:24px;height:24px;margin:0 auto;accent-color:var(--ok)}
-.choice-edit .x{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:20px;line-height:1}
 .err{color:var(--ko);font-weight:600;margin-top:8px}
-.msg{border-radius:10px;padding:12px 14px;margin-top:14px}
-.msg.ok{background:var(--ok-bg)}
-.msg.ko{background:var(--ko-bg)}
-.msg ul{margin:6px 0 0;padding-left:20px}
-pre{background:var(--panel);border-radius:10px;padding:14px;font-size:13px;line-height:1.5;overflow-x:auto;margin:10px 0 0}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.confirm{border:2px solid var(--ko);border-radius:12px;padding:14px;margin-top:14px}
-.confirm p{margin-bottom:12px;font-weight:600}
 /* textes */
 .tbar{padding-top:14px}
 .ttitle{font-size:22px;line-height:1.25;margin-top:4px}
@@ -224,7 +207,6 @@ pre{background:var(--panel);border-radius:10px;padding:14px;font-size:13px;line-
 .pn{justify-content:space-between;margin-top:24px}
 .sn{font-size:15px!important}
 mark{background:light-dark(#fff1a8,#5a4b00);color:inherit;border-radius:2px}
-.warn{background:var(--ko-bg);padding:10px 16px;font-size:14px;text-align:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (min-width:640px){.intro h1{font-size:44px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -259,13 +241,12 @@ mark{background:light-dark(#fff1a8,#5a4b00);color:inherit;border-radius:2px}
     <a href="#a-propos">À propos</a>
   </nav>
 </header>
-<div id="warn"></div>
 <main class="wrap" id="app" aria-live="polite"><p class="muted" style="padding-top:24px">Chargement…</p></main>
 <footer class="foot" id="foot"><a href="#mentions">Mentions légales</a></footer>
 
 <script>
 {
-const KEY = 'qcm-deonto-v1';
+const KEY = 'autodeonto-questions', OLD_KEY = 'qcm-deonto-v1';
 const LETTERS = 'ABCDEFGH';
 // Programme de l'examen (arrêté du 30 avril 2012, examen de l'article 98-1 du décret n° 91-1197)
 const PROGRAMME = [
@@ -304,9 +285,8 @@ const PROGRAMME = [
   "Les réclamations",
   "Les mesures préventives"
 ];
-const OLD_THEMES = {'Secret professionnel': PROGRAMME[1], 'Serment et principes': PROGRAMME[0], 'Honoraires': PROGRAMME[27]};
 // thème 0 : hors programme officiel, pour les questions de culture générale à l'oral
-const THEME0 = "Histoire et culture générale de la profession"; // ancien intitulé unique, gardé pour les questions personnelles
+const THEME0 = "Histoire et culture générale de la profession";
 const CULTURE = [
   "Histoire de la profession",
   "Origine des mots et des symboles de la profession",
@@ -329,84 +309,47 @@ const SECTIONS = [
 const themeNum = t => t === THEME0 ? 0 : (PROGRAMME.indexOf(t) + 1 || -1);
 const themeKey = t => { const c = CULTURE.indexOf(t); if (c >= 0) return (c + 1) / 10; const n = themeNum(t); return n < 0 ? 999 : n; };
 const tlabel = t => { const c = CULTURE.indexOf(t); if (c >= 0) return '0-' + (c + 1) + '. ' + t; const n = themeNum(t); return n >= 0 ? n + '. ' + t : t; };
-// accepte « 2 », 2, « 2. Le secret… » ou l'intitulé exact (sans tenir compte des accents ni de la casse)
+// « 2 » donne le thème 2 du programme, « 0-1 » le premier thème de culture générale
 function resolveTheme(v) {
-  const s = String(v ?? '').trim();
-  if (!s) return '';
-  const c = s.match(/^0\s*[-–]\s*(\d)(?!\d)/);
-  if (c && CULTURE[+c[1] - 1]) return CULTURE[+c[1] - 1];
-  const m = s.match(/^(\d{1,2})(?:\s*[.)\-–]\s*.*)?$/);
-  if (m && +m[1] >= 1 && +m[1] <= PROGRAMME.length) return PROGRAMME[+m[1] - 1];
-  if (m && +m[1] === 0) return THEME0;
-  const f = [THEME0, ...CULTURE, ...PROGRAMME].find(t => norm(t) === norm(s.replace(/\.$/, '')));
-  return f || OLD_THEMES[s] || s;
+  const c = String(v ?? '').match(/^0-(\d)$/);
+  return (c ? CULTURE[c[1] - 1] : PROGRAMME[v - 1]) || '';
 }
-const SOURCE_TYPES = ['RIN', 'Loi de 1971', 'Décret de 1991', 'Code de déontologie (décret 2023)', 'Code pénal', 'Jurisprudence', 'Autre'];
 
 
-/* ---------- stockage ---------- */
-let canStore = true;
-let db = {questions: [], history: [], gone: []};
+/* ---------- questions ---------- */
+/* La liste vient de questions.json. Une copie reste dans le navigateur, pour un affichage immédiat à la visite suivante. */
+let db = {questions: []};
+let loadError = false;
 function load() {
   try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) {
-      const d = JSON.parse(raw);
-      db.questions = Array.isArray(d.questions) ? d.questions : [];
-      db.history = Array.isArray(d.history) ? d.history : [];
-      db.gone = Array.isArray(d.gone) ? d.gone : [];
-      for (const q of db.questions) q.theme = OLD_THEMES[q.theme] || q.theme;
-      db.questions = db.questions.filter(q => !q.sample);
-      for (const h of db.history) {
-        if (OLD_THEMES[h.theme]) h.theme = OLD_THEMES[h.theme];
-        if (h.per) h.per = Object.fromEntries(Object.entries(h.per).map(([k, v]) => [OLD_THEMES[k] || k, v]));
-      }
-      return;
-    }
-  } catch (e) { canStore = false; }
-  save();
-}
-function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(db)); }
-  catch (e) { canStore = false; showWarn(); }
-}
-/* questions fournies avec l'appli : ajoutées une fois, corrigées à distance,
-   sans toucher à celles que l'utilisateur a modifiées ou supprimées */
-function forget(list) { for (const q of list) if (q.pack && !db.gone.includes(q.id)) db.gone.push(q.id); }
-async function loadPack() {
-  try {
-    const res = await fetch('questions.json');
-    if (!res.ok) return;
-    const raw = await res.json();
-    const byId = new Map(db.questions.map(q => [q.id, q]));
-    const byText = new Map(db.questions.map(q => [norm(q.q), q]));
-    const before = JSON.stringify(db.questions);
-    for (const item of raw) {
-      if (!item.id || db.gone.includes(item.id)) continue;
-      const q = parseImport(JSON.stringify([item])).ok?.[0];
-      if (!q) continue;
-      const cur = byId.get(item.id);
-      if (cur) { if (!cur.edited) Object.assign(cur, q); }
-      else if (!byText.has(norm(q.q))) db.questions.push({...q, id: item.id, pack: true});
-    }
-    // retire les questions supprimées du site, sauf celles que l’utilisateur a modifiées
-    const ids = new Set(raw.map(r => r.id));
-    if (ids.size) db.questions = db.questions.filter(q => !q.pack || q.edited || ids.has(q.id));
-    if (JSON.stringify(db.questions) === before) return;
-    save();
-    if (view === 'home' || view === 'questions') render();
+    db.questions = JSON.parse(localStorage.getItem(KEY))?.questions || [];
+    // ancienne copie : effacée, sauf si elle contient des questions ajoutées ou modifiées par l’utilisateur
+    const old = JSON.parse(localStorage.getItem(OLD_KEY));
+    if (old && !(old.questions || []).some(q => !q.pack || q.edited)) localStorage.removeItem(OLD_KEY);
   } catch (e) {}
 }
-function showWarn() {
-  document.getElementById('warn').innerHTML = canStore ? '' :
-    '<div class="warn">Ce navigateur ne permet pas d\u2019enregistrer : vos questions et scores seront perdus en fermant la page.</div>';
+function toQuestion(r) {
+  return {id: r.id, theme: resolveTheme(r.theme), q: r.question, choices: r.choix, answer: LETTERS.indexOf(r.bonne_reponse), expl: r.explication || '', stype: r.source_type || '', sref: r.source_ref || '', surl: r.source_lien || ''};
+}
+async function loadQuestions() {
+  loadError = false;
+  const before = JSON.stringify(db.questions);
+  try {
+    const res = await fetch('questions.json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const list = (await res.json()).map(toQuestion).filter(q => q.id && q.theme && q.q && q.choices?.[q.answer]);
+    if (!list.length) throw new Error('liste vide');
+    db.questions = list;
+  } catch (e) { loadError = !db.questions.length; }
+  if (!loadError && JSON.stringify(db.questions) === before) return;
+  if (!loadError) try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {}
+  if (view === 'home') render(); else renderMaj();
 }
 
 /* ---------- utilitaires ---------- */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
-const uid = () => 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function themes(all) {
   const m = new Map(all ? [...CULTURE, ...PROGRAMME].map(t => [t, 0]) : []);
@@ -428,17 +371,12 @@ function sourceHtml(q) {
 }
 
 /* ---------- état d'écran ---------- */
-let view = 'home';      // home | quiz | result | questions | edit | import | textes | texte
+let view = 'home';      // home | quiz | result | textes | texte | liens | mentions | apropos
 let quiz = null;        // {theme, order, pos, pick, checked, done}
 let lastResult = null;
-let editing = null;     // brouillon de question
-let qFilter = {text: '', theme: ''};
-let flash = null;       // message après import ou enregistrement
-let confirmWipe = false;
 
 function routeFromHash() { return routeFromHashStr(location.hash.slice(1)); }
 function routeFromHashStr(h) {
-  if (h === 'questions') return 'questions';
   if (h === 'textes') return 'textes';
   if (h === 'liens') return 'liens';
   if (h === 'mentions') return 'mentions';
@@ -446,20 +384,23 @@ function routeFromHashStr(h) {
   return 'home';
 }
 
+function renderMaj() {
+  $('maj').hidden = view === 'quiz' || !db.questions.length;
+  $('maj').innerHTML = `<span><u>Dernière mise à jour</u> : ${MAJ}</span><span><u>Nombre de questions</u> : ${db.questions.length}</span>`;
+}
 function render() {
   const inQuiz = view === 'quiz';
   $('nav').hidden = inQuiz;
   $('quit').hidden = !inQuiz;
   $('foot').hidden = inQuiz;
   $('tagline').hidden = inQuiz;
-  $('maj').hidden = inQuiz || !db.questions.length;
-  $('maj').innerHTML = `<span><u>Dernière mise à jour</u> : ${MAJ}</span><span><u>Nombre de questions</u> : ${db.questions.length}</span>`;
-  const tab = ['questions', 'edit', 'import', 'mentions'].includes(view) ? '' : ['textes', 'texte'].includes(view) ? '#textes' : view === 'liens' ? '#liens' : view === 'apropos' ? '#a-propos' : '#';
+  renderMaj();
+  const tab = view === 'mentions' ? '' : ['textes', 'texte'].includes(view) ? '#textes' : view === 'liens' ? '#liens' : view === 'apropos' ? '#a-propos' : '#';
   for (const a of $('nav').querySelectorAll('a')) {
     if (!inQuiz && a.getAttribute('href') === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   }
   const app = $('app');
-  app.innerHTML = ({home: vHome, quiz: vQuiz, result: vResult, questions: vQuestions, edit: vEdit, import: vImport, textes: vTextes, texte: vTexte, liens: vLiens, mentions: vMentions, apropos: vApropos}[view] || vHome)();
+  app.innerHTML = ({home: vHome, quiz: vQuiz, result: vResult, textes: vTextes, texte: vTexte, liens: vLiens, mentions: vMentions, apropos: vApropos}[view] || vHome)();
   after[view]?.();
   snap();
 }
@@ -471,7 +412,8 @@ const openGroups = new Set(); // garde les rubriques ouvertes au retour d’un Q
 after.home = () => { for (const d of document.querySelectorAll('.tgroup')) d.addEventListener('toggle', () => { d.open ? openGroups.add(d.id) : openGroups.delete(d.id); }); };
 function vHome() {
   const n = db.questions.length;
-  if (!n) return `<div class="empty"><h2>Aucune question pour l\u2019instant</h2><p>Importez une liste de questions ou ajoutez-les une par une, puis revenez ici pour réviser.</p><button class="btn main" data-go="import">Importer des questions</button></div>`;
+  if (!n && loadError) return `<div class="empty" role="alert"><h2>Les questions n\u2019ont pas pu être chargées</h2><p>Vérifiez votre connexion internet, puis réessayez.</p><button class="btn main" data-act="reload">Réessayer</button></div>`;
+  if (!n) return `<p class="loading" role="status">Chargement des questions…</p>`;
   const card = (t, c, label) => {
     if (!c) return `<li><button class="theme none" disabled><span class="tn">${esc(label)}</span><span class="tm">Aucune question pour l\u2019instant</span></button></li>`;
     return `<li><button class="theme" data-theme="${esc(t)}">
@@ -624,173 +566,6 @@ function vResult() {
       ${sourceHtml(q)}
     </li>`).join('')}</ul>` : '<p class="muted">Toutes les réponses sont justes.</p>'}
   </section>`;
-}
-
-/* ---------- liste des questions ---------- */
-function vQuestions() {
-  const th = themes();
-  const f = norm(qFilter.text);
-  const list = db.questions.slice().sort((a, b) => themeKey(a.theme) - themeKey(b.theme)).filter(q => (!qFilter.theme || q.theme === qFilter.theme) && (!f || norm(q.q + ' ' + q.choices.join(' ') + ' ' + q.theme).includes(f)));
-  const m = flash; flash = null;
-  return `
-  ${m ? `<div class="msg ${m.ok ? 'ok' : 'ko'}" role="status">${m.html}</div>` : ''}
-  <div class="toolbar"><button class="btn main" data-act="new">Ajouter une question</button><button class="btn" data-go="import">Importer</button></div>
-  ${db.questions.length ? `
-  <div class="filters">
-    <div><label for="fText" class="sr">Rechercher</label><input type="search" id="fText" placeholder="Rechercher" value="${esc(qFilter.text)}"></div>
-    <div><label for="fTheme" class="sr">Thème</label><select id="fTheme"><option value="">Tous les thèmes</option>${th.map(([t, c]) => `<option value="${esc(t)}" ${t === qFilter.theme ? 'selected' : ''}>${esc(tlabel(t))} (${c})</option>`).join('')}</select></div>
-  </div>
-  <p class="count">${list.length === db.questions.length ? plural(db.questions.length, 'question') : `${list.length} sur ${db.questions.length}`}</p>
-  <ul class="qlist">${list.map(q => `<li><button class="open" data-edit="${esc(q.id)}"><span class="t">${esc(tlabel(q.theme))}${q.surl ? '' : '<span class="ex nolink">sans lien</span>'}</span><span class="q">${esc(q.q)}</span></button></li>`).join('')}</ul>
-  ${!list.length ? '<p class="muted">Aucune question ne correspond.</p>' : ''}
-  <div class="sec">${confirmWipe ? `<div class="confirm"><p>Supprimer les ${db.questions.length} questions ? Vos statistiques sont conservées.</p><div class="actions"><button class="btn danger" data-act="wipe">Tout supprimer</button><button class="btn" data-act="nowipe">Annuler</button></div></div>` : '<button class="link" style="color:var(--ko)" data-act="askwipe">Supprimer toutes les questions</button>'}</div>
-  ` : `<div class="empty"><h2>Aucune question</h2><p>Ajoutez une question ou importez une liste.</p></div>`}`;
-}
-
-/* ---------- édition ---------- */
-function blankDraft() { return {id: null, theme: qFilter.theme || '', q: '', choices: ['', '', '', ''], answer: null, expl: '', stype: '', sref: '', surl: ''}; }
-function vEdit() {
-  const d = editing;
-  const th = themes();
-  return `
-  <div class="qtop"><h1 style="font-size:24px">${d.id ? 'Modifier la question' : 'Nouvelle question'}</h1></div>
-  <form id="ef" novalidate style="margin-top:18px">
-    <div class="field"><label for="eTheme">Thème</label><select id="eTheme"><option value="">Choisir un thème</option>${themes(true).map(([t]) => `<option value="${esc(t)}" ${t === d.theme ? 'selected' : ''}>${esc(tlabel(t))}</option>`).join('')}</select></div>
-    <div class="field"><label for="eQ">Question</label><textarea id="eQ">${esc(d.q)}</textarea></div>
-    <fieldset class="field" style="border:0;padding:0;margin:0 0 18px">
-      <legend style="font-weight:600;font-size:15px;margin-bottom:4px">Réponses</legend>
-      <p class="hint" style="margin:0 0 10px">Cochez la bonne réponse.</p>
-      <div id="eChoices">${d.choices.map((c, k) => `<div class="choice-edit"><input type="radio" name="good" id="eGood${k}" value="${k}" ${d.answer === k ? 'checked' : ''} aria-label="Bonne réponse ${LETTERS[k]}"><input type="text" id="eC${k}" value="${esc(c)}" placeholder="Réponse ${LETTERS[k]}" aria-label="Réponse ${LETTERS[k]}">${d.choices.length > 2 ? `<button type="button" class="x" data-rm="${k}" aria-label="Retirer la réponse ${LETTERS[k]}">×</button>` : '<span></span>'}</div>`).join('')}</div>
-      ${d.choices.length < 6 ? '<button type="button" class="link" data-act="addChoice">Ajouter une réponse</button>' : ''}
-    </fieldset>
-    <div class="field"><label for="eExpl">Explication</label><textarea id="eExpl">${esc(d.expl)}</textarea></div>
-    <div class="row2">
-      <div class="field"><label for="eSType">Type de source</label><select id="eSType"><option value="">—</option>${[...new Set([...SOURCE_TYPES, d.stype].filter(Boolean))].map(s => `<option ${s === d.stype ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></div>
-      <div class="field"><label for="eSRef">Référence</label><input type="text" id="eSRef" value="${esc(d.sref)}" placeholder="Ex. Art. 2.1"></div>
-    </div>
-    <div class="field"><label for="eSUrl">Lien vers la source</label><input type="url" id="eSUrl" value="${esc(d.surl)}" placeholder="https://www.legifrance.gouv.fr/…"><p class="hint">Par exemple la page Légifrance de l\u2019article ou de la décision.</p></div>
-    <p class="err" id="eErr" role="alert"></p>
-    <div class="actions"><button class="btn main" type="submit">Enregistrer</button><button class="btn" type="button" data-act="cancelEdit">Annuler</button></div>
-    ${d.id ? '<div class="sec"><button type="button" class="link" style="color:var(--ko)" data-act="del">Supprimer cette question</button></div>' : ''}
-  </form>`;
-}
-function readDraft() {
-  if (!$('ef')) return;
-  const g = document.querySelector('input[name=good]:checked');
-  editing.theme = $('eTheme').value;
-  editing.q = $('eQ').value;
-  editing.choices = editing.choices.map((_, k) => $('eC' + k).value);
-  editing.answer = g ? +g.value : null;
-  editing.expl = $('eExpl').value;
-  editing.stype = $('eSType').value;
-  editing.sref = $('eSRef').value;
-  editing.surl = $('eSUrl').value;
-}
-function saveDraft() {
-  readDraft();
-  const d = editing, err = $('eErr');
-  const choices = d.choices.map(c => c.trim());
-  if (!d.theme.trim()) return err.textContent = 'Choisissez un thème.';
-  if (!d.q.trim()) return err.textContent = 'Écrivez la question.';
-  if (choices.some(c => !c)) return err.textContent = 'Remplissez chaque réponse, ou retirez celles qui sont vides.';
-  if (d.answer === null) return err.textContent = 'Cochez la bonne réponse.';
-  if (d.surl.trim() && !/^https?:\/\//i.test(d.surl.trim())) return err.textContent = 'Le lien doit commencer par https://';
-  const q = {id: d.id || uid(), theme: d.theme.trim(), q: d.q.trim(), choices, answer: d.answer, expl: d.expl.trim(), stype: d.stype, sref: d.sref.trim(), surl: d.surl.trim()};
-  const i = db.questions.findIndex(x => x.id === q.id);
-  if (i >= 0 && db.questions[i].pack) { q.pack = true; q.edited = true; }
-  if (i >= 0) db.questions[i] = q; else db.questions.push(q);
-  save();
-  flash = {ok: true, html: i >= 0 ? 'Question modifiée.' : 'Question ajoutée.'};
-  editing = null;
-  view = 'questions';
-  render();
-  scrollTo(0, 0);
-}
-
-/* ---------- import ---------- */
-const FORMAT = `[
-  {
-    "theme": 2,
-    "question": "Le secret professionnel de l'avocat est :",
-    "choix": [
-      "Général, absolu et illimité dans le temps",
-      "Limité à la durée du mandat",
-      "Absolu, sauf accord écrit du client"
-    ],
-    "bonne_reponse": "A",
-    "explication": "Le RIN pose que le secret est général, absolu et illimité dans le temps.",
-    "source_type": "RIN",
-    "source_ref": "Art. 2.1",
-    "source_lien": "https://cnb.avocat.fr/rin/titre-premier-des-principes"
-  }
-]`;
-let importText = '';
-function vImport() {
-  const m = flash; flash = null;
-  return `
-  <div class="qtop"><h1 style="font-size:24px">Importer des questions</h1></div>
-  <p class="muted" style="margin-top:8px">Collez une liste au format ci-dessous, ou choisissez un fichier .json. Une question déjà présente (même texte) est mise à jour au lieu d\u2019être ajoutée en double.</p>
-  ${m ? `<div class="msg ${m.ok ? 'ok' : 'ko'}" role="status">${m.html}</div>` : ''}
-  <div class="field" style="margin-top:18px"><label for="iFile">Fichier</label><input type="file" id="iFile" accept=".json,application/json,text/plain"></div>
-  <div class="field"><label for="iText">Ou collez le texte</label><textarea id="iText" style="min-height:180px;font-size:14px" spellcheck="false">${esc(importText)}</textarea></div>
-  <div class="actions"><button class="btn main" data-act="doImport">Importer</button><button class="btn" data-go="questions">Retour</button></div>
-  <section class="sec">
-    <h2>Format attendu</h2>
-    <p class="muted">« theme » est le numéro du thème dans le programme (1 à 34), ou « 0-1 » à « 0-4 » (entre guillemets) pour la culture générale. « bonne_reponse » est la lettre de la bonne réponse (A, B, C…). De 2 à 6 choix par question. « source_lien » est l\u2019adresse de la source (Légifrance, CNB…) ; les questions sans lien sont signalées dans la liste.</p>
-    <div class="actions" style="margin-top:10px"><button class="btn small" data-act="copyFormat" id="copyBtn">Copier l\u2019exemple</button></div>
-    <pre>${esc(FORMAT)}</pre>
-  </section>`;
-}
-function parseImport(text) {
-  let data;
-  try { data = JSON.parse(text); }
-  catch (e) { return {error: 'Le texte n\u2019est pas au bon format (JSON invalide). Vérifiez les guillemets, les virgules et les crochets.'}; }
-  if (data && !Array.isArray(data) && Array.isArray(data.questions)) data = data.questions;
-  if (!Array.isArray(data)) return {error: 'La liste doit commencer par [ et finir par ].'};
-  const ok = [], bad = [];
-  data.forEach((r, i) => {
-    const n = i + 1;
-    if (!r || typeof r !== 'object') return bad.push(`Question ${n} : ce n\u2019est pas une question.`);
-    const theme = resolveTheme(r.theme ?? r.thème);
-    const q = String(r.question ?? '').trim();
-    const choices = (Array.isArray(r.choix) ? r.choix : Array.isArray(r.choices) ? r.choices : []).map(c => String(c ?? '').trim());
-    let a = r.bonne_reponse ?? r.bonne_réponse ?? r.reponse ?? r.answer;
-    let answer = null;
-    if (typeof a === 'string' && /^[A-Ha-h]$/.test(a.trim())) answer = LETTERS.indexOf(a.trim().toUpperCase());
-    else if (typeof a === 'number' || (typeof a === 'string' && /^\d+$/.test(a.trim()))) answer = +a - 1;
-    if (!q) return bad.push(`Question ${n} : texte de la question manquant.`);
-    if (!theme) return bad.push(`Question ${n} : thème manquant.`);
-    if (choices.length < 2 || choices.length > 6) return bad.push(`Question ${n} : il faut de 2 à 6 choix.`);
-    if (choices.some(c => !c)) return bad.push(`Question ${n} : un des choix est vide.`);
-    if (answer === null || answer < 0 || answer >= choices.length) return bad.push(`Question ${n} : « bonne_reponse » doit être une lettre entre A et ${LETTERS[choices.length - 1]}.`);
-    const surl = String(r.source_lien ?? '').trim();
-    ok.push({theme, q, choices, answer, expl: String(r.explication ?? '').trim(), stype: String(r.source_type ?? '').trim(), sref: String(r.source_ref ?? '').trim(), surl: /^https?:\/\//i.test(surl) ? surl : ''});
-  });
-  return {ok, bad};
-}
-function doImport() {
-  const text = $('iText').value.trim();
-  importText = $('iText').value;
-  if (!text) { flash = {ok: false, html: 'Collez une liste ou choisissez un fichier.'}; return render(); }
-  const r = parseImport(text);
-  if (r.error) { flash = {ok: false, html: esc(r.error)}; return render(); }
-  let added = 0, updated = 0;
-  const byText = new Map(db.questions.map(q => [norm(q.q), q]));
-  for (const q of r.ok) {
-    const ex = byText.get(norm(q.q));
-    if (ex) { Object.assign(ex, q); updated++; }
-    else { const nq = {...q, id: uid()}; db.questions.push(nq); byText.set(norm(q.q), nq); added++; }
-  }
-  save();
-  const parts = [];
-  if (added) parts.push(plural(added, 'question ajoutée', 'questions ajoutées'));
-  if (updated) parts.push(plural(updated, 'question mise à jour', 'questions mises à jour'));
-  const head = parts.length ? parts.join(', ') + '.' : 'Aucune question importée.';
-  const tail = r.bad.length ? `<p style="margin-top:6px"><b>${plural(r.bad.length, 'question ignorée', 'questions ignorées')} :</b></p><ul>${r.bad.slice(0, 30).map(b => `<li>${esc(b)}</li>`).join('')}</ul>${r.bad.length > 30 ? `<p>… et ${r.bad.length - 30} autres.</p>` : ''}` : '';
-  flash = {ok: !r.bad.length && (added + updated) > 0, html: `<b>${head}</b>${tail}`};
-  if (!r.bad.length) { importText = ''; view = 'questions'; }
-  render();
-  scrollTo(0, 0);
 }
 
 /* ---------- textes ---------- */
@@ -1067,8 +842,8 @@ function vMentions() {
 
 /* ---------- événements ---------- */
 function go(v) {
-  const h = {home: '', questions: 'questions', import: 'questions', edit: 'questions', textes: 'textes', texte: 'textes', liens: 'liens', mentions: 'mentions', apropos: 'a-propos'}[v] ?? '';
-  view = v; confirmWipe = false; editing = v === 'edit' ? editing : null;
+  const h = {home: '', textes: 'textes', texte: 'textes', liens: 'liens', mentions: 'mentions', apropos: 'a-propos'}[v] ?? '';
+  view = v;
   if (location.hash.slice(1) !== h) { navLock = true; location.hash = h; }
   render(); scrollTo(0, 0);
 }
@@ -1079,7 +854,7 @@ $('nav').addEventListener('click', e => {
   go(routeFromHashStr(a.getAttribute('href').slice(1)));
 });
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-act],[data-go],[data-pick],[data-edit],[data-rm],[data-theme],[data-text],[data-node],[data-hit]');
+  const t = e.target.closest('[data-act],[data-go],[data-pick],[data-theme],[data-text],[data-node],[data-hit]');
   if (!t || t.disabled) return;
   if (t.dataset.go) { go(t.dataset.go); return; }
   if (t.dataset.pick !== undefined) {
@@ -1092,14 +867,6 @@ document.addEventListener('click', e => {
   if (t.dataset.text) { reader = null; openText(t.dataset.text); return; }
   if (t.dataset.node !== undefined) { reader.node = +t.dataset.node; reader.focus = null; render(); scrollTo(0, 0); return; }
   if (t.dataset.hit !== undefined) { const k = +t.dataset.hit; openText(reader.id, nodeOf(textCache[reader.id], k), k); return; }
-  if (t.dataset.edit) { const q = qById(t.dataset.edit); if (!q) return; editing = {...blankDraft(), ...q, choices: q.choices.slice()}; view = 'edit'; render(); scrollTo(0, 0); return; }
-  if (t.dataset.rm !== undefined) {
-    readDraft();
-    const k = +t.dataset.rm;
-    editing.choices.splice(k, 1);
-    if (editing.answer === k) editing.answer = null; else if (editing.answer > k) editing.answer--;
-    render(); return;
-  }
   switch (t.dataset.act) {
     case 'again': startQuiz(lastTheme); break;
     case 'mini': startMini(); break;
@@ -1107,79 +874,40 @@ document.addEventListener('click', e => {
     case 'check': check(); break;
     case 'prev': prevQuestion(); break;
     case 'next': nextQuestion(); break;
-    case 'new': editing = blankDraft(); view = 'edit'; render(); scrollTo(0, 0); break;
-    case 'addChoice': readDraft(); editing.choices.push(''); render(); $('eC' + (editing.choices.length - 1))?.focus(); break;
-    case 'cancelEdit': editing = null; view = 'questions'; render(); scrollTo(0, 0); break;
-    case 'del': {
-      const id = editing.id;
-      forget(db.questions.filter(q => q.id === id));
-      db.questions = db.questions.filter(q => q.id !== id); save();
-      flash = {ok: true, html: 'Question supprimée.'};
-      editing = null; view = 'questions'; render(); scrollTo(0, 0); break;
-    }
-    case 'askwipe': confirmWipe = true; render(); break;
-    case 'nowipe': confirmWipe = false; render(); break;
-    case 'wipe': forget(db.questions); db.questions = []; confirmWipe = false; save(); flash = {ok: true, html: 'Toutes les questions ont été supprimées.'}; render(); break;
-    case 'doImport': doImport(); break;
+    case 'reload': loadQuestions(); render(); break;
     case 'textList': go('textes'); break;
     case 'plan': reader.node = null; reader.focus = null; render(); scrollTo(0, 0); break;
     case 'clearSearch': reader.q = ''; render(); break;
-    case 'copyFormat':
-      navigator.clipboard?.writeText(FORMAT).then(() => { $('copyBtn').textContent = 'Exemple copié'; }, () => { $('copyBtn').textContent = 'Copie impossible : sélectionnez le texte'; });
-      break;
   }
 });
 $('quit').addEventListener('click', () => { if (quiz) finish(); });
 document.addEventListener('submit', e => {
-  if (e.target.id === 'ef') { e.preventDefault(); saveDraft(); }
   if (e.target.id === 'tsf') { e.preventDefault(); reader.q = $('tq').value; reader.node = null; reader.focus = null; render(); $('tq')?.blur(); }
-});
-document.addEventListener('input', e => {
-  if (e.target.id === 'fText') {
-    qFilter.text = e.target.value;
-    const pos = e.target.selectionStart;
-    render();
-    const f = $('fText'); f.focus(); f.setSelectionRange(pos, pos);
-  } else if (e.target.id === 'iText') { importText = e.target.value; snap(); }
-  else if (view === 'edit') { readDraft(); snap(); }
-});
-document.addEventListener('change', e => {
-  if (e.target.id === 'fTheme') { qFilter.theme = e.target.value; render(); }
-  if (e.target.id === 'iFile' && e.target.files[0]) {
-    const fr = new FileReader();
-    fr.onload = () => { importText = String(fr.result); $('iText').value = importText; snap(); };
-    fr.readAsText(e.target.files[0]);
-  }
-  if (view === 'edit' && e.target.name === 'good') readDraft();
 });
 addEventListener('hashchange', () => {
   if (navLock) { navLock = false; return; }
   if (view === 'quiz') return;
   const r = routeFromHash();
-  if (r === 'questions' && (view === 'edit' || view === 'import')) return;
   if (r === 'textes' && view === 'texte') return;
-  view = r; confirmWipe = false; render(); scrollTo(0, 0);
+  view = r; render(); scrollTo(0, 0);
 });
 
 /* ---------- reprise après mise à jour de la page ---------- */
 function snap() {
-  try { window.claude?.hot?.snapshot(() => ({view, quiz, lastResult, editing, importText, lastTheme, reader})); } catch (e) {}
+  try { window.claude?.hot?.snapshot(() => ({view, quiz, lastResult, lastTheme, reader})); } catch (e) {}
 }
 function start(d) {
   load();
-  showWarn();
   view = routeFromHash();
   if (d && d.view) {
-    ({quiz = null, lastResult = null, editing = null, importText = '', lastTheme = '', reader = null} = d);
+    ({quiz = null, lastResult = null, lastTheme = '', reader = null} = d);
     if (quiz && !Array.isArray(quiz.order)) quiz = null;
     if (d.view === 'quiz' && quiz) view = 'quiz';
     else if (d.view === 'result' && lastResult) view = 'result';
-    else if (d.view === 'edit' && editing) view = 'edit';
-    else if (d.view === 'import') view = 'import';
     else if (d.view === 'texte' && reader && textById(reader.id)) view = 'texte';
   }
   render();
-  loadPack();
+  loadQuestions();
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
