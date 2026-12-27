@@ -8478,5 +8478,311 @@
   "source_type": "Jurisprudence",
   "source_ref": "Cass. 1re civ., 14 mai 2009, n° 08-15.899",
   "source_lien": "https://www.courdecassation.fr/decision/6079625d9ba5988459c49768"
+ },
+ {
+  "id": "lot9-21",
+  "theme": 29,
+  "autres_themes": [
+   30
+  ],
+  "question": "Un avocat relève du micro-BNC. Que doit-il tenir pour l'administration fiscale ?",
+  "choix": [
+   "Un livre-journal de ses recettes et de ses dépenses",
+   "Un bilan et un compte de résultat chaque année",
+   "Rien, une déclaration annuelle de recettes suffit",
+   "Un document détaillant ses recettes jour par jour"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Le micro-BNC allège les obligations, il ne les supprime pas. Le livre-journal des recettes et des dépenses concerne le régime de la déclaration contrôlée (CGI, art. 99).",
+  "source_type": "Autre",
+  "source_ref": "Code général des impôts, art. 102 ter, 4",
+  "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054373747"
+ },
+ {
+  "id": "lot9-22",
+  "theme": 29,
+  "autres_themes": [
+   2
+  ],
+  "question": "L'avocat doit-il inscrire le nom de ses clients dans son livre-journal ?",
+  "choix": [
+   "Oui, avec la nature de l'affaire et la date du versement",
+   "Non, le secret professionnel l'interdit",
+   "Non, un numéro de dossier doit remplacer le nom",
+   "Oui, avec le montant, la date et la forme du versement"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Le texte vise « l'identité déclarée par le client », quelle que soit la profession exercée. Il ne demande pas la nature de l'affaire.",
+  "source_type": "Autre",
+  "source_ref": "Code général des impôts, art. 99",
+  "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051190987/2027-01-01"
+ },
+ {
+  "id": "lot9-23",
+  "theme": 29,
+  "autres_themes": [
+   2,
+   30
+  ],
+  "question": "Le fisc vérifie la comptabilité d'un avocat. Quelle information ne peut-il pas demander ?",
+  "choix": [
+   "La date de versement des honoraires",
+   "La nature des prestations fournies",
+   "Le montant des honoraires encaissés",
+   "La forme du paiement, chèque ou virement"
+  ],
+  "bonne_reponse": "B",
+  "explication": "La règle vaut pour tous les professionnels tenus au secret.",
+  "source_type": "Autre",
+  "source_ref": "Livre des procédures fiscales, art. L. 13-0 A",
+  "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006314946"
+ },
+ {
+  "id": "lot9-24",
+  "theme": 29,
+  "autres_themes": [
+   2,
+   30
+  ],
+  "question": "Lors d'un contrôle fiscal, le vérificateur peut-il lire des notes d'honoraires portant le nom des clients ?",
+  "choix": [
+   "Non, le nom d'un client est toujours couvert par le secret",
+   "Non, sauf si le bâtonnier assiste au contrôle",
+   "Oui, et il peut demander à l'avocat des précisions sur le client",
+   "Oui, si elles ne disent rien de la nature des prestations"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Dans l'affaire jugée, les notes mentionnaient seulement un forfait pour services rendus. Le vérificateur ne peut pas demander de complément sur l'identité des clients ni sur la nature des prestations.",
+  "source_type": "Jurisprudence",
+  "source_ref": "CE, 15 février 2016, n° 375667",
+  "source_lien": "https://www.legifrance.gouv.fr/ceta/id/CETATEXT000032064575"
+ },
+ {
+  "id": "lot9-25",
+  "theme": 29,
+  "autres_themes": [
+   30
+  ],
+  "question": "Pendant combien de temps l'avocat doit-il conserver ses livres et pièces comptables pour l'administration fiscale ?",
+  "choix": [
+   "Six ans",
+   "Dix ans",
+   "Trente ans",
+   "Trois ans"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Le délai était de six ans jusqu'au 31 décembre 2026. Le nouveau délai s'applique aux documents dont la conservation devait expirer après le 1er janvier 2027.",
+  "source_type": "Autre",
+  "source_ref": "Livre des procédures fiscales, art. L. 102 B",
+  "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054566874/2027-01-01"
+ },
+ {
+  "id": "lot9-26",
+  "theme": 29,
+  "autres_themes": [
+   12
+  ],
+  "question": "Un cabinet lyonnais a un bureau secondaire à Grenoble. Qui vérifie sa comptabilité ?",
+  "choix": [
+   "Le conseil de l'ordre de Lyon",
+   "Chaque conseil de l'ordre, pour son ressort",
+   "Le conseil de l'ordre de Grenoble",
+   "Le Conseil national des barreaux"
+  ],
+  "bonne_reponse": "A",
+  "explication": "C'est l'ordre du siège ou de l'établissement principal. Il peut se faire communiquer les documents sur l'activité accomplie dans l'autre barreau.",
+  "source_type": "Décret de 1991",
+  "source_ref": "Art. 235",
+  "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000034660367"
+ },
+ {
+  "id": "lot9-27",
+  "theme": 29,
+  "autres_themes": [
+   9
+  ],
+  "question": "À qui le bâtonnier rend-il compte, au moins une fois par an, des vérifications de comptabilité ?",
+  "choix": [
+   "Au président du CNB",
+   "Au procureur général",
+   "Au premier président",
+   "Au garde des sceaux"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Il l'informe du résultat des vérifications menées par l'ordre.",
+  "source_type": "Décret de 1991",
+  "source_ref": "Art. 235",
+  "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000034660367"
+ },
+ {
+  "id": "lot9-28",
+  "theme": 29,
+  "autres_themes": [
+   28
+  ],
+  "question": "Dans un litige sur les honoraires, le premier président veut voir la comptabilité de l'avocat. Que doit fournir l'avocat ?",
+  "choix": [
+   "Les extraits nécessaires",
+   "Une attestation du bâtonnier",
+   "Rien, à cause du secret professionnel",
+   "Sa comptabilité complète"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Le président du tribunal judiciaire a le même pouvoir quand il est saisi. Le bâtonnier, lui, peut demander toute la comptabilité.",
+  "source_type": "Décret de 1991",
+  "source_ref": "Art. 232",
+  "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000039344132"
+ },
+ {
+  "id": "lot9-29",
+  "theme": 29,
+  "autres_themes": [
+   28
+  ],
+  "question": "Que doit remettre l'avocat à son client avant tout règlement définitif ?",
+  "choix": [
+   "Un compte détaillé des sommes",
+   "Un relevé de ses heures de travail",
+   "Une attestation de la CARPA",
+   "Une copie du livre-journal"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Ce compte distingue les frais, les émoluments tarifés et les honoraires. Il mentionne aussi les provisions déjà reçues.",
+  "source_type": "Code de déontologie (décret 2023)",
+  "source_ref": "Art. 12",
+  "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000047776364"
+ },
+ {
+  "id": "lot9-30",
+  "theme": 29,
+  "autres_themes": [
+   9
+  ],
+  "question": "Le conseil de l'ordre peut-il imposer aux avocats de tenir des documents comptables précis, comme une fiche par client ?",
+  "choix": [
+   "Oui, mais seulement après une faute disciplinaire",
+   "Oui, pour pouvoir vérifier leur comptabilité",
+   "Non, seule l'administration fiscale le peut",
+   "Non, le contenu de la comptabilité est libre"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Dans l'affaire jugée, le règlement intérieur du barreau de Montpellier imposait huit documents. L'ordre veille aussi à l'honneur et à la probité de la profession.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 20 octobre 1981, n° 80-15.572",
+  "source_lien": "https://www.legifrance.gouv.fr/juri/id/JURITEXT000007007645"
+ },
+ {
+  "id": "lot9-31",
+  "theme": 29,
+  "autres_themes": [
+   9
+  ],
+  "question": "Le règlement intérieur d'un barreau oblige l'avocat contrôlé à communiquer aussi ses comptes personnels. Est-ce valable ?",
+  "choix": [
+   "Non, il faut l'autorisation d'un juge",
+   "Oui, le conseil de l'ordre peut le prévoir",
+   "Non, le contrôle s'arrête aux comptes professionnels",
+   "Oui, mais seulement si l'avocat est d'accord"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Dans l'affaire jugée, le règlement intérieur du barreau de Lyon le prévoyait expressément. L'avocat avait été sanctionné, notamment pour avoir refusé.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 3 octobre 1978, n° 77-11.772",
+  "source_lien": "https://www.legifrance.gouv.fr/juri/id/JURITEXT000007001826"
+ },
+ {
+  "id": "lot9-32",
+  "theme": 29,
+  "autres_themes": [
+   19
+  ],
+  "question": "Convoqué par l'ordre pour un contrôle, un avocat envoie son comptable avec des documents insuffisants, puis déclare le contrôle terminé. Est-ce admis ?",
+  "choix": [
+   "Non, il se dérobe ainsi au contrôle",
+   "Non, seul un confrère pouvait le représenter",
+   "Oui, le comptable le représente valablement",
+   "Oui, si le comptable est inscrit à son ordre"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Dans l'affaire jugée, il a été suspendu un mois, aussi pour des propos discourtois envers le bâtonnier.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 6 janvier 1993, n° 90-21.679",
+  "source_lien": "https://www.legifrance.gouv.fr/juri/id/JURITEXT000007178725"
+ },
+ {
+  "id": "lot9-33",
+  "theme": 29,
+  "autres_themes": [
+   19
+  ],
+  "question": "Une avocate n'envoie pas les pièces comptables réclamées par l'ordre. Elle invoque son mauvais rapport avec la bâtonnière. Est-ce une excuse ?",
+  "choix": [
+   "Oui, un autre barreau devait mener le contrôle",
+   "Non, elle devait produire les pièces",
+   "Oui, si elle a signalé ce conflit par écrit",
+   "Non, sauf si son cabinet est de petite taille"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Elle a été sanctionnée de trois mois d'interdiction avec sursis, pour ce manquement et pour d'autres. Le recrutement tardif d'un expert-comptable a seulement allégé la peine.",
+  "source_type": "Jurisprudence",
+  "source_ref": "CA Aix-en-Provence, 24 septembre 2025, n° RG 24/14190",
+  "source_lien": "https://www.courdecassation.fr/decision/68d4d15724e9e62ac3c46496"
+ },
+ {
+  "id": "lot9-34",
+  "theme": 29,
+  "autres_themes": [
+   9
+  ],
+  "question": "Un ancien avocat, qui ne tenait aucune comptabilité, demande son inscription à un nouveau barreau. L'ordre peut-il refuser ?",
+  "choix": [
+   "Oui, mais seulement pendant cinq ans",
+   "Non, s'il remplit les conditions de diplôme",
+   "Oui, au nom du principe de probité",
+   "Non, faute de condamnation pénale"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Dans l'affaire jugée, tous ses comptes étaient à découvert, même le compte CARPA. Remplir les conditions légales d'accès ne donne pas un droit automatique à l'inscription.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 7 février 1989, n° 86-17.163",
+  "source_lien": "https://www.courdecassation.fr/decision/60794c2e9ba5988459c44e6b"
+ },
+ {
+  "id": "lot9-35",
+  "theme": 29,
+  "autres_themes": [
+   2
+  ],
+  "question": "Les associés d'une SCP d'avocats sont en conflit. Le juge peut-il confier la gestion comptable à un expert-comptable non avocat ?",
+  "choix": [
+   "Oui, si sa mission reste comptable",
+   "Oui, si tous les associés l'acceptent",
+   "Non, le secret professionnel s'y oppose",
+   "Non, seul un avocat peut gérer un cabinet"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Une mission limitée aux comptes ne porte pas atteinte au secret professionnel, auquel l'expert est d'ailleurs lui-même tenu.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 25 octobre 1989, n° 87-16.804",
+  "source_lien": "https://www.courdecassation.fr/decision/60794c399ba5988459c45005"
+ },
+ {
+  "id": "lot9-36",
+  "theme": 29,
+  "autres_themes": [
+   26
+  ],
+  "question": "Une SELARL d'avocats doit-elle déposer ses comptes annuels au greffe ?",
+  "choix": [
+   "Oui, si elle a des salariés",
+   "Non, elle les envoie à l'ordre",
+   "Non, le secret l'en dispense",
+   "Oui, comme toutes les SARL"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Le dépôt se fait dans le mois qui suit l'approbation des comptes, ou dans les deux mois par voie électronique. Ne pas le faire est puni d'une amende (art. R. 247-3).",
+  "source_type": "Autre",
+  "source_ref": "Code de commerce, art. L. 232-22",
+  "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048535223"
  }
 ]

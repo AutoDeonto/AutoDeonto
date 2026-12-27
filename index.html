@@ -329,7 +329,7 @@ function load() {
   } catch (e) {}
 }
 function toQuestion(r) {
-  return {id: r.id, theme: resolveTheme(r.theme), q: r.question, choices: r.choix, answer: LETTERS.indexOf(r.bonne_reponse), expl: r.explication || '', stype: r.source_type || '', sref: r.source_ref || '', surl: r.source_lien || ''};
+  return {id: r.id, theme: resolveTheme(r.theme), others: (r.autres_themes || []).map(resolveTheme).filter(Boolean), q: r.question, choices: r.choix, answer: LETTERS.indexOf(r.bonne_reponse), expl: r.explication || '', stype: r.source_type || '', sref: r.source_ref || '', surl: r.source_lien || ''};
 }
 async function loadQuestions() {
   loadError = false;
@@ -351,9 +351,11 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 const $ = id => document.getElementById(id);
 const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// une question peut figurer dans plusieurs thèmes ; elle ne compte qu'une fois dans le total et dans une même rubrique
+const themesOf = q => [q.theme, ...(q.others || [])];
 function themes(all) {
   const m = new Map(all ? [...CULTURE, ...PROGRAMME].map(t => [t, 0]) : []);
-  for (const q of db.questions) m.set(q.theme, (m.get(q.theme) || 0) + 1);
+  for (const q of db.questions) for (const t of themesOf(q)) m.set(t, (m.get(t) || 0) + 1);
   return [...m].sort((a, b) => themeKey(a[0]) - themeKey(b[0]) || a[0].localeCompare(b[0], 'fr'));
 }
 const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
@@ -422,7 +424,7 @@ function vHome() {
     </button></li>`;
   };
   const count = new Map(themes(true)), known = new Set(SECTIONS.flatMap(x => x.themes));
-  const group = x => `<li><details class="tgroup" id="${x.id}"${openGroups.has(x.id) ? ' open' : ''}><summary><span><span class="tn">${esc(x.name)}</span><span class="tm">${x.nums} · ${plural(x.themes.reduce((k, t) => k + (count.get(t) || 0), 0), 'question')}</span></span></summary>
+  const group = x => `<li><details class="tgroup" id="${x.id}"${openGroups.has(x.id) ? ' open' : ''}><summary><span><span class="tn">${esc(x.name)}</span><span class="tm">${x.nums} · ${plural(db.questions.filter(q => themesOf(q).some(t => x.themes.includes(t))).length, 'question')}</span></span></summary>
       <ul>${x.themes.map(t => card(t, count.get(t) || 0, tlabel(t))).join('')}</ul></details></li>`;
   return `
   <section class="intro">
@@ -439,7 +441,7 @@ function vHome() {
 
 /* ---------- questions en continu ---------- */
 let lastTheme = '';
-function poolFor(theme) { return db.questions.filter(q => !theme || q.theme === theme).map(q => q.id); }
+function poolFor(theme) { return db.questions.filter(q => !theme || themesOf(q).includes(theme)).map(q => q.id); }
 // tirage court : un thème différent par question (tant qu'il en reste), sans reprendre le tirage précédent
 const MINI = 20;
 let lastDraw = [];
