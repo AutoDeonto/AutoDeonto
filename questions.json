@@ -7450,7 +7450,7 @@
   "autres_themes": [
    1
   ],
-  "question": "Un candidat remplit toutes les conditions légales pour devenir avocat. L'ordre peut-il quand même examiner s'il a déjà exercé sans être inscrit ?",
+  "question": "Un ancien avocat demande son inscription à un nouveau barreau, où il exerce déjà régulièrement sans être inscrit. L'ordre peut-il en tenir compte pour refuser ?",
   "choix": [
    "Non, il doit l'inscrire d'office",
    "Non, seule une condamnation pénale compte",
@@ -7458,7 +7458,7 @@
    "Oui, mais seulement sur demande du parquet"
   ],
   "bonne_reponse": "C",
-  "explication": "Remplir les conditions de l'article 11 ne suffit pas pour être admis de plein droit : l'ordre doit aussi veiller au respect des principes déontologiques.",
+  "explication": "Remplir les conditions de l'article 11 ne suffit pas pour être admis de plein droit : l'ordre doit aussi veiller au respect des principes déontologiques. Dans l'affaire jugée, la cour d'appel aurait dû rechercher s'il avait ainsi manqué aux règles déontologiques.",
   "source_type": "Jurisprudence",
   "source_ref": "Cass. 1re civ., 24 avril 2024, n° 22-23.615",
   "source_lien": "https://www.courdecassation.fr/decision/6628a06db2cb67000826a36f"
@@ -7959,13 +7959,13 @@
   ],
   "question": "Dans la presse, un avocat critique durement des juges d'instruction, dans une affaire criminelle connue, en s'appuyant sur des faits précis. Est-ce admis ?",
   "choix": [
-   "Non, il doit réserver ses critiques au tribunal",
-   "Oui, si le sujet est d'intérêt général et les faits suffisants",
-   "Oui, un avocat ne peut être poursuivi pour ses propos",
-   "Non, sauf accord préalable du bâtonnier"
+   "Non, il doit réserver ses critiques aux juges saisis de l'affaire, par les voies de recours prévues",
+   "Oui, si ses critiques reposent sur des faits vérifiables de l'affaire et portent sur le fonctionnement de la justice",
+   "Oui, sans aucune limite, car un avocat ne peut jamais être poursuivi pour ce qu'il dit de la justice",
+   "Non, sauf s'il a obtenu l'accord du bâtonnier et prévenu les juges concernés avant la parution"
   ],
   "bonne_reponse": "B",
-  "explication": "C'est la suite de l'arrêt Morice de la Cour européenne (23 avril 2015). Les propos avaient une « base factuelle suffisante » et ne se réduisaient pas à une animosité personnelle.",
+  "explication": "Hors du prétoire, l'avocat peut critiquer l'action des juges si le sujet est d'intérêt général et si ses propos ont une « base factuelle suffisante ». Dans l'affaire jugée, l'avocat de la veuve du juge Borrel avait mis en cause dans Le Monde les juges d'instruction, et avait été condamné pour complicité de diffamation. La Cour européenne a condamné la France (Morice c. France, 23 avril 2015, n° 29369/10). La Cour de cassation a alors réexaminé l'affaire et relaxé l'avocat.",
   "source_type": "Jurisprudence",
   "source_ref": "Cass. ass. plén., 16 décembre 2016, n° 08-86.295",
   "source_lien": "https://www.courdecassation.fr/decision/5fd913f7a6dcbaaeba3da164"
