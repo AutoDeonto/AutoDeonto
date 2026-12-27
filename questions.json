@@ -34,6 +34,9 @@
  {
   "id": "lot1-3",
   "theme": 1,
+  "autres_themes": [
+   19
+  ],
   "question": "Un avocat est condamné pour des violences commises dans sa vie privée, sans aucun lien avec son cabinet. Peut-il être poursuivi disciplinairement ?",
   "choix": [
    "Oui, mais uniquement si la presse a révélé l'affaire et cité sa profession d'avocat",
@@ -50,6 +53,9 @@
  {
   "id": "lot1-4",
   "theme": 1,
+  "autres_themes": [
+   19
+  ],
   "question": "Combien de principes essentiels faut-il méconnaître pour s'exposer à une sanction disciplinaire ?",
   "choix": [
    "Un seul, si un client a subi un préjudice",
@@ -98,6 +104,9 @@
  {
   "id": "lot1-7",
   "theme": 1,
+  "autres_themes": [
+   7
+  ],
   "question": "En préparant une cession, un avocat soupçonne que l'opération sert à commettre une infraction. Que doit-il faire en premier ?",
   "choix": [
    "Demander au bâtonnier l'autorisation de continuer",
@@ -114,6 +123,9 @@
  {
   "id": "lot1-8",
   "theme": 1,
+  "autres_themes": [
+   19
+  ],
   "question": "Un accusé demande à ses avocats de quitter l'audience d'assises. Le président les commet d'office et rejette leurs motifs d'excuse. Ils partent quand même. Comment ce départ est-il jugé ?",
   "choix": [
    "C'est un mode de défense protégé, puisque le client l'a lui-même demandé",
@@ -146,6 +158,9 @@
  {
   "id": "lot1-10",
   "theme": 1,
+  "autres_themes": [
+   20
+  ],
   "question": "Un avocat commis d'office a refusé son ministère malgré le rejet de ses motifs par le président de la cour d'assises. Le juge disciplinaire peut-il réexaminer ces motifs ?",
   "choix": [
    "Non, la décision du président de la cour d'assises s'impose à lui comme à l'avocat poursuivi",
@@ -162,6 +177,9 @@
  {
   "id": "lot1-11",
   "theme": 1,
+  "autres_themes": [
+   19
+  ],
   "question": "Dans une interview, un avocat attaque violemment l'intégrité morale d'un juge, en exprimant une animosité personnelle. Commet-il un manquement ?",
   "choix": [
    "Oui, à condition que l'affaire soit encore en cours de jugement",
@@ -194,6 +212,9 @@
  {
   "id": "lot1-13",
   "theme": 1,
+  "autres_themes": [
+   4
+  ],
   "question": "Un avocat lyonnais plaide pour la première fois à Bordeaux. Auprès de qui la courtoisie lui impose-t-elle de se présenter ?",
   "choix": [
    "Le bâtonnier de Bordeaux seulement, qui informe la juridiction",
@@ -226,6 +247,9 @@
  {
   "id": "lot1-15",
   "theme": 1,
+  "autres_themes": [
+   8
+  ],
   "question": "Un avocat très chargé reçoit un dossier dans une matière qu'il ne maîtrise pas. Peut-il l'accepter ?",
   "choix": [
    "Oui, s'il prévient son client de cette lacune et réduit ses honoraires en conséquence",
@@ -258,6 +282,9 @@
  {
   "id": "lot1-18",
   "theme": 1,
+  "autres_themes": [
+   8
+  ],
   "question": "L'indépendance de l'avocat s'impose-t-elle aussi dans l'activité de conseil ?",
   "choix": [
    "Non, elle ne protège que la défense devant les juridictions",
@@ -322,6 +349,9 @@
  {
   "id": "lot1-22",
   "theme": 2,
+  "autres_themes": [
+   15
+  ],
   "question": "Un avocat veut citer un client en référence dans sa réponse à un marché public. À quelle condition ?",
   "choix": [
    "Obtenir l'accord exprès et préalable du client",
@@ -338,6 +368,9 @@
  {
   "id": "lot1-23",
   "theme": 2,
+  "autres_themes": [
+   32
+  ],
   "question": "Un client assigne son ancien avocat en responsabilité. L'avocat peut-il produire leurs échanges pour se défendre ?",
   "choix": [
    "Oui, mais après autorisation du juge de la mise en état",
@@ -354,6 +387,9 @@
  {
   "id": "lot1-24",
   "theme": 2,
+  "autres_themes": [
+   33
+  ],
   "question": "Mis en cause par un client, un avocat veut révéler un élément couvert par le secret lors d'une médiation, donc hors juridiction. Que dit le code de déontologie depuis 2025 ?",
   "choix": [
    "L'exception de la propre défense vaut aussi dans un mode amiable",
@@ -370,6 +406,9 @@
  {
   "id": "lot1-25",
   "theme": 2,
+  "autres_themes": [
+   4
+  ],
   "question": "La secrétaire d'un avocat envoie par courriel, sans mention « officielle », un projet de protocole au cabinet adverse. Le client adverse le produit en justice. Est-ce possible ?",
   "choix": [
    "Non, sauf si le protocole a ensuite été signé par les parties",
@@ -402,6 +441,9 @@
  {
   "id": "lot1-27",
   "theme": 2,
+  "autres_themes": [
+   26
+  ],
   "question": "Deux avocats indépendants partagent seulement leurs locaux et leur secrétariat. Le secret s'étend-il entre eux ?",
   "choix": [
    "Non, il faut pour cela une structure d'exercice en commun, comme une SELARL",
@@ -418,6 +460,9 @@
  {
   "id": "lot1-28",
   "theme": 2,
+  "autres_themes": [
+   4
+  ],
   "question": "Deux avocats français négocient par lettres sans mention particulière. L'un veut les produire en justice pour prouver un accord. Le peut-il ?",
   "choix": [
    "Oui, à condition que les deux avocats soient d'accord pour lever la confidentialité",
@@ -434,6 +479,10 @@
  {
   "id": "lot1-29",
   "theme": 2,
+  "autres_themes": [
+   9,
+   4
+  ],
   "question": "Un bâtonnier autorise la production en justice de lettres confidentielles entre avocats, comme le permet le règlement intérieur de son barreau. Le juge est-il lié ?",
   "choix": [
    "Oui, le bâtonnier est seul juge de la confidentialité entre avocats",
@@ -450,6 +499,9 @@
  {
   "id": "lot1-30",
   "theme": 2,
+  "autres_themes": [
+   4
+  ],
   "question": "Quelles conditions une lettre entre avocats doit-elle remplir pour porter valablement la mention « officielle » ?",
   "choix": [
    "Valoir acte de procédure, avoir été visée par le bâtonnier et ne rien citer de confidentiel",
@@ -466,6 +518,9 @@
  {
   "id": "lot1-31",
   "theme": 2,
+  "autres_themes": [
+   4
+  ],
   "question": "Un avocat écrit une lettre « officielle » : « Comme vous me le disiez dans votre courrier confidentiel du 3 mars, votre client accepte 50 000 €. » La mention est-elle valable ?",
   "choix": [
    "Non, la lettre fait référence à un écrit confidentiel",
@@ -482,6 +537,9 @@
  {
   "id": "lot1-32",
   "theme": 2,
+  "autres_themes": [
+   4
+  ],
   "question": "Un avocat transmet ses conclusions à son confrère par simple courriel, sans mention « officielle » et sans copie à la juridiction. Quel est, en principe, le statut de cet envoi ?",
   "choix": [
    "Il est confidentiel, faute de mention « officielle »",
@@ -546,6 +604,9 @@
  {
   "id": "lot1-36",
   "theme": 2,
+  "autres_themes": [
+   27
+  ],
   "question": "Un avocat envoie pour information à l'expert-comptable la lettre qu'il a écrite à leur client commun. L'expert-comptable peut-il la produire dans un procès contre ce client ?",
   "choix": [
    "Oui, l'avocat ayant renoncé au secret en communiquant lui-même la lettre à un tiers",
@@ -578,6 +639,9 @@
  {
   "id": "lot1-38",
   "theme": 2,
+  "autres_themes": [
+   9
+  ],
   "question": "Qui peut effectuer une perquisition dans un cabinet d'avocat ?",
   "choix": [
    "Un magistrat, en présence du bâtonnier ou de son délégué, sur décision motivée du JLD",
@@ -610,6 +674,9 @@
  {
   "id": "lot1-40",
   "theme": 2,
+  "autres_themes": [
+   9
+  ],
   "question": "Pendant la perquisition d'un cabinet, le bâtonnier s'oppose à la saisie d'un document. Que devient-il ?",
   "choix": [
    "Il est remis au bâtonnier, qui le conserve jusqu'à la fin de l'enquête",
@@ -658,6 +725,9 @@
  {
   "id": "lot1-43",
   "theme": 2,
+  "autres_themes": [
+   9
+  ],
   "question": "Dans la procédure sur la saisie faite chez un client, le bâtonnier peut-il former un pourvoi contre la décision versant au dossier un document couvert par le secret ?",
   "choix": [
    "Oui, mais uniquement si l'avocat concerné le lui demande",
@@ -706,6 +776,9 @@
  {
   "id": "lot1-46",
   "theme": 2,
+  "autres_themes": [
+   13
+  ],
   "question": "À partir du 1er janvier 2027, la confidentialité des consultations d'un juriste d'entreprise est-elle opposable dans une enquête pénale ?",
   "choix": [
    "Oui, elle est alignée sur le secret professionnel de l'avocat",
@@ -818,6 +891,9 @@
  {
   "id": "lot1-53",
   "theme": 3,
+  "autres_themes": [
+   4
+  ],
   "question": "L'adversaire a un avocat constitué. À qui l'avocat doit-il écrire ?",
   "choix": [
    "À son confrère uniquement, sans aucune exception possible",
@@ -834,6 +910,9 @@
  {
   "id": "lot1-54",
   "theme": 3,
+  "autres_themes": [
+   4
+  ],
   "question": "Pendant des pourparlers, l'interlocuteur assisté d'un avocat vient seul au cabinet pour « gagner du temps ». L'avocat peut-il le recevoir ?",
   "choix": [
    "Oui, s'il informe son confrère après l'entretien",
@@ -866,6 +945,9 @@
  {
   "id": "lot1-56",
   "theme": 4,
+  "autres_themes": [
+   3
+  ],
   "question": "Un avocat va assigner une société dont il connaît l'avocat habituel. Doit-il prévenir ce confrère ?",
   "choix": [
    "Oui, mais seulement après la délivrance de l'assignation",
@@ -882,6 +964,9 @@
  {
   "id": "lot1-57",
   "theme": 4,
+  "autres_themes": [
+   3
+  ],
   "question": "Un avocat fait appel d'un jugement correctionnel. Que doit-il faire envers les autres avocats de l'affaire ?",
   "choix": [
    "Recueillir leurs observations",
@@ -898,6 +983,9 @@
  {
   "id": "lot1-58",
   "theme": 4,
+  "autres_themes": [
+   28
+  ],
   "question": "Un avocat confie une recherche à un confrère étranger au dossier. Le client ne paie pas. Qui doit les honoraires du confrère ?",
   "choix": [
    "L'avocat et le client, chacun pour moitié",
@@ -914,6 +1002,9 @@
  {
   "id": "lot1-59",
   "theme": 4,
+  "autres_themes": [
+   28
+  ],
   "question": "Un avocat se borne à donner à son client les coordonnées d'un confrère. Doit-il garantir les honoraires de ce confrère ?",
   "choix": [
    "Oui, sauf s'il a écarté cette garantie par écrit dès l'origine",
@@ -1026,6 +1117,9 @@
  {
   "id": "lot1-66",
   "theme": 5,
+  "autres_themes": [
+   26
+  ],
   "question": "Dans une SELARL, un associé défend une société. Une associée peut-elle accepter la défense de son adversaire dans la même affaire ?",
   "choix": [
    "Non, sauf si le bâtonnier valide une « muraille de Chine »",
@@ -1042,6 +1136,9 @@
  {
   "id": "lot1-67",
   "theme": 5,
+  "autres_themes": [
+   26
+  ],
   "question": "Deux avocats partagent des locaux sans exercer ensemble. L'un peut-il plaider contre le client de l'autre ?",
   "choix": [
    "Non, partager des locaux vaut exercice en commun",
@@ -1058,6 +1155,9 @@
  {
   "id": "lot1-68",
   "theme": 5,
+  "autres_themes": [
+   24
+  ],
   "question": "Une collaboratrice libérale reçoit un client personnel dont l'adversaire est client du cabinet qui l'emploie. Les règles de conflit s'appliquent-elles ?",
   "choix": [
    "Non, sa clientèle personnelle est totalement indépendante",
@@ -1090,6 +1190,9 @@
  {
   "id": "lot1-70",
   "theme": 5,
+  "autres_themes": [
+   9
+  ],
   "question": "Le bâtonnier peut-il enjoindre à un avocat de se dessaisir d'un dossier pour conflit d'intérêts, sous peine de sanction ?",
   "choix": [
    "Oui, si le conseil de l'ordre l'y a autorisé",
@@ -1106,6 +1209,9 @@
  {
   "id": "lot1-71",
   "theme": 5,
+  "autres_themes": [
+   9
+  ],
   "question": "Un avocat veut faire appel de l'avis du bâtonnier qui l'invite à se déporter. Son recours est-il recevable ?",
   "choix": [
    "Oui, devant le conseil de l'ordre d'abord",
@@ -1154,6 +1260,9 @@
  {
   "id": "lot1-74",
   "theme": 5,
+  "autres_themes": [
+   8
+  ],
   "question": "Pour les conflits d'intérêts, sur quel point le code des avocats européens est-il plus strict que l'article 4.1 du RIN ?",
   "choix": [
    "Il ne s'applique qu'aux avocats exerçant dans une structure de groupe",
@@ -1170,6 +1279,9 @@
  {
   "id": "lot1-75",
   "theme": 6,
+  "autres_themes": [
+   4
+  ],
   "question": "Un avocat accepte de succéder à un confrère. Que doit-il faire avant toute diligence ?",
   "choix": [
    "Obtenir son accord écrit pour reprendre le dossier",
@@ -1186,6 +1298,9 @@
  {
   "id": "lot1-76",
   "theme": 6,
+  "autres_themes": [
+   28
+  ],
   "question": "Un avocat dessaisi n'a pas été payé. Peut-il garder le dossier jusqu'au règlement ?",
   "choix": [
    "Oui, dans la limite des sommes facturées et non contestées",
@@ -1202,6 +1317,9 @@
  {
   "id": "lot1-77",
   "theme": 6,
+  "autres_themes": [
+   4
+  ],
   "question": "Un client change d'avocat et veut que le nouveau poursuive l'ancien en responsabilité. Est-ce possible ?",
   "choix": [
    "Seulement si l'ancien avocat a été intégralement payé",
@@ -1218,6 +1336,9 @@
  {
   "id": "lot1-78",
   "theme": 6,
+  "autres_themes": [
+   28
+  ],
   "question": "Le nouvel avocat est payé par le client alors que son prédécesseur ne l'est pas. Que doit-il faire ?",
   "choix": [
    "Suspendre ses diligences",
@@ -1234,6 +1355,9 @@
  {
   "id": "lot1-79",
   "theme": 6,
+  "autres_themes": [
+   28
+  ],
   "question": "Un avocat succède à un confrère désigné à l'aide juridictionnelle. Peut-il demander des honoraires au client ?",
   "choix": [
    "Oui, en complément de l'indemnité versée par l'État",
@@ -1250,6 +1374,9 @@
  {
   "id": "lot1-80",
   "theme": 8,
+  "autres_themes": [
+   2
+  ],
   "question": "Un avocat français écrit à une avocate de Madrid sans rien préciser. Sa lettre est-elle confidentielle ?",
   "choix": [
    "Oui, si le droit espagnol protège aussi ces échanges",
@@ -1266,6 +1393,9 @@
  {
   "id": "lot1-81",
   "theme": 8,
+  "autres_themes": [
+   2
+  ],
   "question": "Le confrère européen ne peut pas garantir la confidentialité demandée. Que doit-il faire ?",
   "choix": [
    "Demander l'arbitrage du CCBE",
@@ -1282,6 +1412,9 @@
  {
   "id": "lot1-82",
   "theme": 8,
+  "autres_themes": [
+   2
+  ],
   "question": "Avant d'échanger des informations confidentielles avec un avocat de New York, que doit vérifier l'avocat français ?",
   "choix": [
    "Que des règles y protègent la confidentialité des échanges entre avocats",
@@ -1442,6 +1575,9 @@
  {
   "id": "lot1-92",
   "theme": 9,
+  "autres_themes": [
+   24
+  ],
   "question": "Un ordre finance une assurance « perte de collaboration » pour ses collaborateurs. Est-ce contraire à l'égalité entre avocats ?",
   "choix": [
    "Non, la mesure est justifiée par ce statut et proportionnée à son objectif",
@@ -1458,6 +1594,9 @@
  {
   "id": "lot1-94",
   "theme": 9,
+  "autres_themes": [
+   33
+  ],
   "question": "Qui instruit une réclamation formée contre un avocat ?",
   "choix": [
    "Le bâtonnier",
@@ -1474,6 +1613,9 @@
  {
   "id": "lot1-95",
   "theme": 9,
+  "autres_themes": [
+   20
+  ],
   "question": "Hors Paris, le conseil de l'ordre juge-t-il les fautes disciplinaires de ses avocats ?",
   "choix": [
    "Oui, le conseil de l'ordre siège comme conseil de discipline, présidé par le bâtonnier",
@@ -1682,6 +1824,9 @@
  {
   "id": "lot1-108",
   "theme": 13,
+  "autres_themes": [
+   5
+  ],
   "question": "Rédacteur unique et conseil de toutes les parties, un avocat est sollicité par l'une d'elles pour faire annuler l'acte. Peut-il accepter ?",
   "choix": [
    "Oui, avec l'accord de l'autre partie",
@@ -1762,6 +1907,9 @@
  {
   "id": "lot1-113",
   "theme": 19,
+  "autres_themes": [
+   20
+  ],
   "question": "Un avocat commet un manquement à son serment pendant l'audience. Que peut faire la juridiction ?",
   "choix": [
    "Saisir directement le conseil de discipline, qui statue dans les quinze jours",
@@ -1938,6 +2086,9 @@
  {
   "id": "lot1-124",
   "theme": 31,
+  "autres_themes": [
+   28
+  ],
   "question": "L'adversaire verse une indemnité, déposée à la CARPA. L'avocat peut-il y prélever ses honoraires impayés ?",
   "choix": [
    "Non, aucun prélèvement n'est possible sur un compte CARPA",
@@ -1954,6 +2105,9 @@
  {
   "id": "lot1-125",
   "theme": 31,
+  "autres_themes": [
+   19
+  ],
   "question": "Avec l'accord de son client, un avocat dépose des fonds clients sur son compte professionnel au lieu de la CARPA. Que risque-t-il ?",
   "choix": [
    "Rien, l'accord du client couvre le dépôt s'il est donné par écrit",
@@ -2129,6 +2283,9 @@
  },
  {
   "theme": 12,
+  "autres_themes": [
+   28
+  ],
   "question": "Un client conteste des honoraires facturés depuis le bureau secondaire. Quel bâtonnier est compétent ?",
   "choix": [
    "Celui des deux qui est saisi le premier",
@@ -2161,6 +2318,10 @@
  },
  {
   "theme": 12,
+  "autres_themes": [
+   11,
+   26
+  ],
   "question": "Me Roux exerce à la fois à titre individuel et comme associé d'une SELARL, dans deux barreaux. Où est-il inscrit ?",
   "choix": [
    "Au barreau du siège de la SELARL",
@@ -2481,6 +2642,9 @@
  },
  {
   "theme": 13,
+  "autres_themes": [
+   21
+  ],
   "question": "Un avocat a été omis du tableau, mais la décision ne lui a pas été notifiée. Il continue à utiliser son titre. L'usurpation de titre est-elle constituée ?",
   "choix": [
    "Oui, dès le jour où le conseil de l'ordre a statué",
@@ -2513,6 +2677,9 @@
  },
  {
   "theme": 13,
+  "autres_themes": [
+   15
+  ],
   "question": "Quelle mention doit suivre le titre d'avocat ?",
   "choix": [
    "Le numéro d'inscription",
@@ -2561,6 +2728,9 @@
  },
  {
   "theme": 13,
+  "autres_themes": [
+   28
+  ],
   "question": "Un avocat travaille via une plateforme en ligne tenue par un tiers. Comment peut-il participer à son financement ?",
   "choix": [
    "Par une contribution forfaitaire aux frais de fonctionnement",
@@ -2577,6 +2747,9 @@
  },
  {
   "theme": 13,
+  "autres_themes": [
+   28
+  ],
   "question": "Une plateforme encaisse les honoraires des clients puis les reverse aux avocats. L'avocat peut-il lui donner mandat de le faire ?",
   "choix": [
    "Non, sauf recours à une entreprise agréée pour les paiements",
@@ -2689,6 +2862,9 @@
  },
  {
   "theme": 14,
+  "autres_themes": [
+   13
+  ],
   "question": "Une avocate associée majoritaire d'une legaltech non inscrite au barreau lui fait rédiger des contrats personnalisés. Est-ce couvert par le régime des activités accessoires ?",
   "choix": [
    "Non, une société commerciale tierce ne peut pas exercer le droit",
@@ -2785,6 +2961,9 @@
  },
  {
   "theme": 15,
+  "autres_themes": [
+   28
+  ],
   "question": "À la suite d'une sollicitation personnalisée, un client confie une consultation à l'avocat. Quelle formalité s'impose ?",
   "choix": [
    "Une autorisation du bâtonnier",
@@ -2849,6 +3028,9 @@
  },
  {
   "theme": 15,
+  "autres_themes": [
+   17
+  ],
   "question": "Combien de domaines d'activités dominantes un avocat peut-il afficher ?",
   "choix": [
    "Trois au plus",
@@ -2865,6 +3047,9 @@
  },
  {
   "theme": 15,
+  "autres_themes": [
+   17
+  ],
   "question": "Un cabinet de quarante avocats revendique dix domaines d'activités dominantes « du cabinet ». Qu'est-ce qui ne va pas ?",
   "choix": [
    "Un cabinet ne peut communiquer que sur ses spécialisations, pas sur ses domaines",
@@ -2913,6 +3098,9 @@
  },
  {
   "theme": 15,
+  "autres_themes": [
+   26
+  ],
   "question": "Trois avocats partagent des locaux sans être associés. Ils adoptent un papier à en-tête commun « Cabinet Rive Droite ». Quel est le risque ?",
   "choix": [
    "Être requalifiés en association soumise à l'impôt",
@@ -3153,6 +3341,9 @@
  },
  {
   "theme": 15,
+  "autres_themes": [
+   1
+  ],
   "question": "Un avocat veut diffuser un spot sur les écrans du hall d'un hôpital. Quelle est la position du CNB ?",
   "choix": [
    "C'est licite, si le spot ne mentionne ni accident ni responsabilité médicale",
@@ -3169,6 +3360,9 @@
  },
  {
   "theme": 15,
+  "autres_themes": [
+   2
+  ],
   "question": "Un client enchanté autorise son avocat à citer son nom sur le site du cabinet. Quelle est la position du CNB ?",
   "choix": [
    "C'est interdit, même avec l'accord du client",
@@ -3201,6 +3395,9 @@
  },
  {
   "theme": 15,
+  "autres_themes": [
+   13
+  ],
   "question": "Un avocat répond en direct, sur un réseau social public, à des questions juridiques d'internautes. Quelle limite doit-il respecter ?",
   "choix": [
    "Obtenir de chaque internaute une convention d'honoraires signée",
@@ -3233,6 +3430,9 @@
  },
  {
   "theme": 15,
+  "autres_themes": [
+   28
+  ],
   "question": "Où l'avocat doit-il afficher ses tarifs réglementés (saisie immobilière, partage, licitation, sûretés judiciaires) ?",
   "choix": [
    "Au greffe du tribunal et au siège de l'ordre",
@@ -3249,6 +3449,9 @@
  },
  {
   "theme": 17,
+  "autres_themes": [
+   15
+  ],
   "question": "Un avocat ne pratique que le droit du travail depuis quinze ans, sans certificat. Peut-il se dire « spécialisé en droit du travail » ?",
   "choix": [
    "Non, sauf s'il écrit « spécialisé » sans employer « spécialiste »",
@@ -3297,6 +3500,9 @@
  },
  {
   "theme": 17,
+  "autres_themes": [
+   10
+  ],
   "question": "Qui délivre le certificat de spécialisation ?",
   "choix": [
    "Le bâtonnier de l'ordre d'appartenance",
@@ -3313,6 +3519,9 @@
  },
  {
   "theme": 17,
+  "autres_themes": [
+   16
+  ],
   "question": "Un avocat spécialiste ne justifie pas de ses dix heures de formation annuelles dans sa spécialité. Que risque-t-il en premier ?",
   "choix": [
    "Une mise en demeure, puis l'interdiction d'utiliser la mention",
@@ -3329,6 +3538,9 @@
  },
  {
   "theme": 18,
+  "autres_themes": [
+   25
+  ],
   "question": "Deux associés d'un même cabinet se disputent le partage des bénéfices. Qui tranche ?",
   "choix": [
    "Le tribunal de commerce du siège social",
@@ -3345,6 +3557,9 @@
  },
  {
   "theme": 18,
+  "autres_themes": [
+   25
+  ],
   "question": "Un avocat saisit le bâtonnier d'un litige avec son associé sans tentative de conciliation préalable. Sa demande est-elle irrecevable ?",
   "choix": [
    "Non, si l'adversaire renonce par écrit à la conciliation",
@@ -3361,6 +3576,9 @@
  },
  {
   "theme": 18,
+  "autres_themes": [
+   25
+  ],
   "question": "Les statuts d'un cabinet contiennent une clause compromissoire. Le bâtonnier reste-t-il compétent pour les litiges entre associés avocats ?",
   "choix": [
    "Oui, sauf si l'arbitre désigné est un bâtonnier",
@@ -3377,6 +3595,9 @@
  },
  {
   "theme": 18,
+  "autres_themes": [
+   25
+  ],
   "question": "Deux avocats ont créé une SCI pour loger leur cabinet et se déchirent. Le bâtonnier peut-il prononcer la dissolution de la SCI ?",
   "choix": [
    "Non, seul le tribunal peut dissoudre une société",
@@ -3473,6 +3694,9 @@
  },
  {
   "theme": 21,
+  "autres_themes": [
+   25
+  ],
   "question": "Dans une SEL, un associé est temporairement empêché par un cas de force majeure. Qui assure sa suppléance ?",
   "choix": [
    "Un administrateur provisoire nommé par le tribunal",
@@ -3489,6 +3713,9 @@
  },
  {
   "theme": 21,
+  "autres_themes": [
+   25
+  ],
   "question": "Un associé de SCP sur trois est frappé d'une interdiction temporaire d'exercer. Faut-il un administrateur ?",
   "choix": [
    "Non, car les autres associés peuvent continuer à exercer",
@@ -3505,6 +3732,9 @@
  },
  {
   "theme": 23,
+  "autres_themes": [
+   15
+  ],
   "question": "Un avocat exerce seul. Comment doit-il se présenter sur ses factures et son site ?",
   "choix": [
    "Avec son nom suivi de la mention « avocat à responsabilité limitée »",
@@ -3521,6 +3751,9 @@
  },
  {
   "theme": 23,
+  "autres_themes": [
+   15
+  ],
   "question": "Un avocat exerçant seul écrit sur son site : « Notre équipe d'avocats vous reçoit. » Quel est le problème ?",
   "choix": [
    "Aucun, le « nous » de politesse étant un usage de la profession",
@@ -3537,6 +3770,9 @@
  },
  {
   "theme": 25,
+  "autres_themes": [
+   26
+  ],
   "question": "Une AARPI peut-elle être assignée en justice par une avocate salariée ?",
   "choix": [
    "Oui, mais seulement devant le bâtonnier du siège de l'association",
@@ -3553,6 +3789,9 @@
  },
  {
   "theme": 25,
+  "autres_themes": [
+   26
+  ],
   "question": "Un associé quitte une association d'avocats et demande qu'un expert évalue ses « parts » sur le fondement de l'article 1843-4 du code civil. Est-ce possible ?",
   "choix": [
    "Non, l'association n'a pas de capital social",
@@ -3665,6 +3904,9 @@
  },
  {
   "theme": 26,
+  "autres_themes": [
+   25
+  ],
   "question": "Quelle est la différence entre une association d'avocats classique et une AARPI ?",
   "choix": [
    "L'AARPI a la personnalité morale, l'association non",
@@ -3713,6 +3955,10 @@
  },
  {
   "theme": 26,
+  "autres_themes": [
+   25,
+   32
+  ],
   "question": "Une SELARL d'avocats commet une faute dans un dossier par l'un de ses associés. Qui répond du dommage ?",
   "choix": [
    "L'associé fautif, sur tout son patrimoine, et la société, solidairement",
@@ -3729,6 +3975,9 @@
  },
  {
   "theme": 26,
+  "autres_themes": [
+   25
+  ],
   "question": "La banque d'une SCP d'avocats impayée se retourne contre un associé. À quelle condition ?",
   "choix": [
    "Avoir d'abord mis en demeure la société, en vain, et la mettre en cause",
@@ -3761,6 +4010,9 @@
  },
  {
   "theme": 26,
+  "autres_themes": [
+   9
+  ],
   "question": "Pour quel motif le conseil de l'ordre peut-il refuser l'inscription d'une SEL d'avocats ?",
   "choix": [
    "Des honoraires annoncés au-dessous du barème",
@@ -3793,6 +4045,9 @@
  },
  {
   "theme": 26,
+  "autres_themes": [
+   25
+  ],
   "question": "Dans une SEL d'avocats classique, qui peut être gérant ou président ?",
   "choix": [
    "Un salarié titulaire d'un diplôme de gestion",
@@ -3809,6 +4064,9 @@
  },
  {
   "theme": 26,
+  "autres_themes": [
+   25
+  ],
   "question": "Un associé de SEL prend sa retraite. Combien de temps peut-il conserver ses parts ?",
   "choix": [
    "Cinq ans",
@@ -3825,6 +4083,9 @@
  },
  {
   "theme": 26,
+  "autres_themes": [
+   27
+  ],
   "question": "Une société de notaires peut-elle détenir la majorité du capital d'une SEL d'avocats ?",
   "choix": [
    "Oui, sans condition, depuis l'ordonnance de 2023",
@@ -3905,6 +4166,9 @@
  },
  {
   "theme": 26,
+  "autres_themes": [
+   13
+  ],
   "question": "Une société inter-barreaux Lyon-Paris veut postuler devant le tribunal judiciaire de Paris. Par qui ?",
   "choix": [
    "Par le gérant, représentant légal de la société",
@@ -3921,6 +4185,9 @@
  },
  {
   "theme": 26,
+  "autres_themes": [
+   12
+  ],
   "question": "L'établissement parisien d'une SEL inter-barreaux ayant son siège à Lyon est-il un bureau secondaire ?",
   "choix": [
    "Oui, sauf s'il est plus grand que le siège lyonnais",
@@ -3969,6 +4236,9 @@
  },
  {
   "theme": 27,
+  "autres_themes": [
+   2
+  ],
   "question": "Dans une SPE d'avocats et d'experts-comptables, l'avocat peut-il transmettre des informations du dossier à son associé comptable ?",
   "choix": [
    "Oui, à condition d'en avertir ensuite le client",
@@ -4065,6 +4335,9 @@
  },
  {
   "theme": 27,
+  "autres_themes": [
+   1
+  ],
   "question": "Dans un réseau pluridisciplinaire, les membres veulent équilibrer entre eux leurs résultats. L'avocat peut-il accepter ?",
   "choix": [
    "Non, sauf avec des membres de professions réglementées",
@@ -4081,6 +4354,9 @@
  },
  {
   "theme": 27,
+  "autres_themes": [
+   5
+  ],
   "question": "Comment s'apprécient les conflits d'intérêts pour un avocat membre d'un réseau pluridisciplinaire ?",
   "choix": [
    "Dossier par dossier, selon le bâtonnier",
@@ -4097,6 +4373,9 @@
  },
  {
   "theme": 27,
+  "autres_themes": [
+   15
+  ],
   "question": "Un cabinet est affilié à un réseau international pluridisciplinaire. Doit-il l'indiquer ?",
   "choix": [
    "Non, cette information relève du secret des affaires",
@@ -4129,6 +4408,9 @@
  },
  {
   "theme": 27,
+  "autres_themes": [
+   2
+  ],
   "question": "Un avocat veut échanger des lettres confidentielles avec un expert-comptable sur un dossier commun. Que doit-il faire d'abord ?",
   "choix": [
    "Obtenir de lui l'engagement de respecter cette confidentialité",
@@ -4145,6 +4427,9 @@
  },
  {
   "theme": 27,
+  "autres_themes": [
+   28
+  ],
   "question": "Dans une mission commune, le notaire propose à l'avocat de facturer le tout et de lui reverser sa part. Que prévoit le RIN ?",
   "choix": [
    "Une facture unique suffit, si elle est émise par le chef de file de la mission",
@@ -4161,6 +4446,9 @@
  },
  {
   "theme": 30,
+  "autres_themes": [
+   26
+  ],
   "question": "Comment sont imposés, en principe, les bénéfices d'une association d'avocats (AARPI) ?",
   "choix": [
    "Au nom de chaque associé, en traitements et salaires",
@@ -4177,6 +4465,9 @@
  },
  {
   "theme": 30,
+  "autres_themes": [
+   26
+  ],
   "question": "Une SCP veut être soumise à l'impôt sur les sociétés pour l'exercice en cours. Jusqu'à quand peut-elle opter ?",
   "choix": [
    "Avant la fin du premier mois de l'exercice",
@@ -4193,6 +4484,9 @@
  },
  {
   "theme": 30,
+  "autres_themes": [
+   25
+  ],
   "question": "Comment est imposée la rémunération qu'un associé de SELAS tire de son activité d'avocat ?",
   "choix": [
    "En bénéfices non commerciaux, sauf lien de subordination",
@@ -4209,6 +4503,9 @@
  },
  {
   "theme": 32,
+  "autres_themes": [
+   26
+  ],
   "question": "Dans une SEL d'avocats, qui doit justifier de l'assurance de responsabilité professionnelle ?",
   "choix": [
    "Chaque associé séparément",
@@ -4225,6 +4522,9 @@
  },
  {
   "theme": 32,
+  "autres_themes": [
+   24
+  ],
   "question": "Un collaborateur libéral traite aussi des dossiers personnels. L'assurance du cabinet couvre-t-elle ces dossiers ?",
   "choix": [
    "Oui, si le contrat de collaboration a été transmis à l'ordre",
@@ -5106,6 +5406,9 @@
  {
   "id": "lot4-26",
   "theme": 10,
+  "autres_themes": [
+   12
+  ],
   "question": "En 2016, le CNB modifie le RIN pour autoriser un bureau secondaire dans les locaux d'une entreprise. Qu'a décidé le Conseil d'État ?",
   "choix": [
    "Il a annulé cette règle, que le CNB ne pouvait pas créer",
@@ -5122,6 +5425,9 @@
  {
   "id": "lot4-27",
   "theme": 10,
+  "autres_themes": [
+   13
+  ],
   "question": "Un contrat de conseil est attaqué pour exercice illégal du droit. Le CNB intervient et demande des dommages-intérêts. Puis le demandeur se désiste. Que devient l'action du CNB ?",
   "choix": [
    "Elle s'éteint avec le désistement du demandeur principal",
@@ -5394,6 +5700,9 @@
  {
   "id": "lot5-17",
   "theme": 9,
+  "autres_themes": [
+   1
+  ],
   "question": "Le conseil de l'ordre de Lyon interdit tout signe religieux, philosophique ou politique avec la robe. Dix-sept avocats contestent. Doivent-ils prouver qu'ils sont personnellement gênés ?",
   "choix": [
    "Oui, car seul un syndicat peut défendre un principe",
@@ -5490,6 +5799,9 @@
  {
   "id": "lot5-23",
   "theme": 10,
+  "autres_themes": [
+   20
+  ],
   "question": "Le CNB peut-il sanctionner un avocat pour une faute déontologique ?",
   "choix": [
    "Non, sauf si le bâtonnier le lui demande",
@@ -5618,6 +5930,9 @@
  {
   "id": "lot5-33",
   "theme": 20,
+  "autres_themes": [
+   33
+  ],
   "question": "Dans quel cas le conseil de discipline est-il présidé par un magistrat ?",
   "choix": [
    "Dans tous les cas, depuis la réforme du 22 décembre 2021",
@@ -5634,6 +5949,9 @@
  {
   "id": "lot5-34",
   "theme": 20,
+  "autres_themes": [
+   33
+  ],
   "question": "Qui peut saisir la juridiction disciplinaire ?",
   "choix": [
    "Le bâtonnier, le président du CNB ou le garde des sceaux",
@@ -5682,6 +6000,9 @@
  {
   "id": "lot5-37",
   "theme": 20,
+  "autres_themes": [
+   33
+  ],
   "question": "Dans quel cas la procédure disciplinaire simplifiée est-elle exclue ?",
   "choix": [
    "Quand l'avocat a moins de quatre ans d'exercice professionnel",
@@ -5794,6 +6115,9 @@
  {
   "id": "lot5-44",
   "theme": 20,
+  "autres_themes": [
+   9
+  ],
   "question": "Un avocat est mis en examen pour abus de confiance. Qui peut le suspendre provisoirement ?",
   "choix": [
    "Le procureur général seul, dès l'ouverture de l'information judiciaire",
@@ -5906,6 +6230,9 @@
  {
   "id": "lot6-5",
   "theme": "0-3",
+  "autres_themes": [
+   31
+  ],
   "question": "Où siège la commission de contrôle des CARPA ?",
   "choix": [
    "Au Conseil national des barreaux",
@@ -5922,6 +6249,9 @@
  {
   "id": "lot6-6",
   "theme": "0-3",
+  "autres_themes": [
+   31
+  ],
   "question": "Qui compose la commission de régulation des CARPA ?",
   "choix": [
    "Les présidents du CNB et de la Conférence, et le bâtonnier de Paris",
@@ -6226,6 +6556,9 @@
  {
   "id": "lot8-5",
   "theme": 5,
+  "autres_themes": [
+   32
+  ],
   "question": "Un avocat garde deux clients dont les intérêts sont inconciliables. L'un d'eux subit un préjudice. Peut-il obtenir réparation ?",
   "choix": [
    "Non, seule une sanction disciplinaire est possible",
@@ -6290,6 +6623,9 @@
  {
   "id": "lot8-9",
   "theme": 6,
+  "autres_themes": [
+   9
+  ],
   "question": "Un règlement intérieur interdit au nouvel avocat d'agir tant que son prédécesseur n'est pas payé, sauf autorisation du bâtonnier. Est-ce valable ?",
   "choix": [
    "Oui, c'est une règle de confraternité",
@@ -6306,6 +6642,9 @@
  {
   "id": "lot8-10",
   "theme": 6,
+  "autres_themes": [
+   9
+  ],
   "question": "Le nouvel avocat n'a pas veillé au paiement de son prédécesseur. L'ordre peut-il prévoir qu'il devra payer cette dette lui-même ?",
   "choix": [
    "Oui, si le règlement intérieur le prévoit",
@@ -6322,6 +6661,9 @@
  {
   "id": "lot8-11",
   "theme": 6,
+  "autres_themes": [
+   18
+  ],
   "question": "Deux avocats se succèdent et se disputent la remise des pièces du dossier. Le bâtonnier tranche. Devant qui contester sa décision ?",
   "choix": [
    "Le premier président de la cour d'appel",
@@ -6338,6 +6680,9 @@
  {
   "id": "lot8-12",
   "theme": 6,
+  "autres_themes": [
+   28
+  ],
   "question": "Sans l'accord du bâtonnier, le nouvel avocat conteste en justice les honoraires de son prédécesseur. Que devient ce recours ?",
   "choix": [
    "Il est recevable, mais l'avocat risque une sanction",
@@ -6354,6 +6699,9 @@
  {
   "id": "lot8-13",
   "theme": 6,
+  "autres_themes": [
+   25
+  ],
   "question": "Un pacte d'associés interdit à l'avocat qui part de reprendre des dossiers en cours sans l'accord écrit du cabinet. Est-ce valable ?",
   "choix": [
    "Oui, c'est une clause de non-concurrence classique",
@@ -6370,6 +6718,9 @@
  {
   "id": "lot8-14",
   "theme": 4,
+  "autres_themes": [
+   9
+  ],
   "question": "Un règlement intérieur impose de communiquer au bâtonnier toute assignation visant un confrère, avant de la délivrer. Est-ce valable ?",
   "choix": [
    "Non, cela viole le secret professionnel",
@@ -6386,6 +6737,10 @@
  {
   "id": "lot8-15",
   "theme": 20,
+  "autres_themes": [
+   19,
+   30
+  ],
   "question": "Un avocat a beaucoup tardé à reverser la TVA et à payer ses cotisations. Il régularise pendant les poursuites. La faute disciplinaire disparaît-elle ?",
   "choix": [
    "Oui, la régularisation efface la faute",
@@ -6418,6 +6773,9 @@
  {
   "id": "lot8-17",
   "theme": 28,
+  "autres_themes": [
+   32
+  ],
   "question": "Un client reproche à son avocat de ne pas l'avoir informé de l'évolution des honoraires. Dans quel délai peut-il agir en responsabilité ?",
   "choix": [
    "Deux ans à compter de la dernière facture",
@@ -6514,6 +6872,9 @@
  {
   "id": "lot8-23",
   "theme": 24,
+  "autres_themes": [
+   28
+  ],
   "question": "Un cabinet verse à sa collaboratrice 20 % des honoraires sur les dossiers qu'elle apporte et traite. Est-ce un apport d'affaires interdit ?",
   "choix": [
    "Oui, toute commission est interdite entre avocats",
@@ -6722,6 +7083,9 @@
  {
   "id": "lot8-37",
   "theme": 32,
+  "autres_themes": [
+   34
+  ],
   "question": "Un client dit que son avocat ne l'a pas averti du risque de perdre son appel. Qui doit prouver quoi ?",
   "choix": [
    "Le client doit prouver l'absence de conseil",
@@ -6738,6 +7102,9 @@
  {
   "id": "lot8-38",
   "theme": 32,
+  "autres_themes": [
+   34
+  ],
   "question": "Comment l'avocat peut-il prouver qu'il a bien conseillé son client ?",
   "choix": [
    "Seulement par une lettre recommandée",
@@ -6818,6 +7185,9 @@
  {
   "id": "lot8-43",
   "theme": 32,
+  "autres_themes": [
+   34
+  ],
   "question": "Un avocat suit la jurisprudence en vigueur. Un revirement, des années plus tard, fait perdre son client. A-t-il commis une faute ?",
   "choix": [
    "Oui, il devait anticiper le revirement",
@@ -6834,6 +7204,10 @@
  {
   "id": "lot8-44",
   "theme": 25,
+  "autres_themes": [
+   26,
+   32
+  ],
   "question": "Un associé de SCP commet une faute professionnelle. Contre qui le client peut-il agir ?",
   "choix": [
    "Contre la société seulement",
@@ -6850,6 +7224,9 @@
  {
   "id": "lot8-45",
   "theme": 32,
+  "autres_themes": [
+   13
+  ],
   "question": "L'acheteur d'un fonds de commerce charge son avocat de rédiger l'acte de vente. Le vendeur n'a pas d'avocat. Qui l'avocat doit-il informer des conséquences fiscales ?",
   "choix": [
    "L'acheteur seulement, car c'est son client",
@@ -6866,6 +7243,9 @@
  {
   "id": "lot8-46",
   "theme": 32,
+  "autres_themes": [
+   13
+  ],
   "question": "Des vendeurs mentent sur leur chiffre d'affaires. L'avocat rédacteur, qui n'avait aucune raison d'en douter, ne les a pas avertis des risques du mensonge. Est-il responsable envers eux ?",
   "choix": [
    "Oui, il devait vérifier leurs déclarations",
@@ -6946,6 +7326,9 @@
  {
   "id": "lot8-51",
   "theme": 9,
+  "autres_themes": [
+   12
+  ],
   "question": "Un ordre fait payer ses avocats selon leurs bénéfices, mais applique le tarif maximal à tous ceux qui ont un simple bureau secondaire. Est-ce valable ?",
   "choix": [
    "Oui, l'ordre fixe librement ses cotisations",
@@ -7026,6 +7409,9 @@
  {
   "id": "lot8-56",
   "theme": 2,
+  "autres_themes": [
+   32
+  ],
   "question": "Une société veut prouver la faute de son ancien avocat et demande au juge une mesure d'instruction dans son cabinet. Le secret professionnel l'interdit-il ?",
   "choix": [
    "Oui, seule une perquisition pénale est possible",
@@ -7042,6 +7428,9 @@
  {
   "id": "lot8-57",
   "theme": 2,
+  "autres_themes": [
+   4
+  ],
   "question": "Un avocat joint deux décomptes à un courriel adressé à son confrère, sans mention « officielle ». Ces décomptes peuvent-ils être produits en justice ?",
   "choix": [
    "Oui, un décompte n'est pas une correspondance",
@@ -7058,6 +7447,9 @@
  {
   "id": "lot8-58",
   "theme": 9,
+  "autres_themes": [
+   1
+  ],
   "question": "Un candidat remplit toutes les conditions légales pour devenir avocat. L'ordre peut-il quand même examiner s'il a déjà exercé sans être inscrit ?",
   "choix": [
    "Non, il doit l'inscrire d'office",
@@ -7074,6 +7466,9 @@
  {
   "id": "lot8-59",
   "theme": 7,
+  "autres_themes": [
+   9
+  ],
   "question": "Un avocat soupçonne que son client blanchit de l'argent en achetant un immeuble. À qui adresse-t-il sa déclaration de soupçon ?",
   "choix": [
    "À Tracfin, directement",
@@ -7250,6 +7645,9 @@
  {
   "id": "lot8-70",
   "theme": 29,
+  "autres_themes": [
+   9
+  ],
   "question": "Qui peut demander à tout moment à voir la comptabilité d'un avocat ?",
   "choix": [
    "Tout client, pour son dossier",
@@ -7346,6 +7744,9 @@
  {
   "id": "lot8-76",
   "theme": 31,
+  "autres_themes": [
+   32
+  ],
   "question": "Un avocat séquestre ne restitue pas les fonds déposés. Quelle garantie peut jouer ?",
   "choix": [
    "L'assurance de responsabilité civile professionnelle",
@@ -7362,6 +7763,9 @@
  {
   "id": "lot8-77",
   "theme": 33,
+  "autres_themes": [
+   9
+  ],
   "question": "Un client mécontent veut se plaindre de son avocat. À qui doit-il d'abord écrire ?",
   "choix": [
    "Au conseil de discipline",
@@ -7378,6 +7782,9 @@
  {
   "id": "lot8-78",
   "theme": 33,
+  "autres_themes": [
+   20
+  ],
   "question": "Le bâtonnier reçoit une réclamation qu'il juge manifestement mal fondée. Que fait-il ?",
   "choix": [
    "Il informe son auteur qu'il n'y donne pas suite",
@@ -7442,6 +7849,9 @@
  {
   "id": "lot8-82",
   "theme": 14,
+  "autres_themes": [
+   28
+  ],
   "question": "Un avocat négocie le contrat d'un joueur avec un club. Le club peut-il payer ses honoraires ?",
   "choix": [
    "Oui, si le joueur est d'accord",
@@ -7506,6 +7916,9 @@
  {
   "id": "lot8-86",
   "theme": 1,
+  "autres_themes": [
+   19
+  ],
   "question": "À l'audience, un avocat attaque avec véhémence la compétence d'un juge et menace de le faire démettre. L'immunité de la loi de 1881 le protège-t-elle de sanctions disciplinaires ?",
   "choix": [
    "Non, cette immunité est seulement pénale",
@@ -7522,6 +7935,9 @@
  {
   "id": "lot8-87",
   "theme": 1,
+  "autres_themes": [
+   19
+  ],
   "question": "À la sortie de l'audience, un avocat dit à la radio que l'acquittement était prévisible avec « un jury blanc ». Que risque-t-il ?",
   "choix": [
    "Rien, l'immunité de l'audience le couvre",
@@ -7538,6 +7954,9 @@
  {
   "id": "lot8-88",
   "theme": 1,
+  "autres_themes": [
+   19
+  ],
   "question": "Dans la presse, un avocat critique durement des juges d'instruction, dans une affaire criminelle connue, en s'appuyant sur des faits précis. Est-ce admis ?",
   "choix": [
    "Non, il doit réserver ses critiques au tribunal",
@@ -7570,6 +7989,9 @@
  {
   "id": "lot8-90",
   "theme": 16,
+  "autres_themes": [
+   21
+  ],
   "question": "Un avocat ne justifie pas de sa formation continue, sans motif légitime. Quelle mesure l'ordre peut-il prendre ?",
   "choix": [
    "Lui infliger une amende",
@@ -7586,6 +8008,9 @@
  {
   "id": "lot8-91",
   "theme": 16,
+  "autres_themes": [
+   9
+  ],
   "question": "Une avocate demande son inscription. Elle a des dettes professionnelles et n'a pas suivi de formation continue depuis trois ans. L'ordre peut-il refuser ?",
   "choix": [
    "Oui, elle manque à la probité et à la dignité",
@@ -7666,6 +8091,9 @@
  {
   "id": "lot8-96",
   "theme": 16,
+  "autres_themes": [
+   9
+  ],
   "question": "Qui contrôle que les avocats respectent leur obligation de formation continue ?",
   "choix": [
    "Le Conseil national des barreaux",
@@ -8098,6 +8526,9 @@
  {
   "id": "lot8-123",
   "theme": 4,
+  "autres_themes": [
+   2
+  ],
   "question": "Qu'est-ce que la « foi du palais » ?",
   "choix": [
    "Le serment prêté par l'avocat devant la cour d'appel",
@@ -8114,6 +8545,9 @@
  {
   "id": "lot8-124",
   "theme": 4,
+  "autres_themes": [
+   2
+  ],
   "question": "Un avocat s'entretient avec un juge d'instruction, sous la foi du palais, du sort d'une plainte visant ses clients. Est-ce en soi une violation du secret de l'instruction ?",
   "choix": [
    "Oui, tout échange hors audience est interdit",
@@ -8274,6 +8708,9 @@
  {
   "id": "lot9-8",
   "theme": 17,
+  "autres_themes": [
+   15
+  ],
   "question": "Un avocat sans certificat de spécialisation se présente comme « expert en droit du travail » sur son site. Que peut-on lui reprocher ?",
   "choix": [
    "De laisser croire à une qualification qu'il n'a pas",
@@ -8290,6 +8727,9 @@
  {
   "id": "lot9-9",
   "theme": 19,
+  "autres_themes": [
+   20
+  ],
   "question": "Le bâtonnier découvre une faute commise par un avocat il y a quinze ans. Peut-il encore le poursuivre ?",
   "choix": [
    "Non, l'action disciplinaire se prescrit par cinq ans",
@@ -8306,6 +8746,9 @@
  {
   "id": "lot9-10",
   "theme": 21,
+  "autres_themes": [
+   19
+  ],
   "question": "L'omission du tableau est-elle une sanction disciplinaire ?",
   "choix": [
    "Oui, c'est une radiation temporaire",
@@ -8322,6 +8765,9 @@
  {
   "id": "lot9-11",
   "theme": 21,
+  "autres_themes": [
+   32
+  ],
   "question": "Un avocat n'est plus couvert par une assurance de responsabilité civile professionnelle. Que doit faire le conseil de l'ordre ?",
   "choix": [
    "Le radier du tableau",
@@ -8354,6 +8800,9 @@
  {
   "id": "lot9-13",
   "theme": 22,
+  "autres_themes": [
+   23
+  ],
   "question": "Un avocat exerçant à titre individuel est mis en liquidation judiciaire. Peut-il continuer à exercer seul ?",
   "choix": [
    "Oui, sous le contrôle du bâtonnier",
@@ -8370,6 +8819,9 @@
  {
   "id": "lot9-14",
   "theme": 22,
+  "autres_themes": [
+   25
+  ],
   "question": "Un avocat individuel, en liquidation judiciaire, a été omis du tableau. Peut-il reprendre son activité comme associé d'une SEL ?",
   "choix": [
    "Non, pas avant la clôture de la liquidation",
@@ -8386,6 +8838,9 @@
  {
   "id": "lot9-15",
   "theme": 24,
+  "autres_themes": [
+   18
+  ],
   "question": "Un collaborateur libéral estime être en réalité salarié. Qui tranche, à défaut de conciliation ?",
   "choix": [
    "Le conseil de prud'hommes, comme pour tout salarié",
@@ -8466,6 +8921,9 @@
  {
   "id": "lot9-20",
   "theme": 34,
+  "autres_themes": [
+   32
+  ],
   "question": "Un avocat oublie d'invoquer une jurisprudence bien établie, qui avait des chances sérieuses d'aider son client. Commet-il une faute ?",
   "choix": [
    "Oui, il doit la faire valoir",
@@ -8896,6 +9354,9 @@
  {
   "id": "lot9-43",
   "theme": 30,
+  "autres_themes": [
+   28
+  ],
   "question": "Un avocat soumis à la TVA est payé au titre de l'aide juridictionnelle. Cette indemnité est-elle soumise à la TVA ?",
   "choix": [
    "Non, car elle est versée par l'État",
