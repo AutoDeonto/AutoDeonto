@@ -795,12 +795,12 @@
  {
   "id": "lot1-47",
   "theme": 3,
-  "question": "Un avocat attend une injonction du juge pour communiquer ses pièces. Que lui reproche-t-on ?",
+  "question": "Un avocat assigne une partie. Quand doit-il communiquer ses pièces à son confrère ?",
   "choix": [
-   "Rien : il suffit de communiquer avant la clôture",
-   "La communication doit être complète dès la délivrance de l'assignation",
-   "Rien : c'est au juge d'organiser les échanges",
-   "La communication doit être spontanée et en temps utile"
+   "Seulement si son confrère les réclame",
+   "À l'audience",
+   "Seulement sur injonction du juge",
+   "Spontanément et en temps utile"
   ],
   "bonne_reponse": "D",
   "explication": "« La communication mutuelle et complète des moyens de fait, des éléments de preuve et des moyens de droit se fait spontanément, en temps utile et par les moyens prévus par les règles de procédure. »",
@@ -7431,15 +7431,15 @@
   "autres_themes": [
    4
   ],
-  "question": "Un avocat joint deux décomptes à un courriel adressé à son confrère, sans mention « officielle ». Ces décomptes peuvent-ils être produits en justice ?",
+  "question": "Un avocat joint des documents à un courriel adressé à son confrère, sans mention « officielle ». Ces pièces jointes peuvent-elles être produites en justice ?",
   "choix": [
-   "Oui, un décompte n'est pas une correspondance",
-   "Non, ils suivent le sort du courriel",
-   "Oui, s'ils prouvent un accord entre les parties",
+   "Oui, une pièce jointe n'est pas une correspondance",
+   "Non, elles suivent le sort du courriel",
+   "Oui, si elles prouvent un accord entre les parties",
    "Non, sauf autorisation du bâtonnier"
   ],
   "bonne_reponse": "B",
-  "explication": "Les pièces jointes font partie de la correspondance et sont, comme elle, couvertes par le secret professionnel.",
+  "explication": "Les pièces jointes font partie de la correspondance et sont, comme elle, couvertes par le secret professionnel. Dans l'affaire jugée, il s'agissait de relevés de sommes dues.",
   "source_type": "Jurisprudence",
   "source_ref": "Cass. 1re civ., 13 décembre 2012, n° 11-12.158",
   "source_lien": "https://www.courdecassation.fr/decision/607977df9ba5988459c49fd7"
