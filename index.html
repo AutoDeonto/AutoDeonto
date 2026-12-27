@@ -189,6 +189,7 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 .lcat h2{font-size:18px;margin:0;flex:1}
 .lcat .lnb{font-size:14px;color:var(--soft);white-space:nowrap}
 .lcat .muted{font-size:15px;margin:0 0 8px}
+.lcat h3{font-size:16px;margin:16px 0 8px}
 .lcat ul{list-style:none;padding:0;margin:0 0 14px}
 .lcat li{border-top:1px solid var(--line)}
 .lcat a{display:block;padding:12px 0;text-decoration:none;min-height:44px}
@@ -736,7 +737,7 @@ after.texte = () => {
 };
 
 /* ---------- liens utiles ---------- */
-// une catégorie = un titre et des liens [nom, précision, adresse]
+// une catégorie = un titre et des liens [nom, précision, adresse], ou des groupes de liens par section du programme
 const LIENS = [
   {titre: 'L\u2019examen', liens: [
     ['Calendrier des examens de déontologie', 'Conseil national des barreaux (CNB). Cette page n\u2019affiche pas les sessions de toutes les écoles : consultez aussi le site des écoles d\u2019avocats (liens plus bas).', 'https://cnb.avocat.fr/agenda-des-examens-en-deontologie'],
@@ -790,6 +791,42 @@ const LIENS = [
     ['Règles de la profession d\u2019avocat 2027/2028', 'S. Bortoluzzi, D. Piau et T. Wickers, Dalloz Action, 19e édition, août 2026', 'https://boutique.lefebvre-dalloz.fr/regles-de-la-profession-d-avocat.html'],
     ['La déontologie de l\u2019avocat', 'J.-J. Taisne, Dalloz, Connaissance du droit, 13e édition, juin 2025. Ouvrage court (244 pages), surtout utile pour se familiariser avec la matière.', 'https://www.lgdj.fr/la-deontologie-de-l-avocat-9782247240647.html']
   ]},
+  {titre: 'Articles et publications', groupes: [
+    {titre: 'Culture générale', liens: [
+      ['Combien gagne un avocat ? Les vrais chiffres derrière les fantasmes', 'Valentin Simonnet, avocat au barreau de Paris, décembre 2026', 'https://www.simonnetavocat.fr/combien-gagne-un-avocat-les-vrais-chiffres-derriere-les-fantasmes/']
+    ]},
+    {titre: 'Les règles déontologiques', liens: [
+      ['Robe d\u2019avocat : quand est-elle obligatoire, et que risque celui qui la porte sans y avoir droit ?', 'Valentin Simonnet, avocat au barreau de Paris, décembre 2026', 'https://www.simonnetavocat.fr/robe-avocat-obligatoire-sanction/'],
+      ['L\u2019obligation ducroire de l\u2019avocat : comment ça marche ?', 'Valentin Simonnet, avocat au barreau de Paris, janvier 2026', 'https://www.simonnetavocat.fr/lobligation-ducroire-de-lavocat-comment-ca-marche/'],
+      ['Dossier restitué par l\u2019avocat : ce qu\u2019il contient, pour le client et pour le successeur', 'Valentin Simonnet, avocat au barreau de Paris, septembre 2026', 'https://www.simonnetavocat.fr/dossier-restitue-par-lavocat-ce-quil-contient-pour-le-client-et-pour-le-successeur/']
+    ]},
+    {titre: 'Exercice professionnel', liens: [
+      ['Créer son cabinet d\u2019avocat : les règles à vérifier avant d\u2019ouvrir', 'Valentin Simonnet, avocat au barreau de Paris, décembre 2026', 'https://www.simonnetavocat.fr/creer-son-cabinet-davocat/'],
+      ['Ouvrir un bureau secondaire d\u2019avocat : pourquoi, comment et quelles règles respecter ?', 'Orane Minjollet, avocate au barreau de Paris, Village de la Justice, novembre 2026', 'https://www.village-justice.com/articles/ouvrir-bureau-secondaire-avocat-pourquoi-comment-quelles-regles-respecter,59931.html'],
+      ['Avocat référent pour les nouveaux avocats (article 22 du RIN) : comment ça marche ?', 'Nathalie Hantz, Village de la Justice, octobre 2026', 'https://www.village-justice.com/articles/avocat-referent-pour-les-nouveaux-avocats-comment-marche,59403.html'],
+      ['La procédure disciplinaire déontologique de l\u2019avocat : tout comprendre', 'Valentin Simonnet, avocat au barreau de Paris, mars 2026', 'https://www.simonnetavocat.fr/la-procedure-disciplinaire-deontologique-de-lavocat-tout-comprendre/']
+    ]},
+    {titre: 'Les modes et structures juridiques d\u2019exercice de la profession', liens: [
+      ['SELARL ou SELAS pour un avocat : moins d\u2019impôts et de cotisations, ou fausse bonne idée ?', 'Valentin Simonnet, avocat au barreau de Paris, octobre 2026', 'https://www.simonnetavocat.fr/selarl-ou-selas-pour-un-avocat-moins-dimpots-et-de-cotisations-ou-fausse-bonne-idee/'],
+      ['La pluralité d\u2019exercice pour les avocats : cumuler plusieurs structures, à quelles conditions ?', 'Orane Minjollet, avocate au barreau de Paris, Village de la Justice, novembre 2026', 'https://www.village-justice.com/articles/pluralite-exercice-pour-les-avocats-cumuler-plusieurs-structures-quelles,59934.html'],
+      ['Réseau d\u2019avocats : croître à plusieurs, sans perdre son indépendance', 'Orane Minjollet, avocate au barreau de Paris, Village de la Justice, novembre 2026', 'https://www.village-justice.com/articles/reseau-avocats-croitre-plusieurs-sans-perdre-son-independance,59933.html'],
+      ['SPE et SPFPL PP : les apports du décret du 13 février 2025', 'Léa Thiery-Ouidir, avocate au barreau de Paris, Village de la Justice, juin 2025', 'https://www.village-justice.com/articles/spe-quels-apports-suite-decret-fevrier-2025,52520.html']
+    ]},
+    {titre: 'Les honoraires, la comptabilité et la fiscalité', liens: [
+      ['Honoraire de résultat de l\u2019avocat : tout comprendre', 'Valentin Simonnet, avocat au barreau de Paris, mars 2026', 'https://www.simonnetavocat.fr/honoraire-de-resultat-de-lavocat-tout-comprendre/'],
+      ['Pouvoirs du bâtonnier en matière d\u2019honoraires : ce qu\u2019il peut ordonner, ce qu\u2019il ne peut pas juger', 'Valentin Simonnet, avocat au barreau de Paris, novembre 2026', 'https://www.simonnetavocat.fr/pouvoirs-du-batonnier-en-matiere-dhonoraires-ce-quil-peut-ordonner-ce-quil-ne-peut-pas-juger/'],
+      ['Litiges de la consommation : les avocats aussi ont un médiateur', 'Village de la Justice, janvier 2026', 'https://www.village-justice.com/articles/Litiges-consommation-les-avocats,21324.html'],
+      ['Émoluments d\u2019avocats : une rente qui ne devrait plus exister', 'Valentin Simonnet, avocat au barreau de Paris, octobre 2026', 'https://www.simonnetavocat.fr/emoluments-avocats-rente/'],
+      ['CFE : l\u2019avocat doit-il la payer ? Montant, exonérations et pièges', 'Valentin Simonnet, avocat au barreau de Paris, décembre 2026', 'https://www.simonnetavocat.fr/cfe-lavocat-doit-il-la-payer/'],
+      ['CARPA : guide pratique étape par étape pour l\u2019avocat', 'Valentin Simonnet, avocat au barreau de Paris, novembre 2026', 'https://www.simonnetavocat.fr/carpa-guide-pratique-etape-par-etape-pour-lavocat/'],
+      ['Comprendre le rôle et le fonctionnement de la CARPA : guide pratique pour les justiciables', 'Julien Damay, avocat au barreau de Dijon, Village de la Justice, décembre 2024', 'https://www.village-justice.com/articles/focus-pratique-sur-carpa,50764.html']
+    ]},
+    {titre: 'La responsabilité civile professionnelle', liens: [
+      ['Assurance RCP de l\u2019avocat : ce qu\u2019elle couvre, ce qu\u2019elle ne couvre pas', 'Valentin Simonnet, avocat au barreau de Paris, novembre 2026', 'https://www.simonnetavocat.fr/assurance-rcp-de-lavocat-ce-quelle-couvre-ce-quelle-ne-couvre-pas/'],
+      ['La responsabilité civile des avocats', 'Gildas Neger, docteur en droit, Village de la Justice, avril 2026', 'https://www.village-justice.com/articles/responsabilite-civile-des-avocats,56994.html'],
+      ['La responsabilité de l\u2019avocat : les évolutions jurisprudentielles récentes', 'Catherine Dubois, docteur en droit, Village de la Justice, 2026', 'https://www.village-justice.com/articles/responsabilite-avocat-les-evolutions-jurisprudentielles-recentes,58669.html']
+    ]}
+  ]},
   {titre: 'Podcasts et émissions', liens: [
     ['La profession d\u2019avocat aujourd\u2019hui', 'Au nom du droit, France Culture, avec Julie Couturier, présidente du CNB. 15 octobre 2026, 59 minutes', 'https://www.radiofrance.fr/franceculture/podcasts/au-nom-du-droit/la-profession-d-avocat-aujourd-hui-8157216'],
     ['La procédure disciplinaire simplifiée', 'Webinaire du CNB, 26 mars 2025, vidéo YouTube (thème 20)', 'https://www.youtube.com/watch?v=SplgyJecE3k'],
@@ -801,9 +838,11 @@ const LIENS = [
   ]}
 ];
 function vLiens() {
+  const liste = l => `<ul>${l.map(([n, d, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><span class="ln">${esc(n)}</span><span class="ld">${esc(d)}</span></a></li>`).join('')}</ul>`;
+  const nb = c => c.groupes ? c.groupes.reduce((s, g) => s + g.liens.length, 0) : c.liens.length;
   return `
   <section class="intro"><h1>Liens utiles</h1></section>
-  ${LIENS.map(c => `<details class="lcat"><summary><h2>${esc(c.titre)}</h2><span class="lnb">${plural(c.liens.length, 'lien')}</span></summary>${c.note ? `<p class="muted">${esc(c.note)}</p>` : ''}<ul>${c.liens.map(([n, d, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><span class="ln">${esc(n)}</span><span class="ld">${esc(d)}</span></a></li>`).join('')}</ul></details>`).join('')}`;
+  ${LIENS.map(c => `<details class="lcat"><summary><h2>${esc(c.titre)}</h2><span class="lnb">${plural(nb(c), 'lien')}</span></summary>${c.note ? `<p class="muted">${esc(c.note)}</p>` : ''}${c.groupes ? c.groupes.map(g => `<h3>${esc(g.titre)}</h3>${liste(g.liens)}`).join('') : liste(c.liens)}</details>`).join('')}`;
 }
 
 /* ---------- à propos ---------- */
