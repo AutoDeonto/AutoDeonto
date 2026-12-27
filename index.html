@@ -407,7 +407,7 @@ function render() {
 const after = {};
 
 /* ---------- accueil : choix du thème ---------- */
-const MAJ = '26 décembre 2026'; // remplacée à chaque publication
+const MAJ = '27 décembre 2026'; // remplacée à chaque publication
 const openGroups = new Set(); // garde les rubriques ouvertes au retour d’un QCM
 after.home = () => { for (const d of document.querySelectorAll('.tgroup')) d.addEventListener('toggle', () => { d.open ? openGroups.add(d.id) : openGroups.delete(d.id); }); };
 function vHome() {
@@ -811,12 +811,14 @@ function vApropos() {
   <div class="legal">
     <h2>1. Objet</h2>
     <p>AutoDéonto aide les candidats à préparer l’examen de déontologie pour l’accès dérogatoire à la profession d’avocat (<a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000048506949" target="_blank" rel="noopener">article 98 du décret du 27 novembre 1991</a>).</p>
-    <h2>2. Avertissement</h2>
+    <h2>2. Contact</h2>
+    <p>Pour toute question, vous pouvez adresser un e-mail à <a href="mailto:admin@autodeonto.fr">admin@autodeonto.fr</a>.</p>
+    <h2>3. Avertissement</h2>
     <p>AutoDéonto a été développée en grande partie avec une intelligence artificielle et peut donc contenir des erreurs.</p>
     <p>AutoDéonto est proposée à titre purement informatif, sans garantie d’exactitude, d’exhaustivité ni de mise à jour.</p>
     <p>AutoDéonto ne remplace ni les textes officiels, ni vos manuels et cours. Il est impératif de toujours vérifier les réponses à la source.</p>
     <p>AutoDéonto ne constitue pas un conseil juridique et ne garantit pas la réussite à l’examen. Vous l’utilisez sous votre seule responsabilité.</p>
-    <h2>3. Remerciements</h2>
+    <h2>4. Remerciements</h2>
     <p>Ce projet n’aurait pas été possible sans la communauté de « L’Avocatier », groupe WhatsApp réunissant des candidats à la passerelle de l’article 98.</p>
     <p>Je remercie mes deux chats pour leur soutien pendant mes révisions.</p>
     <img class="photo" src="images/chats.jpg" alt="Un chat noir et blanc et un chat tigré, côte à côte dans une niche en feutre gris" width="1000" height="800" loading="lazy">
