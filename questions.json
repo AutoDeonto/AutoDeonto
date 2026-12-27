@@ -607,7 +607,7 @@
   "autres_themes": [
    27
   ],
-  "question": "Un avocat envoie pour information à l'expert-comptable la lettre qu'il a écrite à leur client commun. L'expert-comptable peut-il la produire dans un procès contre ce client ?",
+  "question": "Un avocat écrit à son client, puis envoie de sa propre initiative une copie de la lettre à l'expert-comptable de ce client. En procès contre le client, l'expert-comptable peut-il la produire ?",
   "choix": [
    "Oui, l'avocat ayant renoncé au secret en communiquant lui-même la lettre à un tiers",
    "Non, elle reste confidentielle, l'avocat ne pouvant en autoriser la divulgation",
@@ -1417,7 +1417,7 @@
   ],
   "question": "Avant d'échanger des informations confidentielles avec un avocat de New York, que doit vérifier l'avocat français ?",
   "choix": [
-   "Que des règles y protègent la confidentialité des échanges entre avocats",
+   "Que les règles de New York protègent la confidentialité de leurs échanges",
    "Rien : la confidentialité s'applique à tous les avocats du monde",
    "Que ce confrère est inscrit sur la liste des correspondants du CNB",
    "Que son bâtonnier a autorisé cette correspondance avec un avocat établi hors de l'Union"
@@ -3363,7 +3363,7 @@
   "autres_themes": [
    2
   ],
-  "question": "Un client enchanté autorise son avocat à citer son nom sur le site du cabinet. Quelle est la position du CNB ?",
+  "question": "Un client, ravi du résultat de son procès, autorise son avocat à citer son nom sur le site du cabinet. Quelle est la position du CNB ?",
   "choix": [
    "C'est interdit, même avec l'accord du client",
    "C'est interdit tant que le dossier est en cours",
@@ -8620,7 +8620,7 @@
    "Non, sauf accord de l'officier de police judiciaire"
   ],
   "bonne_reponse": "B",
-  "explication": "Pendant la garde à vue, l'avocat « ne peut faire état auprès de quiconque » de ses entretiens, ni de ce qu'il a appris en lisant les procès-verbaux ou en assistant aux auditions. Seule réserve : l'exercice des droits de la défense.",
+  "explication": "Pendant la garde à vue, l'avocat « ne peut faire état auprès de quiconque » de ses entretiens, ni de ce qu'il a appris en lisant les procès-verbaux ou en assistant aux auditions. Seule réserve : l'exercice des droits de la défense. Même après la garde à vue, l'épouse reste un tiers : le secret professionnel s'impose à l'avocat envers elle, même si c'est elle qui l'a choisi.",
   "source_type": "Autre",
   "source_ref": "Code de procédure pénale, art. 63-4-4",
   "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000023865441"
@@ -9010,7 +9010,7 @@
    "Oui, si elles ne disent rien de la nature des prestations"
   ],
   "bonne_reponse": "D",
-  "explication": "Dans l'affaire jugée, les notes mentionnaient seulement un forfait pour services rendus. Le vérificateur ne peut pas demander de complément sur l'identité des clients ni sur la nature des prestations.",
+  "explication": "Lors d'un contrôle, le fisc peut demander le montant, la date et la forme des versements, mais rien sur la nature des prestations (livre des procédures fiscales, art. L. 13-0 A). Il peut donc lire une facture portant le nom du client si elle n'en dit rien, sans pouvoir demander de précisions sur ce client. Dans l'affaire jugée, les notes mentionnaient seulement un forfait pour services rendus.",
   "source_type": "Jurisprudence",
   "source_ref": "CE, 15 février 2016, n° 375667",
   "source_lien": "https://www.legifrance.gouv.fr/ceta/id/CETATEXT000032064575"
