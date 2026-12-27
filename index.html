@@ -239,11 +239,10 @@ mark{background:light-dark(#fff1a8,#5a4b00);color:inherit;border-radius:2px}
     <a href="#">QCM</a>
     <a href="#textes">Sources</a>
     <a href="#liens">Liens utiles</a>
-    <a href="#a-propos">À propos</a>
   </nav>
 </header>
 <main class="wrap" id="app" aria-live="polite"><p class="muted" style="padding-top:24px">Chargement…</p></main>
-<footer class="foot" id="foot"><a href="#mentions">Mentions légales</a></footer>
+<footer class="foot" id="foot"><a href="#a-propos">À propos</a><a href="#mentions">Mentions légales</a></footer>
 
 <script>
 {
@@ -398,7 +397,7 @@ function render() {
   $('foot').hidden = inQuiz;
   $('tagline').hidden = inQuiz;
   renderMaj();
-  const tab = view === 'mentions' ? '' : ['textes', 'texte'].includes(view) ? '#textes' : view === 'liens' ? '#liens' : view === 'apropos' ? '#a-propos' : '#';
+  const tab = ['mentions', 'apropos'].includes(view) ? '' : ['textes', 'texte'].includes(view) ? '#textes' : view === 'liens' ? '#liens' : '#';
   for (const a of $('nav').querySelectorAll('a')) {
     if (!inQuiz && a.getAttribute('href') === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   }
