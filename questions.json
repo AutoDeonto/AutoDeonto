@@ -8784,5 +8784,129 @@
   "source_type": "Autre",
   "source_ref": "Code de commerce, art. L. 232-22",
   "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048535223"
+ },
+ {
+  "id": "lot9-37",
+  "theme": 29,
+  "autres_themes": [
+   27
+  ],
+  "question": "Une société pluriprofessionnelle d'exercice réunit des avocats et des notaires. Combien de comptabilités doit-elle tenir ?",
+  "choix": [
+   "Une par client commun aux professions",
+   "Une seule pour toute la société",
+   "Une par profession exercée",
+   "Une par associé, quel que soit son métier"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Chaque profession garde aussi ses propres règles sur le maniement des fonds. Si la société a plusieurs offices de notaire, elle tient une comptabilité pour chacun.",
+  "source_type": "Autre",
+  "source_ref": "Décret n° 2025-131 du 13 février 2025, art. 30",
+  "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000051179234"
+ },
+ {
+  "id": "lot9-38",
+  "theme": 29,
+  "autres_themes": [
+   28
+  ],
+  "question": "L'avocat tient un compte détaillé des honoraires et des sommes reçues pour chaque dossier. Quand en est-il dispensé ?",
+  "choix": [
+   "Quand le client est une société",
+   "En dessous de 1 000 € d'honoraires",
+   "Quand le client y renonce par écrit",
+   "En cas de forfait global"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Hors de ce cas, le compte doit être tenu à tout moment. Il indique aussi à quoi les sommes reçues ont été affectées.",
+  "source_type": "Code de déontologie (décret 2023)",
+  "source_ref": "Art. 12",
+  "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000047776364"
+ },
+ {
+  "id": "lot9-39",
+  "theme": 30,
+  "question": "Un avocat est en franchise de TVA. Quel chiffre d'affaires peut-il atteindre dans l'année sans la perdre en cours d'année ?",
+  "choix": [
+   "35 000 €",
+   "55 000 €",
+   "100 000 €",
+   "83 600 €"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Il faut aussi ne pas avoir dépassé 50 000 € l'année précédente. Au-delà de 55 000 €, la TVA est due à partir de la date du dépassement. Ces plafonds visent son activité d'avocat : ils sont plus bas pour ses autres activités.",
+  "source_type": "Autre",
+  "source_ref": "Code des impositions sur les biens et services, art. L. 233-10",
+  "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054524564/2027-01-01"
+ },
+ {
+  "id": "lot9-40",
+  "theme": 30,
+  "question": "Un avocat en franchise de TVA achète un ordinateur pour son cabinet. Peut-il récupérer la TVA payée ?",
+  "choix": [
+   "Non, sauf si l'achat dépasse 500 €",
+   "Oui, si la facture est au nom du cabinet",
+   "Non, la franchise exclut toute déduction",
+   "Oui, comme tout professionnel libéral"
+  ],
+  "bonne_reponse": "C",
+  "explication": "C'est la contrepartie de la franchise : il ne facture pas la TVA, mais il supporte celle de ses achats. Il peut renoncer à la franchise en optant pour le paiement de la TVA.",
+  "source_type": "Autre",
+  "source_ref": "Code des impositions sur les biens et services, art. L. 213-4",
+  "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054526479/2027-01-01"
+ },
+ {
+  "id": "lot9-41",
+  "theme": 30,
+  "autres_themes": [
+   28
+  ],
+  "question": "Un client verse une provision sur honoraires. L'avocat est soumis à la TVA. Quand la TVA est-elle due ?",
+  "choix": [
+   "À la fin de la mission de l'avocat",
+   "Dès l'encaissement de la provision",
+   "À la date de la facture définitive",
+   "Jamais, une provision n'est pas taxée"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Pour une prestation de services, la TVA devient exigible à chaque somme perçue. L'avocat peut toutefois opter pour la payer d'après les débits.",
+  "source_type": "Autre",
+  "source_ref": "Code des impositions sur les biens et services, art. L. 214-6",
+  "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054525647/2027-01-01"
+ },
+ {
+  "id": "lot9-42",
+  "theme": 30,
+  "autres_themes": [
+   28
+  ],
+  "question": "Un avocat soumis à la TVA refacture à son client les billets de train pris pour aller plaider. Doit-il ajouter la TVA ?",
+  "choix": [
+   "Non, s'il les indique sur une ligne séparée",
+   "Oui, mais seulement au-delà de 150 €",
+   "Oui, ces frais font partie de sa rémunération",
+   "Non, un remboursement de frais n'est jamais taxé"
+  ],
+  "bonne_reponse": "C",
+  "explication": "À l'inverse, les vrais débours, avancés au nom et pour le compte du client, échappent à la TVA. Il faut les justifier et les inscrire dans un compte de passage.",
+  "source_type": "Autre",
+  "source_ref": "Doctrine fiscale, BOI-TVA-BASE-10-20-40-30, § 70",
+  "source_lien": "https://bofip.impots.gouv.fr/bofip/1476-PGP.html/identifiant=BOI-TVA-BASE-10-20-40-30-20241009"
+ },
+ {
+  "id": "lot9-43",
+  "theme": 30,
+  "question": "Un avocat soumis à la TVA est payé au titre de l'aide juridictionnelle. Cette indemnité est-elle soumise à la TVA ?",
+  "choix": [
+   "Non, car elle est versée par l'État",
+   "Oui, mais à un taux nul",
+   "Non, car c'est une mission d'intérêt général",
+   "Oui, comme ses honoraires"
+  ],
+  "bonne_reponse": "D",
+  "explication": "La règle est la même pour les commissions et désignations d'office. Les montants prévus par les textes s'entendent hors taxe.",
+  "source_type": "Autre",
+  "source_ref": "Doctrine fiscale, BOI-TVA-BASE-10-20-40-30, § 70",
+  "source_lien": "https://bofip.impots.gouv.fr/bofip/1476-PGP.html/identifiant=BOI-TVA-BASE-10-20-40-30-20241009"
  }
 ]
