@@ -8962,7 +8962,7 @@
   "autres_themes": [
    2
   ],
-  "question": "L'avocat doit-il inscrire le nom de ses clients dans son livre-journal ?",
+  "question": "Un avocat exerçant à titre individuel doit-il inscrire le nom de ses clients dans sa comptabilité ?",
   "choix": [
    "Oui, avec la nature de l'affaire et la date du versement",
    "Non, le secret professionnel l'interdit",
@@ -8970,7 +8970,7 @@
    "Oui, avec le montant, la date et la forme du versement"
   ],
   "bonne_reponse": "D",
-  "explication": "Le texte vise « l'identité déclarée par le client », quelle que soit la profession exercée. Il ne demande pas la nature de l'affaire.",
+  "explication": "C'est le livre-journal, le registre de ses recettes et de ses dépenses tenu au jour le jour, qui comporte « l'identité déclarée par le client ». Le texte ne demande pas la nature de l'affaire. La règle est la même au micro-BNC pour le détail des recettes (CGI, art. 102 ter).",
   "source_type": "Autre",
   "source_ref": "Code général des impôts, art. 99",
   "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051190987/2027-01-01"
