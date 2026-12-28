@@ -10162,5 +10162,468 @@
   "source_type": "Autre",
   "source_ref": "Conseil de discipline de Paris, 18 juillet 2023, n° 363705 (code de déontologie annoté du barreau de Paris, art. P.72, note 351-2)",
   "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-89",
+  "theme": 1,
+  "autres_themes": [
+   4
+  ],
+  "question": "Deux avocats en robe attendent entre deux audiences. L'un gifle l'autre. À quels principes a-t-il manqué ?",
+  "choix": [
+   "Loyauté, probité et prudence",
+   "Dignité, délicatesse et confraternité",
+   "Humanité, conscience et diligence",
+   "Modération, honneur et loyauté"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Le conseil de discipline a retenu ces trois principes. Les deux avocats se trouvaient dans la salle des pas perdus d'un palais de justice.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 24 septembre 2013, n° 22.1570 (code de déontologie annoté du barreau de Paris, art. P.72, note 181)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-90",
+  "theme": 1,
+  "autres_themes": [
+   19
+  ],
+  "question": "Un avocat renverse deux motards, prend la fuite, puis nie les faits. Lequel de ces principes n'a pas été retenu contre lui ?",
+  "choix": [
+   "La loyauté",
+   "L'humanité",
+   "La conscience",
+   "La courtoisie"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Cinq principes ont été retenus : la dignité, la conscience, l'humanité, la loyauté et l'honneur. Ils guident l'avocat dans sa vie privée aussi.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 26 juin 2007, n° 06.7469 (code de déontologie annoté du barreau de Paris, art. P.72, note 227)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-91",
+  "theme": 1,
+  "autres_themes": [
+   4
+  ],
+  "question": "Un avocat renonce à louer un bureau chez un confrère, en disant n'avoir « rien à faire avec des Africains ». Est-ce un manquement déontologique ?",
+  "choix": [
+   "Oui, notamment à la dignité et à la confraternité",
+   "Non, chacun choisit librement son bailleur",
+   "Oui, mais seulement après une condamnation pénale",
+   "Non, si le confrère n'en a subi aucun préjudice"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Cinq principes ont été retenus : l'honneur, la dignité, la confraternité, la délicatesse et la modération. Les propos ont été jugés racistes et discriminatoires.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 25 février 2014, n° 23.6137 (code de déontologie annoté du barreau de Paris, art. P.72, note 209)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-92",
+  "theme": 1,
+  "autres_themes": [
+   15
+  ],
+  "question": "Un avocat démarche par téléphone la sœur d'un policier qui vient d'être assassiné. À quel principe, parmi ceux-ci, a-t-il manqué ?",
+  "choix": [
+   "La compétence",
+   "La confraternité",
+   "L'humanité",
+   "La prudence"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Quatre principes ont été retenus : la probité, l'humanité, la modération et la délicatesse. L'avocat s'était aussi fait payer sans rien faire pour sa cliente.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 17 décembre 2013, n° 22.6905 (code de déontologie annoté du barreau de Paris, art. P.72, note 226)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-93",
+  "theme": 1,
+  "autres_themes": [
+   19
+  ],
+  "question": "Un avocat est condamné pour blanchiment. A-t-il forcément manqué à l'honneur ?",
+  "choix": [
+   "Non, cela dépend des circonstances",
+   "Oui, toute condamnation pénale suffit",
+   "Oui, car il est tenu de prévenir le blanchiment",
+   "Non, l'honneur ne concerne que les clients"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Dans l'affaire jugée, la dignité, la délicatesse et la prudence ont été retenues, mais ni l'honneur ni la probité : l'avocat avait pu croire que rien ne l'empêchait de distribuer les fonds.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 16 octobre 2012, n° 06.6172 (code de déontologie annoté du barreau de Paris, art. P.72, note 217)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-94",
+  "theme": 1,
+  "autres_themes": [
+   4
+  ],
+  "question": "Un accord prévoit la vente de plusieurs biens. Dans ses conclusions, un avocat en mentionne un de trop, par erreur. Son adversaire s'en aperçoit et en profite pour obtenir aussi la vente de ce bien. Est-ce possible ?",
+  "choix": [
+   "Oui, chacun doit relire ses conclusions",
+   "Oui, si le juge n'a rien remarqué",
+   "Non, il manque à la confraternité",
+   "Non, sauf si son client l'exige"
+  ],
+  "bonne_reponse": "C",
+  "explication": "L'avocat savait que ce bien ne figurait pas dans l'accord des parties. Il encourt une sanction disciplinaire.",
+  "source_type": "Autre",
+  "source_ref": "CA Paris, 13 septembre 2012, n° 11/17462 (code de déontologie annoté du barreau de Paris, art. P.72, note 146)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-95",
+  "theme": 1,
+  "autres_themes": [
+   3,
+   4
+  ],
+  "question": "Un avocat demande le renvoi de l'audience. Son adversaire plaide quand même, sans l'avertir ni avant ni après. Quel principe est méconnu ?",
+  "choix": [
+   "Le désintéressement",
+   "La confraternité",
+   "La compétence",
+   "L'humanité"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Ne pas respecter le contradictoire, c'est aussi manquer à la confraternité. L'avocat prétendait à tort ignorer la demande de renvoi.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 25 avril 2006, n° 23.8472 (code de déontologie annoté du barreau de Paris, art. P.72, note 151)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-96",
+  "theme": 1,
+  "autres_themes": [
+   5
+  ],
+  "question": "Un avocat signe seul la requête conjointe en divorce de deux époux, alors qu'il est l'amant de l'épouse. Quel manquement a été retenu ?",
+  "choix": [
+   "Un manquement à la diligence",
+   "Un manquement à la compétence",
+   "Un manquement à la courtoisie",
+   "Un manquement à la délicatesse"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Ce manquement portait atteinte à l'honneur et à la dignité de la profession. L'avocat avait laissé croire au tribunal et au mari qu'il représentait les deux époux.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 17 juillet 1996, n° 94-11.450",
+  "source_lien": "https://www.courdecassation.fr/decision/60794cbc9ba5988459c46a56"
+ },
+ {
+  "id": "lot9-97",
+  "theme": 1,
+  "question": "Un avocat utilise son papier à en-tête pour faire pression dans un litige familial. Est-ce possible ?",
+  "choix": [
+   "Oui, il reste avocat dans sa vie privée",
+   "Non, il abuse de sa qualité d'avocat",
+   "Oui, s'il assure lui-même sa défense",
+   "Non, sauf s'il prévient le bâtonnier"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Sept principes ont été retenus, dont l'honneur, la dignité, la loyauté et le désintéressement.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 18 décembre 2012, n° 22.4973 (code de déontologie annoté du barreau de Paris, art. P.72, note 179)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-98",
+  "theme": 1,
+  "autres_themes": [
+   15
+  ],
+  "question": "Dans une interview, un avocat dit atteindre « presque 100 % de taux de succès ». Quels principes méconnaît-il ?",
+  "choix": [
+   "La compétence et la diligence",
+   "La conscience et l'humanité",
+   "Le désintéressement et la prudence",
+   "La dignité et la délicatesse"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Ces deux principes s'imposent à la publicité de l'avocat. Il se vantait à l'excès et dépréciait ses confrères.",
+  "source_type": "Autre",
+  "source_ref": "CA Paris, 28 mai 2003, n° 2003/01476 (code de déontologie annoté du barreau de Paris, art. P.72, note 191)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-99",
+  "theme": 1,
+  "autres_themes": [
+   11
+  ],
+  "question": "Pour illustrer un article, une avocate publie une annonce proposant de louer son cabinet la nuit. Elle ne compte pas vraiment le louer. Est-ce un manquement ?",
+  "choix": [
+   "Non, faute de location réelle",
+   "Non, au nom de la liberté d'expression",
+   "Oui, même sans intention de louer",
+   "Oui, mais seulement si un tiers a répondu"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Cinq principes ont été retenus : la dignité, la prudence, l'honneur, la probité et la confraternité.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 22 novembre 2016, n° 27.7466 (code de déontologie annoté du barreau de Paris, art. P.72, note 152)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-100",
+  "theme": 1,
+  "autres_themes": [
+   6
+  ],
+  "question": "Un client veut changer d'avocat. Le nouvel avocat le rencontre sans prévenir l'ancien, avant de décider s'il accepte. Est-ce possible ?",
+  "choix": [
+   "Oui, il doit seulement le prévenir avant d'agir",
+   "Non, il doit le prévenir avant tout rendez-vous",
+   "Non, sauf autorisation préalable du bâtonnier",
+   "Oui, à condition de le recevoir à son cabinet"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Il ne manque pas à la délicatesse. Il ne doit ni dénigrer son confrère, ni commencer à travailler avant de l'avoir informé.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 25 janvier 2011, n° 19.5024 (code de déontologie annoté du barreau de Paris, art. P.72, note 187)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-101",
+  "theme": 1,
+  "question": "À la radio, un avocat critique un justiciable sans le nommer ni permettre de le reconnaître. Manque-t-il à la délicatesse ?",
+  "choix": [
+   "Oui, toute critique publique est interdite",
+   "Oui, sauf si son client l'a autorisé",
+   "Non, la personne n'est pas identifiable",
+   "Non, la déontologie ne vise pas les médias"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Aucun manquement n'a été retenu. L'avocat avait aussi exposé la situation objectivement et invité à une solution amiable.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 29 mars 2011, n° 20.4779 (code de déontologie annoté du barreau de Paris, art. P.72, note 195)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-102",
+  "theme": 1,
+  "question": "Par téléphone, en direct à la télévision, une avocate annonce à son client une décision que la Cour de cassation vient de rendre publique. Est-ce possible ?",
+  "choix": [
+   "Non, elle manque à la dignité",
+   "Oui, la décision était déjà publique",
+   "Non, toute annonce en direct est interdite",
+   "Oui, si la Cour a donné son accord"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Elle n'a manqué ni à la conscience, ni à la dignité.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 17 octobre 2023, n° 381299 (code de déontologie annoté du barreau de Paris, art. P.72, note 195)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-103",
+  "theme": 1,
+  "autres_themes": [
+   28
+  ],
+  "question": "Un avocat réclame des honoraires en espèces au-delà du seuil légal. Son client refuse et paie par chèque. Y a-t-il manquement ?",
+  "choix": [
+   "Non, car il a été payé par chèque",
+   "Oui, mais seulement si le client porte plainte",
+   "Non, faute de préjudice",
+   "Oui, la demande suffit"
+  ],
+  "bonne_reponse": "D",
+  "explication": "L'avocat manque à la probité, même si le client n'a subi aucun préjudice.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 19 novembre 2024, n° 39.2557 (code de déontologie annoté du barreau de Paris, art. P.72, note 206-1)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-104",
+  "theme": 1,
+  "question": "Un avocat fabrique des faux pour faire croire à son client qu'il a gagné son procès. À quels principes a-t-il manqué ?",
+  "choix": [
+   "L'honneur et la probité",
+   "La modération et la courtoisie",
+   "La prudence et la compétence",
+   "Le désintéressement et le dévouement"
+  ],
+  "bonne_reponse": "A",
+  "explication": "En réalité, l'avocat ne s'était pas occupé du dossier et n'avait saisi aucun juge. Il a fabriqué plusieurs faux documents, qui laissaient croire que la partie adverse avait été condamnée. C'est un manquement grave à la probité, car il n'a pas agi avec intégrité, et à l'honneur, car un tel comportement nuit à l'image de la profession.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 19 juillet 2011, n° 21.2195 (code de déontologie annoté du barreau de Paris, art. P.72, note 201)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-105",
+  "theme": 1,
+  "autres_themes": [
+   9,
+   19
+  ],
+  "question": "Un avocat ne suit pas un avis de la commission de déontologie de son ordre. Est-ce en soi une faute disciplinaire ?",
+  "choix": [
+   "Oui, cet avis s'impose à lui",
+   "Oui, s'il a lui-même demandé cet avis",
+   "Non, cet avis n'a aucune portée",
+   "Non, sauf si son refus révèle un manquement"
+  ],
+  "bonne_reponse": "D",
+  "explication": "L'avis n'est pas obligatoire. Mais l'avocat doit avoir de bonnes raisons de l'écarter et respecter les principes essentiels.",
+  "source_type": "Autre",
+  "source_ref": "CA Paris, 22 mars 2018, n° 17/01850 (code de déontologie annoté du barreau de Paris, art. P.72, note 298)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-106",
+  "theme": 1,
+  "autres_themes": [
+   5
+  ],
+  "question": "Une avocate a une relation amoureuse avec le client qu'elle défend. Quel principe aurait dû la conduire à quitter ses dossiers ?",
+  "choix": [
+   "La modération",
+   "La diligence",
+   "L'indépendance",
+   "La courtoisie"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Dans l'affaire jugée, le client était détenu. Elle aurait dû, en tout cas, refuser de rester son avocate à ce moment-là.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 4 avril 2017, n° 27.9666 (code de déontologie annoté du barreau de Paris, art. P.72, note 238)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-107",
+  "theme": 1,
+  "autres_themes": [
+   28
+  ],
+  "question": "Un avocat reverse une part de ses honoraires à un apporteur d'affaires qui n'est pas avocat. Quels principes méconnaît-il ?",
+  "choix": [
+   "La compétence et la prudence",
+   "L'indépendance et la délicatesse",
+   "L'humanité et le dévouement",
+   "La courtoisie et la modération"
+  ],
+  "bonne_reponse": "B",
+  "explication": "La rémunération d'apports d'affaires est interdite (RIN, art. 11.3).",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 13 septembre 2011, n° 20.9632 (code de déontologie annoté du barreau de Paris, art. P.72, note 228)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-108",
+  "theme": 1,
+  "question": "Devant le juge des libertés et de la détention, un avocat s'en prend au procureur avec des propos irrespectueux et excessifs, mais sans insulte. Ces propos ne servent pas à défendre son client. Est-ce un manquement ?",
+  "choix": [
+   "Oui, à la modération et à la délicatesse",
+   "Non, faute d'insulte ou d'injure",
+   "Non, la parole est libre à l'audience",
+   "Oui, mais seulement si le procureur se plaint"
+  ],
+  "bonne_reponse": "A",
+  "explication": "On peut manquer à la modération et à la délicatesse sans insulter personne. Dans l'affaire jugée, les propos étaient irrespectueux, excessifs et sans lien avec la défense du client : cela a suffi.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 4 avril 2017, n° 27.8768 (code de déontologie annoté du barreau de Paris, art. P.72, note 254)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-109",
+  "theme": 1,
+  "autres_themes": [
+   9
+  ],
+  "question": "Un avocat demande son inscription sans signaler qu'un autre barreau l'a déjà refusé. À quel principe a-t-il manqué ?",
+  "choix": [
+   "La compétence",
+   "La modération",
+   "La prudence",
+   "La loyauté"
+  ],
+  "bonne_reponse": "D",
+  "explication": "L'avocat doit attirer clairement l'attention de l'ordre sur ce refus.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 10 avril 2012, n° 21.4947 (code de déontologie annoté du barreau de Paris, art. P.72, note 245)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-110",
+  "theme": 1,
+  "autres_themes": [
+   18,
+   24
+  ],
+  "question": "Condamné par le bâtonnier à payer d'anciens collaborateurs, un avocat n'exécute rien pendant quatre ans, au motif que les décisions ne seraient pas définitives. À quel principe a-t-il manqué ?",
+  "choix": [
+   "Le désintéressement",
+   "L'humanité",
+   "La loyauté",
+   "La prudence"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Même si ces décisions n'étaient pas définitives, son attitude envers ses anciens collaborateurs restait déloyale.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 10 mars 2015, n° 25.6879 (code de déontologie annoté du barreau de Paris, art. P.72, note 244)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-111",
+  "theme": 1,
+  "autres_themes": [
+   15
+  ],
+  "question": "Le site d'un avocat affiche des avis de clients élogieux, dont plusieurs sont rédigés à l'identique. À quels principes a-t-il manqué ?",
+  "choix": [
+   "La diligence et la compétence",
+   "La loyauté et la modération",
+   "La prudence et l'humanité",
+   "La confraternité et la conscience"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Le site annonçait aussi une spécialisation inexistante et une structure alors que l'avocat exerçait seul.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 21 juillet 2015, n° 25.6014 (code de déontologie annoté du barreau de Paris, art. P.72, note 263)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-112",
+  "theme": 1,
+  "autres_themes": [
+   4
+  ],
+  "question": "Un avocat critique dans la précipitation le travail d'un confrère, sans le contacter ni connaître les faits. Lequel de ces principes n'a pas été retenu contre lui ?",
+  "choix": [
+   "Le désintéressement",
+   "La prudence",
+   "La confraternité",
+   "La modération"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Quatre principes ont été retenus : la prudence, la confraternité, la modération et la courtoisie.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 14 avril 2015, n° 25.0810 (code de déontologie annoté du barreau de Paris, art. P.72, note 161)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-113",
+  "theme": 1,
+  "autres_themes": [
+   5
+  ],
+  "question": "Un conflit personnel très vif oppose une avocate à la partie adverse. Peut-elle accepter de défendre la cliente ?",
+  "choix": [
+   "Oui, elle choisit librement ses clients",
+   "Oui, si sa cliente en est informée",
+   "Non, sauf si le conflit est ancien",
+   "Non, elle manquerait à la délicatesse"
+  ],
+  "bonne_reponse": "D",
+  "explication": "L'avocat ne doit pas prendre un dossier lorsqu'un conflit personnel très vif l'oppose à l'adversaire.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 31 décembre 2019, n° 302283 (code de déontologie annoté du barreau de Paris, art. P.72, note 164)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
  }
 ]
