@@ -226,6 +226,27 @@ mark{background:light-dark(#fff1a8,#5a4b00);color:inherit;border-radius:2px}
 .legal p{line-height:1.55}
 .legal p+p{margin-top:8px}
 .legal .photo{display:block;width:100%;max-width:480px;height:auto;margin:16px auto 0;border-radius:12px}
+/* lexique */
+.lxi p+p{margin-top:16px}
+.lx{margin-top:18px;border:1px solid light-dark(#cfd8f5,#33406b);border-radius:14px;background:light-dark(#eaeefb,#1f2740)}
+.lx summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}
+.lx summary::-webkit-details-marker{display:none}
+.lx summary::after{content:'';flex:none;width:9px;height:9px;margin:-4px 5px 0 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lx details[open]>summary::after,.lx[open]>summary::after{transform:rotate(225deg);margin-top:5px}
+.lx>summary{padding:16px 18px;border-radius:14px}
+.lx summary>*{flex:1}
+.lx h2{font-size:19px;line-height:1.25}
+.lxc{padding:0 10px 10px;display:grid;gap:8px}
+.lxc h3{font-size:15px;color:var(--soft);font-weight:600;line-height:1.55;padding:8px 8px 0}
+.fiche{border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.fiche>summary{padding:13px 14px;min-height:50px;border-radius:10px}
+.fiche h4{margin:0;font-size:17px;line-height:1.3}
+.fc{padding:0 14px 16px;display:grid;gap:14px}
+.fc p+p{margin-top:8px}
+.fc ul{margin:0;padding-left:20px}
+.fc h5{margin:0 0 2px;font-size:15px;line-height:1.55}
+.fdef{font-size:18px;line-height:1.5}
+#app .fc li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
 /* textes justifiés partout, sauf titres, menus et boutons de thèmes */
 #app p:not(.score p,.empty p),#app .qtext,#app .review li,#app .choice>span:last-child,#app .ld,#app .msg li,#app .flat-a>summary span,#app .disc,#app .theme .tm{text-align:justify;-webkit-hyphens:auto;hyphens:auto;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3;hyphenate-limit-chars:6 3 3}
 #app .choice>span:last-child{flex:1}
@@ -237,6 +258,7 @@ mark{background:light-dark(#fff1a8,#5a4b00);color:inherit;border-radius:2px}
   <p class="maj" id="maj" hidden></p>
   <nav id="nav">
     <a href="#">QCM</a>
+    <a href="#lexique">Lexique</a>
     <a href="#textes">Sources</a>
     <a href="#liens">Liens utiles</a>
   </nav>
@@ -373,12 +395,13 @@ function sourceHtml(q) {
 }
 
 /* ---------- état d'écran ---------- */
-let view = 'home';      // home | quiz | result | textes | texte | liens | mentions | apropos
+let view = 'home';      // home | quiz | result | lexique | textes | texte | liens | mentions | apropos
 let quiz = null;        // {theme, order, pos, pick, checked, done}
 let lastResult = null;
 
 function routeFromHash() { return routeFromHashStr(location.hash.slice(1)); }
 function routeFromHashStr(h) {
+  if (h === 'lexique') return 'lexique';
   if (h === 'textes') return 'textes';
   if (h === 'liens') return 'liens';
   if (h === 'mentions') return 'mentions';
@@ -397,12 +420,12 @@ function render() {
   $('foot').hidden = inQuiz;
   $('tagline').hidden = inQuiz;
   renderMaj();
-  const tab = ['mentions', 'apropos'].includes(view) ? '' : ['textes', 'texte'].includes(view) ? '#textes' : view === 'liens' ? '#liens' : '#';
+  const tab = ['mentions', 'apropos'].includes(view) ? '' : ['textes', 'texte'].includes(view) ? '#textes' : view === 'liens' ? '#liens' : view === 'lexique' ? '#lexique' : '#';
   for (const a of $('nav').querySelectorAll('a')) {
     if (!inQuiz && a.getAttribute('href') === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   }
   const app = $('app');
-  app.innerHTML = ({home: vHome, quiz: vQuiz, result: vResult, textes: vTextes, texte: vTexte, liens: vLiens, mentions: vMentions, apropos: vApropos}[view] || vHome)();
+  app.innerHTML = ({home: vHome, quiz: vQuiz, result: vResult, lexique: vLexique, textes: vTextes, texte: vTexte, liens: vLiens, mentions: vMentions, apropos: vApropos}[view] || vHome)();
   after[view]?.();
   snap();
 }
@@ -735,6 +758,98 @@ after.texte = () => {
   }
 };
 
+/* ---------- lexique ---------- */
+// une fiche = nom, définition, exemples de manquement et « bon à savoir » (textes en HTML)
+const PRINCIPES = [
+  {titre: "Les 5 principes du serment", fiches: [
+    {nom: "Dignité",
+      def: ["Le fait de se montrer respectable dans son attitude comme dans son apparence."],
+      ex: ["Recevoir ses clients dans un local indécent","Recevoir ses clients en consultation dans un café","Mentir aux magistrats ou à son client"],
+      savoir: ["La dignité s’impose aussi à l’avocat dans sa vie privée. Un comportement privé peut donc constituer un manquement, surtout si le public peut faire le lien avec sa profession.","Par exemple, une avocate jouait de l’accordéon sur des marchés, avec à ses pieds un étui ouvert contenant quelques pièces de monnaie. La cour d’appel a écarté le manquement à la dignité, car aucun signe extérieur ne rappelait sa profession (<a target=\"_blank\" rel=\"noopener\" href=\"https://www.doctrine.fr/d/CA/Bordeaux/2003/U4F900E46FBB03F59D61A\">CA Bordeaux, 3 juin 2003, n° 02/06127</a>)."]},
+    {nom: "Conscience",
+      def: ["Le fait d’exercer sa profession avec une rigueur intellectuelle et morale, en adéquation avec ses valeurs."],
+      ex: ["Faire renoncer un collaborateur, par une clause de son contrat, à la faculté de demander à être déchargé d’une mission contraire à sa conscience (<a target=\"_blank\" rel=\"noopener\" href=\"https://cnb.avocat.fr/reglement-interieur-national-de-la-profession-d-avocat-rin\">RIN, art. 14.3.1</a>)"],
+      savoir: ["Ce principe donne aussi un droit : le collaborateur, libéral ou salarié, peut demander à être déchargé d’une mission qu’il estime contraire à sa conscience (loi du 31 décembre 1971, art. 7).","Il y a cas de conscience quand plusieurs principes entrent en conflit. Par exemple, l’avocat apprend qu’un crime va être commis, mais le dénoncer violerait le secret professionnel. Il lui est recommandé d’examiner comment il peut empêcher le crime, ou d’en référer au bâtonnier."]},
+    {nom: "Indépendance",
+      def: ["Le fait de pouvoir agir librement, tant sur le plan intellectuel que matériel, sans contrainte extérieure et sans être influencé par sa propre situation."],
+      ex: ["Faire dépendre entièrement sa rémunération de la réussite d’un procès : c’est le pacte de quota litis, interdit (<a target=\"_blank\" rel=\"noopener\" href=\"https://cnb.avocat.fr/reglement-interieur-national-de-la-profession-d-avocat-rin\">RIN, art. 11.3</a>)","Servir d’intermédiaire à un client devenu un ami, pour blanchir le produit de ses escroqueries","Se faire prêter une somme importante par son client"],
+      savoir: ["Il est recommandé de ne pas accepter le dossier d’un membre de sa famille ou d’une personne trop proche."]},
+    {nom: "Probité",
+      def: ["Le fait d’agir avec intégrité, en conformité avec la loi et les règles morales."],
+      ex: ["Prélever ses honoraires sur les fonds reçus, sans l’accord du client","Remettre le dossier à son ancienne cliente, et non au successeur qui le réclame","Cacher une sanction disciplinaire reçue dans un autre pays","Attester n’avoir aucune condamnation pénale, alors qu’on en a plusieurs","Se rendre complice d’un délit commis par son client"],
+      savoir: ["Un manquement peut être sanctionné même pour des faits extérieurs à la profession (décret du 27 novembre 1991, art. 183)."]},
+    {nom: "Humanité",
+      def: ["Le fait de faire preuve de compassion et de bienveillance envers toute personne."],
+      ex: ["Désigné à l’aide juridictionnelle, garder les documents de sa cliente sans rien faire pour elle","Prendre la fuite après un accident de voiture, en abandonnant les blessés"],
+      savoir: ["Ce principe se concrétise surtout par la commission d’office et par l’aide juridictionnelle, qui permet d’obtenir un défenseur en justice gratuitement ou à moindre coût."]}
+  ]},
+  {titre: "Les 8 principes dans l’exercice professionnel", fiches: [
+    {nom: "Honneur",
+      def: ["Le fait d’agir de manière à mériter l’estime des autres et à ne pas nuire à l’image de la profession."],
+      ex: ["Commettre un abus de confiance en déposant les fonds de son client ailleurs que sur un compte ouvert au nom de la CARPA","Exercer illégalement la profession d’avocat : après une condamnation, l’inscription au tableau peut être refusée (loi du 31 décembre 1971, art. 11)"],
+      savoir: ["Une faute grave porte souvent atteinte à l’honneur de la profession.","Un manquement peut être sanctionné même pour des faits extérieurs à la profession (décret du 27 novembre 1991, art. 183)."]},
+    {nom: "Loyauté",
+      def: ["Le fait d’agir de bonne foi envers toute personne, sans jamais la tromper ni manquer à sa parole."],
+      ex: ["<b>Envers le client :</b> le menacer de révéler une infraction qu’il aurait commise","<b>Envers l’ordre :</b> ne pas l’informer de sa nomination comme mandataire social d’une société","<b>Envers la partie adverse :</b> lui adresser des accusations mensongères contre son avocat et dénigrer le travail de celui-ci","<b>Envers l’avocat adverse :</b> refuser de lui communiquer des pièces, au motif qu’il serait en conflit d’intérêts","<b>Envers le juge :</b> l’enregistrer sans autorisation et se servir de l’enregistrement contre lui"]},
+    {nom: "Égalité et non-discrimination",
+      def: ["Le fait de ne pas traiter différemment les personnes en raison de leur origine, de leur sexe ou de tout autre critère interdit par la loi."],
+      ex: ["Rompre un contrat de collaboration en raison d’une grossesse","Harceler un collaborateur, y compris sexuellement"],
+      savoir: ["La loi interdit aussi, par exemple, les distinctions fondées sur l’âge, le handicap, l’orientation sexuelle ou les opinions politiques (<a target=\"_blank\" rel=\"noopener\" href=\"https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045391831\">code pénal, art. 225-1</a>).","L’égalité vaut également entre avocats : le contrat de travail de l’avocat salarié ne peut pas y porter atteinte (<a target=\"_blank\" rel=\"noopener\" href=\"https://www.legifrance.gouv.fr/loda/id/LEGITEXT000047776332\">code de déontologie, art. 41</a>)."]},
+    {nom: "Désintéressement",
+      def: ["Le fait de faire passer les intérêts de son client avant ses propres intérêts, matériels ou personnels."],
+      ex: ["Réclamer des honoraires à un client à l’aide juridictionnelle partielle, sans convention ni égard pour sa situation, puis continuer à en réclamer une fois l’aide totale accordée","Demander systématiquement un carnet de timbres aux clients assistés au titre de l’aide juridictionnelle","Percevoir des honoraires excessifs, par exemple un pourcentage très élevé sur l’indemnisation d’un client en situation de handicap"],
+      savoir: ["Le désintéressement vient de la conception historique de l’avocat, qui exerçait sa mission par vocation, et non pour en vivre. Ce principe lui a longtemps interdit de poursuivre en justice un client mauvais payeur.","Il concerne les relations entre l’avocat et son client. Il ne s’applique ni à la rétrocession d’honoraires, ni à la collaboration entre deux avocats (<a target=\"_blank\" rel=\"noopener\" href=\"https://www.courdecassation.fr/decision/5fca7753d5fc3e64e13cebb7\">Cass. 1re civ., 20 février 2019, n° 17-27.967</a>)."]},
+    {nom: "Confraternité",
+      def: ["Le fait d’entretenir des relations de confiance avec ses confrères, fondées sur l’appartenance à une même profession."],
+      ex: ["Dénigrer un confrère auprès d’un client","Contacter directement la partie adverse alors qu’elle a un avocat","Produire en justice une lettre confidentielle entre avocats"],
+      savoir: ["La confraternité ne doit jamais passer avant l’intérêt du client : elle ne doit pas opposer les intérêts de l’avocat à ceux de son client (<a target=\"_blank\" rel=\"noopener\" href=\"https://www.legifrance.gouv.fr/loda/id/LEGITEXT000047776332\">code de déontologie, art. 20</a>).","Avec la courtoisie, c’est ce principe qui justifie les visites d’usage."]},
+    {nom: "Délicatesse",
+      def: ["Le fait d’agir avec retenue, discrétion et prévenance envers les autres."],
+      ex: ["Insulter un confrère","Demander la mise en examen d’un confrère pour le contraindre à produire un document couvert par le secret professionnel","Lire les messages personnels de ses collaboratrices et les produire contre elles","Ne pas parler de l’aide juridictionnelle à un client aux revenus modestes"],
+      savoir: ["Un manquement peut être sanctionné même pour des faits extérieurs à la profession (décret du 27 novembre 1991, art. 183). Exemple : l’avocat condamné pénalement pour avoir détruit le rétroviseur d’une voiture.","C’est ce principe qui justifie que l’avocat successeur prévienne l’avocat qu’il remplace (<a target=\"_blank\" rel=\"noopener\" href=\"https://cnb.avocat.fr/reglement-interieur-national-de-la-profession-d-avocat-rin\">RIN, art. 9.1</a>)."]},
+    {nom: "Modération",
+      def: ["Le fait de mesurer ses propos et son attitude, à l’audience comme en dehors, en évitant tout excès."],
+      ex: ["Mettre en cause l’éthique professionnelle d’un magistrat ou manifester une animosité personnelle contre lui","Accuser un juge des enfants de mauvaise foi et mettre en cause l’impartialité du conseil de discipline","Menacer la partie adverse pour lui imposer une transaction","Percevoir des honoraires excessifs"],
+      savoir: ["L’avocat peut critiquer le fonctionnement de la justice ou le comportement d’un magistrat. À l’audience, il bénéficie en plus d’une immunité pénale, tant que ses propos restent dans les limites du droit de la défense (<a target=\"_blank\" rel=\"noopener\" href=\"https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000019769519\">loi du 29 juillet 1881, art. 41</a>).","Cette immunité n’empêche pas une sanction disciplinaire si ses propos dépassent sa liberté d’expression, par exemple s’il s’en prend avec véhémence à un juge en mettant en cause son éthique professionnelle (<a target=\"_blank\" rel=\"noopener\" href=\"https://www.courdecassation.fr/decision/607985b99ba5988459c4a54b\">Cass. 1re civ., 10 septembre 2015, n° 14-24.208</a>)."]},
+    {nom: "Courtoisie",
+      def: ["Le fait de respecter les règles de politesse, le savoir-vivre et les usages de la profession."],
+      ex: ["Quitter un procès d’assises pendant une suspension d’audience, sans prévenir la cour ni s’expliquer","Écrire à un greffier sur un ton méprisant et menaçant","Laisser sans réponse les demandes d’explication de son bâtonnier"],
+      savoir: ["En pratique, l’avocat qui plaide hors de son barreau doit se présenter au président, au magistrat du ministère public, au bâtonnier et à son confrère adverse (<a target=\"_blank\" rel=\"noopener\" href=\"https://cnb.avocat.fr/reglement-interieur-national-de-la-profession-d-avocat-rin\">RIN, art. 1 bis</a>). Pourtant, beaucoup d’avocats ne font plus cette visite, et certains magistrats s’étonnent de la recevoir. Cette règle tend à tomber en désuétude, mais elle reste en vigueur.","Autre usage à l’audience, repris dans de nombreux règlements intérieurs : le bâtonnier en exercice plaide en priorité.","Ne pas se rendre à la convocation du bâtonnier dans une procédure disciplinaire n’est pas forcément un manquement à la courtoisie si l’avocat l’a prévenu : il exerce ses droits de la défense. Avant d’être entendu, il est d’ailleurs informé de son droit de se taire (décret du 27 novembre 1991, art. 187-1)."]}
+  ]},
+  {titre: "Les 4 principes à l’égard du client", fiches: [
+    {nom: "Compétence",
+      def: ["Le fait de disposer des connaissances nécessaires pour traiter les affaires de son client."],
+      ex: ["Ne pas se déporter alors que l’on ne dispose pas de la compétence nécessaire pour traiter un dossier","Manquer à son obligation de conseil et d’information, par exemple en n’informant pas son client d’un risque fiscal, des voies de recours possibles ou d’une jurisprudence incertaine"],
+      savoir: ["Le code de déontologie des avocats européens prévoit expressément que l’avocat refuse une affaire pour laquelle il n’a pas la compétence, sauf à coopérer avec un confrère compétent (<a target=\"_blank\" rel=\"noopener\" href=\"https://cnb.avocat.fr/reglement-interieur-national-de-la-profession-d-avocat-rin\">RIN, art. 21.3.1.3</a>).","Ce devoir de compétence justifie aussi les obligations de formation : la formation initiale, avec en principe un master en droit et le certificat d’aptitude à la profession d’avocat, puis la formation continue, obligatoire pour tous les avocats inscrits au tableau (loi du 31 décembre 1971, art. 11 et 14-2)."]},
+    {nom: "Dévouement",
+      def: ["Le fait de se mettre pleinement au service de son client, avec sérieux et disponibilité."],
+      ex: ["S’absenter pendant une longue durée en laissant sa collaboratrice gérer seule les dossiers, sans soutien ni contrôle","Percevoir des honoraires sans effectuer de diligences pour son client, ni se présenter à l’audience"],
+      savoir: ["Avant d’accepter une mission, l’avocat doit être sûr de pouvoir y consacrer le temps nécessaire. Sinon, il doit la refuser.","En théorie, l’avocat devrait accomplir lui-même sa mission. Il peut toutefois se faire remplacer par un associé ou un collaborateur de son cabinet, sauf si son client s’y est opposé au préalable. Dans ce cas, seule la force majeure permet le remplacement.","L’avocat commis d’office, lui, ne peut pas se faire remplacer par un autre avocat sans l’accord de celui qui l’a commis, bâtonnier ou magistrat."]},
+    {nom: "Diligence",
+      def: ["Le fait de traiter les affaires de son client avec soin et dans les délais."],
+      ex: ["<b>Envers le client :</b> ne pas engager la procédure dont il était chargé ni accomplir les formalités prévues, malgré les honoraires perçus","<b>Envers le client :</b> ne pas déposer un mémoire dans les délais, au motif que ses honoraires n’ont pas été payés","<b>Envers le juge :</b> ne pas produire les pièces confiées par son client, remettre ses conclusions après l’audience, ou ne pas s’y présenter ni s’y faire remplacer","<b>Envers le confrère :</b> ne pas répondre à l’avocat qui lui succède dans un dossier","<b>Envers l’ordre :</b> laisser ses courriers sans réponse"],
+      savoir: ["L’avocat ne peut pas reprocher à son client de ne pas s’être inquiété de l’avancement de son dossier.","Le manquement existe même si le client n’a subi aucun préjudice.","Des problèmes personnels ou de santé n’effacent en principe pas la faute, mais peuvent atténuer la sanction. S’il doit s’absenter, l’avocat prévient ses clients et les tient informés de l’état de leur dossier."]},
+    {nom: "Prudence",
+      def: ["Le fait d’agir avec précaution, en mesurant les risques de ses conseils et de sa stratégie."],
+      ex: ["Conseiller à son client de continuer à conduire malgré un permis invalidé, sans l’avertir des risques","Accepter un chèque en paiement sans s’interroger sur sa provenance"],
+      savoir: ["Le RIN consacre un article entier au devoir de prudence (<a target=\"_blank\" rel=\"noopener\" href=\"https://cnb.avocat.fr/reglement-interieur-national-de-la-profession-d-avocat-rin\">RIN, art. 1.5</a>). L’avocat ne doit pas conseiller une solution à son client s’il n’est pas en mesure d’apprécier la situation, de savoir à qui le conseil est destiné et d’identifier précisément son client.","Si l’avocat soupçonne que l’acte ou le montage demandé par son client peut conduire à une infraction, il doit immédiatement chercher à l’en dissuader. S’il n’y parvient pas, il doit se retirer du dossier.","L’avocat doit déconseiller à son client une action vouée à l’échec (<a target=\"_blank\" rel=\"noopener\" href=\"https://www.courdecassation.fr/decision/60794d249ba5988459c4824c\">Cass. 1re civ., 23 novembre 2004, n° 03-15.090</a>)."]}
+  ]}
+];
+function vLexique() {
+  const fiche = f => `<details class="fiche"><summary><h4>${f.nom}</h4></summary><div class="fc">
+    <div class="fdef">${f.def.map(p => `<p>${p}</p>`).join('')}</div>
+    <div><h5>Exemple${f.ex.length > 1 ? 's' : ''} de manquement</h5><ul>${f.ex.map(e => `<li>${e}</li>`).join('')}</ul></div>
+    ${f.savoir ? `<div><h5>Bon à savoir</h5>${f.savoir.map(p => `<p>${p}</p>`).join('')}</div>` : ''}</div></details>`;
+  return `
+  <section class="intro lxi"><h1>Lexique</h1>
+    <p>Cette partie explique des notions essentielles du programme.</p>
+    <p>Les définitions viennent des textes applicables ou, à défaut, ont été formulées par AutoDéonto. Ces dernières s’inspirent de plusieurs manuels, en particulier « Déontologie de la profession d’avocat » (T. Revet, LGDJ) et « Règles de la profession d’avocat » (Dalloz Action).</p>
+    <p>L’objectif est que les définitions soient synthétiques et faciles à dire à l’oral.</p>
+    <p>Ces explications sont données à titre indicatif. Il est conseillé de les vérifier avec vos propres sources.</p>
+  </section>
+  <details class="lx" open><summary><h2>Les 17 principes essentiels</h2></summary><div class="lxc">${PRINCIPES.map(g => `<h3>${g.titre}</h3>${g.fiches.map(fiche).join('')}`).join('')}</div></details>`;
+}
+
 /* ---------- liens utiles ---------- */
 // une catégorie = un titre et des liens [nom, précision, adresse], ou des groupes de liens par section du programme
 const LIENS = [
@@ -903,7 +1018,7 @@ function vMentions() {
 
 /* ---------- événements ---------- */
 function go(v) {
-  const h = {home: '', textes: 'textes', texte: 'textes', liens: 'liens', mentions: 'mentions', apropos: 'a-propos'}[v] ?? '';
+  const h = {home: '', lexique: 'lexique', textes: 'textes', texte: 'textes', liens: 'liens', mentions: 'mentions', apropos: 'a-propos'}[v] ?? '';
   view = v;
   if (location.hash.slice(1) !== h) { navLock = true; location.hash = h; }
   render(); scrollTo(0, 0);
