@@ -9665,5 +9665,502 @@
   "source_type": "Autre",
   "source_ref": "Code général des impôts, art. 1460, 8°",
   "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054567507/2027-01-01"
+ },
+ {
+  "id": "lot9-60",
+  "theme": 1,
+  "question": "Quel principe essentiel correspond à cette définition : « Le fait de se montrer respectable dans son attitude comme dans son apparence » ?",
+  "choix": [
+   "L'honneur",
+   "La dignité",
+   "La courtoisie",
+   "La modération"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Définition formulée par AutoDéonto à partir des manuels : le RIN cite ce principe sans le définir. Elle s'impose aussi dans la vie privée. L'honneur, lui, consiste à mériter l'estime des autres et à ne pas nuire à l'image de la profession.",
+  "source_type": "RIN",
+  "source_ref": "Art. 1.3",
+  "source_lien": "https://cnb.avocat.fr/rin/titre-premier-des-principes#article1er"
+ },
+ {
+  "id": "lot9-61",
+  "theme": 1,
+  "question": "Quel principe essentiel correspond à cette définition : « Le fait d'exercer sa profession avec une rigueur intellectuelle et morale, en adéquation avec ses valeurs » ?",
+  "choix": [
+   "La probité",
+   "La compétence",
+   "La diligence",
+   "La conscience"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Définition formulée par AutoDéonto à partir des manuels : le RIN cite ce principe sans le définir. Elle permet par exemple au collaborateur de demander à être déchargé d'une mission contraire à sa conscience (loi du 31 décembre 1971, art. 7).",
+  "source_type": "RIN",
+  "source_ref": "Art. 1.3",
+  "source_lien": "https://cnb.avocat.fr/rin/titre-premier-des-principes#article1er"
+ },
+ {
+  "id": "lot9-62",
+  "theme": 1,
+  "question": "Quel principe essentiel correspond à cette définition : « Le fait de pouvoir agir librement, tant sur le plan intellectuel que matériel, sans contrainte extérieure et sans être influencé par sa propre situation » ?",
+  "choix": [
+   "L'indépendance",
+   "La conscience",
+   "Le désintéressement",
+   "La loyauté"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Définition formulée par AutoDéonto à partir des manuels : le RIN cite ce principe sans le définir. Un avocat la met en danger par exemple en se faisant prêter une somme importante par son client.",
+  "source_type": "RIN",
+  "source_ref": "Art. 1.3",
+  "source_lien": "https://cnb.avocat.fr/rin/titre-premier-des-principes#article1er"
+ },
+ {
+  "id": "lot9-63",
+  "theme": 1,
+  "question": "Quel principe essentiel correspond à cette définition : « Le fait d'agir avec intégrité, en conformité avec la loi et les règles morales » ?",
+  "choix": [
+   "La loyauté",
+   "L'honneur",
+   "La probité",
+   "La dignité"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Définition formulée par AutoDéonto à partir des manuels : le RIN cite ce principe sans le définir. Un avocat y manque par exemple en prélevant ses honoraires sur les fonds reçus sans l'accord du client.",
+  "source_type": "RIN",
+  "source_ref": "Art. 1.3",
+  "source_lien": "https://cnb.avocat.fr/rin/titre-premier-des-principes#article1er"
+ },
+ {
+  "id": "lot9-64",
+  "theme": 1,
+  "question": "Quel principe essentiel correspond à cette définition : « Le fait de faire preuve de compassion et de bienveillance envers toute personne » ?",
+  "choix": [
+   "La délicatesse",
+   "L'humanité",
+   "Le dévouement",
+   "La courtoisie"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Définition formulée par AutoDéonto à partir des manuels : le RIN cite ce principe sans le définir. Ce principe s'exprime surtout dans la commission d'office et l'aide juridictionnelle.",
+  "source_type": "RIN",
+  "source_ref": "Art. 1.3",
+  "source_lien": "https://cnb.avocat.fr/rin/titre-premier-des-principes#article1er"
+ },
+ {
+  "id": "lot9-65",
+  "theme": 1,
+  "question": "Quel principe essentiel correspond à cette définition : « Le fait d'agir de manière à mériter l'estime des autres et à ne pas nuire à l'image de la profession » ?",
+  "choix": [
+   "La probité",
+   "La confraternité",
+   "La délicatesse",
+   "L'honneur"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Définition formulée par AutoDéonto à partir des manuels : le RIN cite ce principe sans le définir. La probité, elle, consiste à agir avec intégrité, en conformité avec la loi et les règles morales.",
+  "source_type": "RIN",
+  "source_ref": "Art. 1.3",
+  "source_lien": "https://cnb.avocat.fr/rin/titre-premier-des-principes#article1er"
+ },
+ {
+  "id": "lot9-66",
+  "theme": 1,
+  "question": "Quel principe essentiel correspond à cette définition : « Le fait d'agir de bonne foi envers toute personne, sans jamais la tromper ni manquer à sa parole » ?",
+  "choix": [
+   "La loyauté",
+   "L'honneur",
+   "La confraternité",
+   "La conscience"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Définition formulée par AutoDéonto à partir des manuels : le RIN cite ce principe sans le définir. Elle s'impose envers le client, le juge, l'ordre, la partie adverse et son avocat.",
+  "source_type": "RIN",
+  "source_ref": "Art. 1.3",
+  "source_lien": "https://cnb.avocat.fr/rin/titre-premier-des-principes#article1er"
+ },
+ {
+  "id": "lot9-67",
+  "theme": 1,
+  "question": "Quel principe essentiel correspond à cette définition : « Le fait de ne pas traiter différemment les personnes en raison de leur origine, de leur sexe ou de tout autre critère interdit par la loi » ?",
+  "choix": [
+   "L'humanité et la délicatesse",
+   "La loyauté et la confraternité",
+   "L'égalité et la non-discrimination",
+   "La modération et la courtoisie"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Définition formulée par AutoDéonto à partir des manuels : le RIN cite ce principe sans le définir. Les critères interdits figurent notamment à l'article 225-1 du code pénal.",
+  "source_type": "RIN",
+  "source_ref": "Art. 1.3",
+  "source_lien": "https://cnb.avocat.fr/rin/titre-premier-des-principes#article1er"
+ },
+ {
+  "id": "lot9-68",
+  "theme": 1,
+  "question": "Quel principe essentiel correspond à cette définition : « Le fait de faire passer les intérêts de son client avant ses propres intérêts, matériels ou personnels » ?",
+  "choix": [
+   "Le dévouement",
+   "La loyauté",
+   "Le désintéressement",
+   "L'indépendance"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Définition formulée par AutoDéonto à partir des manuels : le RIN cite ce principe sans le définir. Le dévouement, lui, consiste à se mettre au service du client avec sérieux et disponibilité.",
+  "source_type": "RIN",
+  "source_ref": "Art. 1.3",
+  "source_lien": "https://cnb.avocat.fr/rin/titre-premier-des-principes#article1er"
+ },
+ {
+  "id": "lot9-69",
+  "theme": 1,
+  "question": "Quel principe essentiel correspond à cette définition : « Le fait d'entretenir des relations de confiance avec ses confrères, fondées sur l'appartenance à une même profession » ?",
+  "choix": [
+   "La confraternité",
+   "La loyauté",
+   "La courtoisie",
+   "La délicatesse"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Définition formulée par AutoDéonto à partir des manuels : le RIN cite ce principe sans le définir. Elle ne passe jamais avant l'intérêt du client (code de déontologie, art. 20).",
+  "source_type": "RIN",
+  "source_ref": "Art. 1.3",
+  "source_lien": "https://cnb.avocat.fr/rin/titre-premier-des-principes#article1er"
+ },
+ {
+  "id": "lot9-70",
+  "theme": 1,
+  "question": "Quel principe essentiel correspond à cette définition : « Le fait d'agir avec retenue, discrétion et prévenance envers les autres » ?",
+  "choix": [
+   "La courtoisie",
+   "La délicatesse",
+   "L'humanité",
+   "La modération"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Définition formulée par AutoDéonto à partir des manuels : le RIN cite ce principe sans le définir. La courtoisie vise plutôt la politesse et les usages de la profession, et la modération l'absence d'excès.",
+  "source_type": "RIN",
+  "source_ref": "Art. 1.3",
+  "source_lien": "https://cnb.avocat.fr/rin/titre-premier-des-principes#article1er"
+ },
+ {
+  "id": "lot9-71",
+  "theme": 1,
+  "question": "Quel principe essentiel correspond à cette définition : « Le fait de mesurer ses propos et son attitude, à l'audience comme en dehors, en évitant tout excès » ?",
+  "choix": [
+   "La prudence",
+   "La délicatesse",
+   "La modération",
+   "La courtoisie"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Définition formulée par AutoDéonto à partir des manuels : le RIN cite ce principe sans le définir. Un avocat y manque par exemple en menaçant la partie adverse ou en demandant des honoraires excessifs.",
+  "source_type": "RIN",
+  "source_ref": "Art. 1.3",
+  "source_lien": "https://cnb.avocat.fr/rin/titre-premier-des-principes#article1er"
+ },
+ {
+  "id": "lot9-72",
+  "theme": 1,
+  "question": "Quel principe essentiel correspond à cette définition : « Le fait de respecter les règles de politesse, le savoir-vivre et les usages de la profession » ?",
+  "choix": [
+   "La délicatesse",
+   "La confraternité",
+   "La dignité",
+   "La courtoisie"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Définition formulée par AutoDéonto à partir des manuels : le RIN cite ce principe sans le définir. La courtoisie s'exerce envers tous. La confraternité ne concerne que les relations entre avocats.",
+  "source_type": "RIN",
+  "source_ref": "Art. 1.3",
+  "source_lien": "https://cnb.avocat.fr/rin/titre-premier-des-principes#article1er"
+ },
+ {
+  "id": "lot9-73",
+  "theme": 1,
+  "question": "Quel principe essentiel correspond à cette définition : « Le fait de disposer des connaissances nécessaires pour traiter les affaires de son client » ?",
+  "choix": [
+   "La compétence",
+   "La diligence",
+   "La prudence",
+   "La conscience"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Définition formulée par AutoDéonto à partir des manuels : le RIN cite ce principe sans le définir. Ce devoir justifie notamment l'obligation de formation continue.",
+  "source_type": "RIN",
+  "source_ref": "Art. 1.3",
+  "source_lien": "https://cnb.avocat.fr/rin/titre-premier-des-principes#article1er"
+ },
+ {
+  "id": "lot9-74",
+  "theme": 1,
+  "question": "Quel principe essentiel correspond à cette définition : « Le fait de se mettre pleinement au service de son client, avec sérieux et disponibilité » ?",
+  "choix": [
+   "La diligence",
+   "Le dévouement",
+   "La compétence",
+   "Le désintéressement"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Définition formulée par AutoDéonto à partir des manuels : le RIN cite ce principe sans le définir. La diligence porte plutôt sur le soin et le respect des délais.",
+  "source_type": "RIN",
+  "source_ref": "Art. 1.3",
+  "source_lien": "https://cnb.avocat.fr/rin/titre-premier-des-principes#article1er"
+ },
+ {
+  "id": "lot9-75",
+  "theme": 1,
+  "question": "Quel principe essentiel correspond à cette définition : « Le fait de traiter les affaires de son client avec soin et dans les délais » ?",
+  "choix": [
+   "Le dévouement",
+   "La compétence",
+   "La prudence",
+   "La diligence"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Définition formulée par AutoDéonto à partir des manuels : le RIN cite ce principe sans le définir. Un avocat y manque par exemple en laissant passer le délai pour déposer un mémoire.",
+  "source_type": "RIN",
+  "source_ref": "Art. 1.3",
+  "source_lien": "https://cnb.avocat.fr/rin/titre-premier-des-principes#article1er"
+ },
+ {
+  "id": "lot9-76",
+  "theme": 1,
+  "question": "Quel principe essentiel correspond à cette définition : « Le fait d'agir avec précaution, en mesurant les risques de ses conseils et de sa stratégie » ?",
+  "choix": [
+   "La compétence",
+   "La modération",
+   "La prudence",
+   "La diligence"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Définition formulée par AutoDéonto à partir des manuels. Le RIN consacre à ce principe un article entier (art. 1.5).",
+  "source_type": "RIN",
+  "source_ref": "Art. 1.3",
+  "source_lien": "https://cnb.avocat.fr/rin/titre-premier-des-principes#article1er"
+ },
+ {
+  "id": "lot9-77",
+  "theme": 1,
+  "autres_themes": [
+   28
+  ],
+  "question": "Un avocat demande systématiquement un carnet de timbres aux clients qu'il assiste à l'aide juridictionnelle. Est-ce possible ?",
+  "choix": [
+   "Non, c'est une faute disciplinaire",
+   "Oui, pour couvrir ses frais d'envoi",
+   "Oui, si l'aide n'est que partielle",
+   "Non, sauf si le client le propose"
+  ],
+  "bonne_reponse": "A",
+  "explication": "L'avocat méconnaît l'article 1.3 du RIN, que l'aide soit totale ou partielle.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 3 mai 2018, n° 17-19.933",
+  "source_lien": "https://www.courdecassation.fr/decision/5fca92179f7b5f85f85e513a"
+ },
+ {
+  "id": "lot9-78",
+  "theme": 1,
+  "autres_themes": [
+   24
+  ],
+  "question": "Un avocat et son cabinet sont en litige sur une rétrocession d'honoraires. Le principe de désintéressement s'applique-t-il ?",
+  "choix": [
+   "Oui, il vaut entre tous les avocats",
+   "Oui, mais seulement pour le cabinet",
+   "Non, sauf si le bâtonnier est déjà saisi du litige",
+   "Non, il ne vise que l'avocat et son client"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Ce principe ne s'applique ni à la rétrocession d'honoraires, ni à la collaboration entre deux avocats.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 20 février 2019, n° 17-27.967",
+  "source_lien": "https://www.courdecassation.fr/decision/5fca7753d5fc3e64e13cebb7"
+ },
+ {
+  "id": "lot9-79",
+  "theme": 1,
+  "autres_themes": [
+   24
+  ],
+  "question": "Un cabinet en difficulté financière ne verse pas à sa collaboratrice la rétrocession qu'il lui doit. Commet-il un manquement déontologique ?",
+  "choix": [
+   "Non, ses difficultés financières l'excusent",
+   "Oui, au désintéressement et à la modération",
+   "Oui, à la confraternité et à la délicatesse",
+   "Non, c'est un simple litige entre confrères"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Le désintéressement ne concerne que les relations avec le client. Dans l'affaire jugée, l'avocat devait 20 000 € à sa collaboratrice.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 21 novembre 2005, n° 24.0554 (code de déontologie annoté du barreau de Paris, art. P.72, note 394)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-80",
+  "theme": 1,
+  "autres_themes": [
+   24
+  ],
+  "question": "Une collaboratrice laisse sa messagerie personnelle ouverte sur l'ordinateur du cabinet. Un avocat lit ses messages et les produit contre elle devant l'ordre. Est-ce possible ?",
+  "choix": [
+   "Oui, car l'ordinateur est au cabinet",
+   "Non, il manque à la délicatesse",
+   "Oui, elle a accepté en restant connectée",
+   "Non, sauf s'ils parlent du cabinet"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Ces messages sont couverts par le secret des correspondances, quel que soit leur contenu.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 17 mars 2016, n° 15-14.557",
+  "source_lien": "https://www.courdecassation.fr/decision/5fd93e31f9f188240e3693da"
+ },
+ {
+  "id": "lot9-81",
+  "theme": 1,
+  "autres_themes": [
+   32
+  ],
+  "question": "Un client veut former un recours sans aucune chance de succès, seulement pour gagner du temps. Que doit faire son avocat ?",
+  "choix": [
+   "Le lui déconseiller",
+   "Le former, car le client décide",
+   "Demander l'avis du bâtonnier",
+   "Se retirer aussitôt du dossier"
+  ],
+  "bonne_reponse": "A",
+  "explication": "L'avocat a, « en déontologie », le devoir de déconseiller une voie de droit vouée à l'échec ou, à plus forte raison, abusive.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 23 novembre 2004, n° 03-15.090",
+  "source_lien": "https://www.courdecassation.fr/decision/60794d249ba5988459c4824c"
+ },
+ {
+  "id": "lot9-82",
+  "theme": 1,
+  "autres_themes": [
+   32
+  ],
+  "question": "Un client demande conseil sur un montage fiscal. Les juges sont divisés sur sa validité. Que doit faire l'avocat ?",
+  "choix": [
+   "Attendre que la jurisprudence soit fixée",
+   "Refuser le dossier, par prudence",
+   "Retenir la solution la plus favorable à son client",
+   "L'avertir de cette incertitude et des risques"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Tenu d'un devoir de conseil et de prudence, l'avocat signale les incertitudes du droit et les risques de l'opération. Dans l'affaire jugée, il avait affirmé à tort qu'elle n'en présentait aucun.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 25 juin 2025, n° 23-16.629",
+  "source_lien": "https://www.courdecassation.fr/decision/685ce28c0c5506317f3be88a"
+ },
+ {
+  "id": "lot9-83",
+  "theme": 1,
+  "autres_themes": [
+   19
+  ],
+  "question": "Un avocat ne soumet pas ses conclusions à son client, puis ne lui transmet pas le jugement. Aucun préjudice n'est démontré. Est-ce un manquement ?",
+  "choix": [
+   "Non, faute de préjudice",
+   "Oui, mais seulement si le client les a réclamés",
+   "Oui, même sans préjudice",
+   "Non, le greffe informe le client"
+  ],
+  "bonne_reponse": "C",
+  "explication": "La faute disciplinaire existe sans préjudice, à la différence de la responsabilité civile. L'avocat manque ici à la prudence et à la diligence.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 25 avril 2006, n° 24.4758 (code de déontologie annoté du barreau de Paris, art. P.72, note 834)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-84",
+  "theme": 1,
+  "autres_themes": [
+   28
+  ],
+  "question": "Un client ne paie pas les honoraires. Son avocat laisse passer le délai pour déposer un mémoire, sans l'avertir. L'impayé l'excuse-t-il ?",
+  "choix": [
+   "Oui, il pouvait cesser de travailler",
+   "Non, il manque à la diligence",
+   "Oui, si une facture a été envoyée",
+   "Non, mais seulement si l'appel est perdu"
+  ],
+  "bonne_reponse": "B",
+  "explication": "L'avocat impayé doit au moins alerter son client sur les délais, ou l'inviter à temps à choisir un autre avocat.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 1er décembre 2015, n° 26.1860 (code de déontologie annoté du barreau de Paris, art. P.72, note 831)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-85",
+  "theme": 1,
+  "autres_themes": [
+   19
+  ],
+  "question": "Une avocate gravement malade laisse ses clients sans nouvelles de leur dossier et néglige leurs démarches. Commet-elle un manquement ?",
+  "choix": [
+   "Oui, à la diligence et à la prudence",
+   "Non, la maladie est une force majeure",
+   "Non, si un médecin l'atteste",
+   "Oui, mais seulement si un délai a expiré"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Des problèmes de santé n'effacent en principe pas la faute, mais peuvent atténuer la sanction.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 30 mai 2023, n° 36.2761 (code de déontologie annoté du barreau de Paris, art. P.72, note 840)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-86",
+  "theme": 1,
+  "autres_themes": [
+   4
+  ],
+  "question": "Des conclusions adverses contiennent par erreur un commentaire interne du cabinet adverse. L'avocate qui les reçoit peut-elle les utiliser dans l'intérêt de sa cliente ?",
+  "choix": [
+   "Non, la confraternité le lui interdit toujours",
+   "Non, sans l'accord du bâtonnier",
+   "Oui, si elle prévient le juge",
+   "Oui, la loyauté envers sa cliente prime"
+  ],
+  "bonne_reponse": "D",
+  "explication": "La confraternité ne doit jamais opposer les intérêts de l'avocat à ceux de son client (code de déontologie, art. 20). Dans l'affaire jugée, les conclusions avaient été transmises officiellement.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 29 décembre 2023, n° 382459 (code de déontologie annoté du barreau de Paris, art. P.72, note 157-3)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-87",
+  "theme": 1,
+  "question": "Une avocate enregistre sans autorisation ses échanges avec une juge, pour mettre en cause son impartialité. Est-ce possible ?",
+  "choix": [
+   "Oui, pour défendre son client",
+   "Oui, si l'enregistrement est fidèle et complet",
+   "Non, elle manque notamment à la loyauté",
+   "Non, sauf si le client y consent"
+  ],
+  "bonne_reponse": "C",
+  "explication": "L'avocat doit agir loyalement envers le juge aussi. Dans l'affaire jugée, elle avait en plus produit des pièces issues de pourparlers entre avocats.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 23 juillet 2020, n° 320751 (code de déontologie annoté du barreau de Paris, art. P.72, note 250-1)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
+ },
+ {
+  "id": "lot9-88",
+  "theme": 1,
+  "autres_themes": [
+   24
+  ],
+  "question": "Un avocat part un an à l'étranger et laisse sa jeune collaboratrice gérer seule les dossiers. Est-ce possible ?",
+  "choix": [
+   "Oui, un collaborateur libéral est indépendant",
+   "Non, il doit la soutenir et la contrôler",
+   "Oui, si elle a deux ans d'exercice",
+   "Non, sauf accord écrit des clients"
+  ],
+  "bonne_reponse": "B",
+  "explication": "L'avocat peut déléguer, mais pas abandonner ses dossiers. Dans l'affaire jugée, le dévouement et la diligence ont été retenus, avec d'autres manquements.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 18 juillet 2023, n° 363705 (code de déontologie annoté du barreau de Paris, art. P.72, note 351-2)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=4409#ancre4409"
  }
 ]

@@ -409,7 +409,7 @@ function render() {
 const after = {};
 
 /* ---------- accueil : choix du thème ---------- */
-const MAJ = '27 décembre 2026'; // remplacée à chaque publication
+const MAJ = '28 décembre 2026'; // remplacée à chaque publication
 const openGroups = new Set(); // garde les rubriques ouvertes au retour d’un QCM
 after.home = () => { for (const d of document.querySelectorAll('.tgroup')) d.addEventListener('toggle', () => { d.open ? openGroups.add(d.id) : openGroups.delete(d.id); }); };
 function vHome() {
