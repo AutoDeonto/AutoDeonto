@@ -649,7 +649,7 @@ function openText(id, node, focus) {
 
 function vTextes() {
   return `
-  <section class="intro"><h1>Sources</h1><p>Les textes à consulter pendant vos révisions. Chacun indique à quelle date il est à jour : vérifiez toujours sur la source officielle.</p></section>
+  <section class="intro"><h1>Sources</h1><p>Vous trouverez ci-dessous les textes à consulter pendant vos révisions.</p></section>
   <ul class="themes">${TEXTS.map(t => t.pending
     ? `<li><button class="theme none" disabled><span class="tn">${esc(t.short)}</span><span class="tm">${esc(t.title)}</span><span class="tm">Pas encore ajouté</span></button></li>`
     : `<li><button class="theme" data-text="${esc(t.id)}"><span class="tn">${esc(t.short)}</span><span class="tm">${esc(t.title)}</span><span class="tm">À jour au ${esc(t.asof)}</span></button></li>`).join('')}</ul>`;
@@ -831,9 +831,9 @@ function vLexique() {
   const partie = p => p.map(g => `<h3>${g.titre}</h3>${g.fiches.map(fiche).join('')}`).join('');
   return `
   <section class="intro lxi"><h1>Lexique</h1>
-    <p>Cette partie explique des notions essentielles du programme.</p>
-    <p>Les définitions viennent des textes applicables ou, à défaut, ont été formulées par AutoDéonto. Ces dernières s’inspirent de plusieurs manuels, en particulier « Déontologie de la profession d’avocat » (T. Revet, LGDJ) et « Règles de la profession d’avocat » (Dalloz Action).</p>
-    <p>L’objectif est que les définitions soient synthétiques et faciles à dire à l’oral.</p>
+    <p>Vous trouverez ci-dessous des explications sur les notions essentielles du programme.</p>
+    <p>Les définitions viennent des textes applicables ou, à défaut, ont été formulées par AutoDéonto, sur la base des manuels de référence, en particulier « Déontologie de la profession d’avocat » (T. Revet, LGDJ) et « Règles de la profession d’avocat » (Dalloz Action).</p>
+    <p>L’objectif est que les définitions soient synthétiques et faciles à exprimer à l’oral.</p>
   </section>
   <details class="lx"><summary><h2>Les 17 principes essentiels</h2></summary><div class="lxc">${partie(PRINCIPES)}</div></details>
   <details class="lx"><summary><h2>Les institutions</h2></summary><div class="lxc">${partie(INSTITUTIONS)}</div></details>`;
