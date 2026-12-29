@@ -171,6 +171,7 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 .art .alink{font-family:var(--sans);font-size:14px}
 .art .awarn{font-family:var(--sans);font-size:14px;background:var(--ko-bg);color:var(--ink);border-radius:8px;padding:8px 10px}
 .art h4{font-family:var(--sans);font-size:15px;margin:14px 0 0}
+.art .nota{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--soft);border-top:1px solid var(--line);margin-top:14px;padding-top:6px}
 .art .st{font-family:var(--sans);font-size:13px;color:var(--soft);margin-top:4px}
 .art.hit{background:var(--panel);margin:0 -12px;padding:16px 12px;border-radius:10px}
 .lcat{margin-top:10px;border:1px solid light-dark(#cfd8f5,#33406b);border-radius:14px;background:light-dark(#eaeefb,#1f2740)}
@@ -711,9 +712,13 @@ function vTextes() {
 function disclaimer(t) {
   return `<div class="disc"><b>À jour au ${esc(t.asof)}</b> (${esc(t.note)}). Le texte a pu changer depuis.${t.url ? ` <a href="${esc(t.url)}" target="_blank" rel="noopener">Voir sur ${esc(t.srcName)}</a>` : ''}</div>`;
 }
+// notes de Légifrance placées après l'article (entrée en vigueur, décision du Conseil constitutionnel) : de la première à la fin
+const NOTA = /^\s*Nota\b|^(Conformément|Décret (n° ?)?\d|Loi n° ?\d|Le chapitre VIII du titre II de l.ordonnance|Par une décision n).*(entre(nt|ront)? en vigueur|s['’]appliqu|sont applicables|déclaré)/;
 function artHtml(a, hit, k) {
   const meta = [a.status, ...a.meta].filter(Boolean).map(esc).join('<br>');
-  const body = a.body.map(p => typeof p === 'string' ? `<p>${esc(p)}</p>` : `<h4>${esc(p.h)}</h4>`).join('');
+  const i = a.body.findIndex(p => typeof p === 'string' && NOTA.test(p)), n = i < 0 ? a.body.length : i, par = p => typeof p === 'string' ? `<p>${esc(p)}</p>` : `<h4>${esc(p.h)}</h4>`;
+  const nota = a.body.slice(n).map((p, k) => k || typeof p !== 'string' ? par(p) : `<p><b>Nota :</b> ${esc(p.replace(/^\s*Nota\s*:\s*/, ''))}</p>`).join('');
+  const body = a.body.slice(0, n).map(par).join('') + (nota ? `<div class="nota">${nota}</div>` : '');
   const head = esc(artLabel(a));
   if (a.ab) return `<details class="art abr" id="art-${k}"${hit ? ' open' : ''}><summary>${head} <span>abrogé</span></summary>${meta ? `<p class="st">${meta}</p>` : ''}${a.warn ? `<p class="awarn">${esc(a.warn)}</p>` : ''}${a.info ? `<p class="ainfo">${esc(a.info)}</p>` : ''}${body}${a.url ? `<p class="alink"><a href="${esc(a.url)}" target="_blank" rel="noopener">Voir l\u2019article sur Légifrance</a></p>` : ''}</details>`;
   return `<article class="art${hit ? ' hit' : ''}" id="art-${k}"><h3>${head}</h3>${meta ? `<p class="st">${meta}</p>` : ''}${a.warn ? `<p class="awarn">${esc(a.warn)}</p>` : ''}${a.info ? `<p class="ainfo">${esc(a.info)}</p>` : ''}${body}${a.url ? `<p class="alink"><a href="${esc(a.url)}" target="_blank" rel="noopener">Voir l\u2019article sur Légifrance</a></p>` : ''}</article>`;
