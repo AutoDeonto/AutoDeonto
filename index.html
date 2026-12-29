@@ -203,8 +203,13 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 @media (min-width:640px){.intro h1{font-size:44px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .qcount{min-width:0;overflow-wrap:anywhere}
-.maj{max-width:680px;margin:0 auto;padding:9px 16px 0;display:flex;flex-wrap:wrap;gap:0 18px;font-size:12px;line-height:1.4;color:var(--soft)}
+.maj{max-width:680px;margin:0 auto;padding:12px 16px 0;display:flex;flex-wrap:wrap;gap:0 18px;font-size:12px;line-height:1.4;color:var(--soft)}
 .maj[hidden]{display:none}
+.lire{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.lire>summary{padding:11px 14px;font-weight:600;font-size:15px;color:var(--acc);cursor:pointer}
+.lu{padding:0 14px 12px}
+.lu .art{padding:0 0 8px;border-bottom:0}
+.lu-maj{font-size:13px;color:var(--soft);margin:6px 0 0}
 .maj span{white-space:nowrap}
 .maj u{text-underline-offset:2px}
 .tagline{margin:0;font-size:clamp(12px,calc((100vw - 90px)/22.4),14.5px);line-height:1.35;color:var(--soft)}
@@ -247,7 +252,6 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 <body>
 <header>
   <div class="bar"><div class="ident"><img class="logo" src="images/logo.svg" alt="" width="46" height="46"><div><div class="brand">AutoDéonto</div><p class="tagline" id="tagline">Réviser la déontologie de l’avocat avec des QCM</p></div></div><button class="link quit" id="quit" hidden>Terminer</button></div>
-  <p class="maj" id="maj" hidden></p>
   <nav id="nav">
     <a href="#">QCM</a>
     <a href="#lexique">Lexique</a>
@@ -255,6 +259,7 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
     <a href="#liens">Liens utiles</a>
   </nav>
 </header>
+<p class="maj" id="maj" hidden></p>
 <main class="wrap" id="app" aria-live="polite"><p class="muted" style="padding-top:24px">Chargement…</p></main>
 <footer class="foot" id="foot"><a href="#a-propos">À propos</a><a href="#mentions">Mentions légales</a><button type="button" id="mode">Mode sombre</button></footer>
 
@@ -382,8 +387,33 @@ function sourceHtml(q) {
   const label = [type, type ? q.sref.replace(/^Art\./, 'art.') : q.sref].filter(Boolean).map(esc).join(', ');
   const livre = /T\. Revet, LGDJ/.test(q.sref); // source papier : pas de lien
   const link = !livre && q.surl && /^https?:\/\//i.test(q.surl) ? ` <a href="${esc(q.surl)}" target="_blank" rel="noopener">Voir la source</a>` : '';
-  return `<p class="src"><b>Source :</b> ${label || ''}${link}</p>`;
+  const art = articlesDe(q);
+  return `<p class="src"><b>Source :</b> ${label || ''}${link}</p>${art ? `<details class="lire" data-lire="${esc(art.id + '|' + art.nums.join('|'))}"><summary>Lire ${art.nums.length > 1 ? 'les articles' : 'l\u2019article'} ${esc(art.nums.join(', ').replace(/, ([^,]*)$/, ' et $1'))}</summary><div class="lu"><p class="muted">Chargement…</p></div></details>` : ''}`;
 }
+// articles cités par une question et présents dans l'onglet Sources
+const TEXTE_TYPE = {'RIN': 'rin', 'Décret de 1991': 'decret-1991', 'Loi de 1971': 'loi-1971', 'Code de déontologie (décret 2023)': 'code-deontologie-2023', 'Code pénal': 'code-penal'};
+const TEXTE_REF = [['Décret n° 2024-872 ', 'decret-2024-872'], ['Ordonnance n° 2023-77 ', 'ordonnance-2023-77'], ['Code monétaire et financier', 'code-monetaire-financier'], ['Code de procédure pénale', 'code-procedure-penale'], ['Arrêté du 5 juillet 1996', 'arrete-1996'], ['Loi du 10 juillet 1991', 'loi-1991']];
+function articlesDe(q) {
+  const id = TEXTE_TYPE[q.stype] || (q.stype === 'Autre' ? TEXTE_REF.find(([d]) => q.sref.startsWith(d))?.[1] : null);
+  const refs = id && q.sref.split(' ;')[0].match(/\bart\. (.*)$/i);
+  if (refs && / à \d/.test(refs[1])) return null; // tout un texte
+  const nums = refs ? refs[1].match(/(?:[LRD]\. )?\d+(?:er)?(?:[.-]\d+)*(?: (?:bis|ter|quater))?(?![°\d])/g) || [] : [];
+  const t = id && textById(id), dispo = t?.subjects ? nums.filter(n => t.subjects[n]) : nums; // extraits : seulement les articles présents
+  return dispo.length ? {id, nums: dispo} : null;
+}
+document.addEventListener('toggle', async e => {
+  const d = e.target;
+  if (!d.open || !d.dataset?.lire || d.dataset.ok) return;
+  d.dataset.ok = '1';
+  const [id, ...nums] = d.dataset.lire.split('|'), box = d.querySelector('.lu');
+  try {
+    const {items} = await loadText(id), t = textById(id);
+    const arts = nums.map(n => items.find(x => x.t === 'a' && x.num === n)).filter(Boolean);
+    if (!arts.length) throw new Error('article absent');
+    box.innerHTML = arts.map(a => artHtml(a, false, 'lu')).join('') + `<p class="lu-maj">Texte à jour au ${esc(t.asof)}.</p>`;
+    insecables(box);
+  } catch (err) { delete d.dataset.ok; box.innerHTML = '<p class="muted">L\u2019article n\u2019a pas pu être chargé. Vérifiez votre connexion, puis rouvrez-le.</p>'; }
+}, true);
 
 /* ---------- état d'écran ---------- */
 let view = 'home';      // home | quiz | result | lexique | textes | texte | liens | mentions | apropos
