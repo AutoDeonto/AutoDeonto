@@ -139,14 +139,6 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 .review .rq{font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.35;margin-bottom:10px}
 .review .yours{color:var(--ko);margin-bottom:4px}
 .review .right{color:var(--ok);margin-bottom:8px;font-weight:600}
-.qlist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
-.qlist li{border:1px solid var(--line);border-radius:12px}
-.qlist button.open{width:100%;text-align:left;background:none;border:0;padding:14px;cursor:pointer;display:block}
-.qlist .t,.qlist .q{display:block}
-.qlist .t{font-size:13px;color:var(--soft);font-weight:600}
-.qlist .q{font-family:var(--serif);font-size:17px;line-height:1.35;margin-top:2px}
-.qlist .ex{font-size:12px;font-weight:700;color:var(--acc);margin-left:6px}
-.count{color:var(--soft);font-size:15px;margin-top:14px}
 .err{color:var(--ko);font-weight:600;margin-top:8px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 /* textes */
@@ -154,7 +146,6 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 .ttitle{font-size:22px;line-height:1.25;margin-top:4px}
 .disc{background:var(--panel);border-left:4px solid var(--acc);border-radius:8px;padding:12px 14px;font-size:14px;margin-top:14px}
 .disc a{white-space:nowrap}
-.tsearch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:16px}
 .plan-h{font-size:20px;margin:24px 0 8px}
 .plan{list-style:none;margin:0;padding:0}
 .plan button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 0;cursor:pointer;font-size:15px;line-height:1.35;min-height:44px}
@@ -206,8 +197,6 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 .abr summary{font-family:var(--sans);font-weight:600;color:var(--soft);cursor:pointer;min-height:32px}
 .abr summary span{font-size:12px;font-weight:700;color:var(--ko);margin-left:6px}
 .pn{justify-content:space-between;margin-top:24px}
-.sn{font-size:15px!important}
-mark{background:light-dark(#fff1a8,#5a4b00);color:inherit;border-radius:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (min-width:640px){.intro h1{font-size:44px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -357,7 +346,7 @@ async function loadQuestions() {
   loadError = false;
   const before = JSON.stringify(db.questions);
   try {
-    const res = await fetch('questions.json');
+    const res = await fetch('questions.json', {cache: 'no-cache'});
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const list = (await res.json()).map(toQuestion).filter(q => q.id && q.theme && q.q && q.choices?.[q.answer]);
     if (!list.length) throw new Error('liste vide');
@@ -371,7 +360,6 @@ async function loadQuestions() {
 /* ---------- utilitaires ---------- */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const $ = id => document.getElementById(id);
-const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 // une question peut figurer dans plusieurs thèmes ; elle ne compte qu'une fois dans le total et dans une même rubrique
 const themesOf = q => [q.theme, ...(q.others || [])];
@@ -627,13 +615,13 @@ const TEXTS = [
    asof: '5 novembre 2026', note: 'version consolidée publiée par le CNB dans un document daté du 26 novembre 2026 ; les annexes (cahiers des conditions de vente) ne sont pas reprises ici', url: 'https://cnb.avocat.fr/rin/titre-premier-des-principes', srcName: 'le site du CNB'}
 ];
 const textCache = {};
-let reader = null;   // {id, node, q, focus}
+let reader = null;   // {id, node, focus}
 function textById(id) { return TEXTS.find(t => t.id === id); }
 
 async function loadText(id) {
   if (textCache[id]) return textCache[id];
   const t = textById(id);
-  const res = await fetch(t.file);
+  const res = await fetch(t.file, {cache: 'no-cache'});
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const items = await res.json();
   // index des intitulés et de leur contenu
@@ -649,7 +637,7 @@ async function loadText(id) {
   return doc;
 }
 function openText(id, node, focus) {
-  reader = {id, node: node ?? null, q: reader && reader.id === id ? reader.q : '', focus: focus ?? null};
+  reader = {id, node: node ?? null, focus: focus ?? null};
   view = 'texte';
   if (location.hash.slice(1) !== 'textes') { navLock = true; location.hash = 'textes'; }
   render();
@@ -674,7 +662,6 @@ function artHtml(a, hit, k) {
   if (a.ab) return `<details class="art abr" id="art-${k}"${hit ? ' open' : ''}><summary>${head} <span>abrogé</span></summary>${meta ? `<p class="st">${meta}</p>` : ''}${a.warn ? `<p class="awarn">${esc(a.warn)}</p>` : ''}${a.info ? `<p class="ainfo">${esc(a.info)}</p>` : ''}${body}${a.url ? `<p class="alink"><a href="${esc(a.url)}" target="_blank" rel="noopener">Voir l\u2019article sur Légifrance</a></p>` : ''}</details>`;
   return `<article class="art${hit ? ' hit' : ''}" id="art-${k}"><h3>${head}</h3>${meta ? `<p class="st">${meta}</p>` : ''}${a.warn ? `<p class="awarn">${esc(a.warn)}</p>` : ''}${a.info ? `<p class="ainfo">${esc(a.info)}</p>` : ''}${body}${a.url ? `<p class="alink"><a href="${esc(a.url)}" target="_blank" rel="noopener">Voir l\u2019article sur Légifrance</a></p>` : ''}</article>`;
 }
-const bodyText = x => x.body.map(b => typeof b === 'string' ? b : b.h).join(' ');
 const artLabel = a => a.label ? a.label : (a.pre ? a.num : 'Article ' + a.num);
 function headText(h) { return esc(h.text) + (h.ab ? ' <span class="abt">abrogé</span>' : ''); }
 
@@ -686,12 +673,9 @@ function vTexte() {
     loadText(t.id).then(() => { if (view === 'texte') render(); }).catch(() => { if (view === 'texte') { $('app').innerHTML = `<p class="err" style="margin-top:24px">Le texte n\u2019a pas pu être chargé. Vérifiez votre connexion et rouvrez-le.</p><button class="btn" data-go="textes">Retour aux textes</button>`; } });
     return `<p class="muted" style="padding-top:24px">Chargement du texte…</p>`;
   }
-  const top = `<div class="tbar"><button class="link" data-act="${reader.node === null || t.subjects ? 'textList' : 'plan'}">${reader.node === null || t.subjects ? 'Tous les textes' : (reader.q.trim() ? 'Résultats de recherche' : 'Plan')}</button></div>
+  const top = `<div class="tbar"><button class="link" data-act="${reader.node === null || t.subjects ? 'textList' : 'plan'}">${reader.node === null || t.subjects ? 'Tous les textes' : 'Plan'}</button></div>
   <h1 class="ttitle">${esc(t.subjects ? t.short : t.title)}</h1>
-  ${disclaimer(t)}
-  <form id="tsf" class="tsearch" role="search"><label for="tq" class="sr">Rechercher dans le texte</label><input type="search" id="tq" placeholder="Numéro d\u2019article ou mots" value="${esc(reader.q)}"><button class="btn" type="submit">Chercher</button></form>`;
-  const q = reader.q.trim();
-  if (q && reader.node === null) return top + searchHtml(doc, q, t.subjects);
+  ${disclaimer(t)}`;
   if (t.subjects) { // extraits : quelques articles seulement, donc une simple liste sans livres ni chapitres
     return top + `<div class="flat">${doc.items.map((x, k) => x.t === 'a' ? `<details class="flat-a" id="art-${k}"${reader.focus === k ? ' open' : ''}><summary>${esc(artLabel(x))}<span>${esc(t.subjects[x.num] || '')}</span></summary>${artHtml(x, false, 'in-' + k)}</details>` : '').join('')}</div>`;
   }
@@ -721,42 +705,6 @@ function vTexte() {
   <div class="actions pn">${prev !== null ? `<button class="btn" data-node="${prev}">Précédent</button>` : '<span></span>'}${next !== null ? `<button class="btn" data-node="${next}">Suivant</button>` : ''}</div>`;
 }
 
-function nodeOf(doc, k) {
-  // le plus petit intitulé qui contient l'élément k
-  let best = null;
-  for (const i of doc.heads) if (i < k && doc.items[i].end > k) best = i;
-  return best;
-}
-function searchHtml(doc, q, flat) {
-  const num = q.replace(/^(art(icle)?\.?\s*)/i, '').replace(/^L\.?\s*(?=\d)/i, '').trim();
-  const exact = /^\d+(?:er)?(?:[.-]\d+)*(?:\s(?:bis|ter|quater))?$/i.test(num) ? doc.items.findIndex(x => x.t === 'a' && !x.pre && x.num.replace(/^L\. /, '').replace(/er$/, '').toLowerCase() === num.replace(/er$/i, '').toLowerCase()) : -1;
-  const words = norm(q).split(' ').filter(w => w.length > 1);
-  const hits = [];
-  if (words.length) doc.items.forEach((x, k) => {
-    if (x.t !== 'a') return;
-    const full = norm(bodyText(x) + ' ' + (x.label || ''));
-    if (words.every(w => full.includes(w))) hits.push(k);
-  });
-  const snip = x => {
-    const raw = bodyText(x);
-    const n = norm(raw), w = words[0];
-    const p = w ? n.indexOf(w) : 0;
-    const s = Math.max(0, p - 60);
-    let txt = raw.slice(s, s + 200);
-    let out = esc((s ? '…' : '') + txt + (raw.length > s + 200 ? '…' : ''));
-    if (w) out = out.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').split('').map(c => c === 'e' ? '[eéèêë]' : c === 'a' ? '[aàâä]' : c === 'i' ? '[iîï]' : c === 'o' ? '[oôö]' : c === 'u' ? '[uùûü]' : c === 'c' ? '[cç]' : c).join('') + ')', 'gi'), '<mark>$1</mark>');
-    return out;
-  };
-  let headHit = -1;
-  if (!flat && exact < 0 && /^\d/.test(num)) {
-    const want = norm('article ' + num.replace(/er$/i, ''));
-    headHit = doc.heads.find(i => { const t = norm(doc.items[i].text).replace(/^(article \d+)er\b/, '$1'); return t === want || t.startsWith(want + ' ') || t.startsWith(want + ':'); }) ?? -1;
-  }
-  const res = (exact >= 0 ? [exact] : []).concat(hits.filter(k => k !== exact)).slice(0, 60);
-  return `${headHit >= 0 ? `<ul class="qlist" style="margin-top:16px"><li><button class="open" data-node="${headHit}"><span class="t">Article trouvé</span><span class="q sn">${esc(doc.items[headHit].text)}</span></button></li></ul>` : ''}<p class="count">${exact >= 0 ? 'Article trouvé. ' : ''}${hits.length ? plural(hits.length, 'article contient', 'articles contiennent') + ' ces mots' + (hits.length > 60 ? ' (60 premiers affichés)' : '') : (exact >= 0 ? '' : 'Aucun résultat.')}</p>
-  <ul class="qlist">${res.map(k => { const x = doc.items[k]; return `<li><button class="open" data-hit="${k}"><span class="t">${esc(artLabel(x))}${x.ab ? '<span class="ex nolink">abrogé</span>' : ''}</span><span class="q sn">${snip(x)}</span></button></li>`; }).join('')}</ul>
-  <button class="link" data-act="clearSearch">${flat ? 'Revenir aux articles' : 'Revenir au plan'}</button>`;
-}
 after.texte = () => {
   if (reader?.focus != null) {
     const doc = textCache[reader.id];
@@ -1068,7 +1016,7 @@ $('nav').addEventListener('click', e => {
   go(routeFromHashStr(a.getAttribute('href').slice(1)));
 });
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-act],[data-go],[data-pick],[data-theme],[data-text],[data-node],[data-hit]');
+  const t = e.target.closest('[data-act],[data-go],[data-pick],[data-theme],[data-text],[data-node]');
   if (!t || t.disabled) return;
   if (t.dataset.go) { go(t.dataset.go); return; }
   if (t.dataset.pick !== undefined) {
@@ -1080,7 +1028,6 @@ document.addEventListener('click', e => {
   if (t.dataset.theme !== undefined) { startQuiz(t.dataset.theme); return; }
   if (t.dataset.text) { reader = null; openText(t.dataset.text); return; }
   if (t.dataset.node !== undefined) { reader.node = +t.dataset.node; reader.focus = null; render(); scrollTo(0, 0); return; }
-  if (t.dataset.hit !== undefined) { const k = +t.dataset.hit; openText(reader.id, nodeOf(textCache[reader.id], k), k); return; }
   switch (t.dataset.act) {
     case 'again': startQuiz(lastTheme); break;
     case 'mini': startMini(); break;
@@ -1091,13 +1038,9 @@ document.addEventListener('click', e => {
     case 'reload': loadQuestions(); render(); break;
     case 'textList': go('textes'); break;
     case 'plan': reader.node = null; reader.focus = null; render(); scrollTo(0, 0); break;
-    case 'clearSearch': reader.q = ''; render(); break;
   }
 });
 $('quit').addEventListener('click', () => { if (quiz) finish(); });
-document.addEventListener('submit', e => {
-  if (e.target.id === 'tsf') { e.preventDefault(); reader.q = $('tq').value; reader.node = null; reader.focus = null; render(); $('tq')?.blur(); }
-});
 addEventListener('hashchange', () => {
   if (navLock) { navLock = false; return; }
   if (view === 'quiz') return;
