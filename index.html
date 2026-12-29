@@ -207,6 +207,7 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 .maj[hidden]{display:none}
 .lire{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .lire>summary{padding:11px 14px;font-weight:600;font-size:15px;color:var(--acc);cursor:pointer}
+.lx .lire>summary{justify-content:space-between}
 .lu{padding:0 14px 12px}
 .lu .art{padding:0 0 8px;border-bottom:0}
 .lu-maj{font-size:13px;color:var(--soft);margin:6px 0 0}
@@ -386,9 +387,20 @@ function sourceHtml(q) {
   const type = {'Autre': '', 'Jurisprudence': '', 'Code de déontologie (décret 2023)': 'Code de déontologie de 2023'}[q.stype] ?? q.stype;
   const label = [type, type ? q.sref.replace(/^Art\./, 'art.') : q.sref].filter(Boolean).map(esc).join(', ');
   const livre = /T\. Revet, LGDJ/.test(q.sref); // source papier : pas de lien
-  const link = !livre && q.surl && /^https?:\/\//i.test(q.surl) ? ` <a href="${esc(q.surl)}" target="_blank" rel="noopener">Voir la source</a>` : '';
-  const art = articlesDe(q);
-  return `<p class="src"><b>Source :</b> ${label || ''}${link}</p>${art ? `<details class="lire" data-lire="${esc(art.id + '|' + art.nums.join('|'))}"><summary>Lire ${art.nums.length > 1 ? 'les articles' : 'l\u2019article'} ${esc(art.nums.join(', ').replace(/, ([^,]*)$/, ' et $1'))}</summary><div class="lu"><p class="muted">Chargement…</p></div></details>` : ''}`;
+  const art = articlesDe(q); // l'article se lit sur place : pas de lien en double
+  const link = !art && !livre && q.surl && /^https?:\/\//i.test(q.surl) ? ` <a href="${esc(q.surl)}" target="_blank" rel="noopener">Voir la source</a>` : '';
+  return `<p class="src"><b>Source :</b> ${label || ''}${link}</p>${art ? lireHtml(art.id, art.nums, '', q.surl) : ''}`;
+}
+const lireHtml = (id, nums, texte = '', url = '') => `<details class="lire" data-lire="${esc(id + '|' + nums.join('|'))}"${url ? ` data-url="${esc(url)}"` : ''}><summary>Lire ${nums.length > 1 ? 'les articles' : 'l\u2019article'} ${esc(nums.join(', ').replace(/, ([^,]*)$/, ' et $1') + texte)}</summary><div class="lu"><p class="muted">Chargement…</p></div></details>`;
+// textes cités dans une fiche du Lexique : [nom dans la fiche, texte, fin du bouton]
+const TEXTE_LEXIQUE = {'rin': ['rin', ' du RIN'], 'code de déontologie': ['code-deontologie-2023', ' du code de déontologie'], 'loi du 31 décembre 1971': ['loi-1971', ' de la loi de 1971'], 'décret du 27 novembre 1991': ['decret-1991', ' du décret de 1991']};
+function lireFiche(f) {
+  const txt = [...f.def, ...(f.ex || []), ...(f.savoir || []), ...(f.points || [])].join(' ').replace(/<[^>]*>/g, ''), par = new Map();
+  for (const [, nom, refs] of txt.matchAll(/(RIN|code de déontologie|loi du 31 décembre 1971|décret du 27 novembre 1991), art\. (\d[\d.-]*(?: bis)?(?: et \d[\d.-]*(?: bis)?)*)/g)) {
+    const k = nom.toLowerCase(); if (!par.has(k)) par.set(k, new Set());
+    for (const n of refs.split(' et ')) par.get(k).add(n.replace(/\.$/, ''));
+  }
+  return par.size ? `<div>${[...par].map(([k, n]) => lireHtml(TEXTE_LEXIQUE[k][0], [...n], TEXTE_LEXIQUE[k][1])).join('')}</div>` : '';
 }
 // articles cités par une question et présents dans l'onglet Sources
 const TEXTE_TYPE = {'RIN': 'rin', 'Décret de 1991': 'decret-1991', 'Loi de 1971': 'loi-1971', 'Code de déontologie (décret 2023)': 'code-deontologie-2023', 'Code pénal': 'code-penal'};
@@ -408,9 +420,10 @@ document.addEventListener('toggle', async e => {
   const [id, ...nums] = d.dataset.lire.split('|'), box = d.querySelector('.lu');
   try {
     const {items} = await loadText(id), t = textById(id);
-    const arts = nums.map(n => items.find(x => x.t === 'a' && x.num === n)).filter(Boolean);
+    const trouve = n => items.find(x => x.t === 'a' && x.num === n) || (/^\d+(\.\d+)+$/.test(n) ? trouve(n.replace(/\.\d+$/, '')) : null); // 21.3.1.3 est un alinéa du 21.3.1
+    const arts = nums.map(trouve).filter(Boolean);
     if (!arts.length) throw new Error('article absent');
-    box.innerHTML = arts.map(a => artHtml(a, false, 'lu')).join('') + `<p class="lu-maj">Texte à jour au ${esc(t.asof)}.</p>`;
+    box.innerHTML = arts.map(a => artHtml(a, false, 'lu')).join('') + `<p class="lu-maj">Texte à jour au ${esc(t.asof)}.${arts.some(a => a.url) ? '' : ` <a href="${esc(d.dataset.url || t.url)}" target="_blank" rel="noopener">Voir sur ${esc(/legifrance/.test(d.dataset.url || '') ? 'Légifrance' : t.srcName)}</a>`}</p>`;
     insecables(box);
   } catch (err) { delete d.dataset.ok; box.innerHTML = '<p class="muted">L\u2019article n\u2019a pas pu être chargé. Vérifiez votre connexion, puis rouvrez-le.</p>'; }
 }, true);
@@ -765,11 +778,11 @@ const PRINCIPES = [
       savoir: ["La dignité s’impose aussi à l’avocat dans sa vie privée. Un comportement privé peut donc constituer un manquement, surtout si le public peut faire le lien avec sa profession.","Par exemple, une avocate jouait de l’accordéon sur des marchés, avec à ses pieds un étui ouvert contenant quelques pièces de monnaie. La cour d’appel a écarté le manquement à la dignité, car aucun signe extérieur ne rappelait sa profession (<a target=\"_blank\" rel=\"noopener\" href=\"https://www.doctrine.fr/d/CA/Bordeaux/2003/U4F900E46FBB03F59D61A\">CA Bordeaux, 3 juin 2003, n° 02/06127</a>)."]},
     {nom: "Conscience",
       def: ["Le fait d’exercer sa profession avec une rigueur intellectuelle et morale, en adéquation avec ses valeurs."],
-      ex: ["Faire renoncer un collaborateur, par une clause de son contrat, à la faculté de demander à être déchargé d’une mission contraire à sa conscience (<a target=\"_blank\" rel=\"noopener\" href=\"https://cnb.avocat.fr/reglement-interieur-national-de-la-profession-d-avocat-rin\">RIN, art. 14.3.1</a>)"],
+      ex: ["Faire renoncer un collaborateur, par une clause de son contrat, à la faculté de demander à être déchargé d’une mission contraire à sa conscience (RIN, art. 14.3.1)"],
       savoir: ["Ce principe donne aussi un droit : le collaborateur, libéral ou salarié, peut demander à être déchargé d’une mission qu’il estime contraire à sa conscience (loi du 31 décembre 1971, art. 7).","Il y a cas de conscience quand plusieurs principes entrent en conflit. Par exemple, l’avocat apprend qu’un crime va être commis, mais le dénoncer violerait le secret professionnel. Il lui est recommandé d’examiner comment il peut empêcher le crime, ou d’en référer au bâtonnier."]},
     {nom: "Indépendance",
       def: ["Le fait de pouvoir agir librement, tant sur le plan intellectuel que matériel, sans contrainte extérieure et sans être influencé par sa propre situation."],
-      ex: ["Faire dépendre entièrement sa rémunération de la réussite d’un procès : c’est le pacte de quota litis, interdit (<a target=\"_blank\" rel=\"noopener\" href=\"https://cnb.avocat.fr/reglement-interieur-national-de-la-profession-d-avocat-rin\">RIN, art. 11.3</a>)","Servir d’intermédiaire à un client devenu un ami, pour blanchir le produit de ses escroqueries","Se faire prêter une somme importante par son client"],
+      ex: ["Faire dépendre entièrement sa rémunération de la réussite d’un procès : c’est le pacte de quota litis, interdit (RIN, art. 11.3)","Servir d’intermédiaire à un client devenu un ami, pour blanchir le produit de ses escroqueries","Se faire prêter une somme importante par son client"],
       savoir: ["Il est recommandé de ne pas accepter le dossier d’un membre de sa famille ou d’une personne trop proche."]},
     {nom: "Probité",
       def: ["Le fait d’agir avec intégrité, en conformité avec la loi et les règles morales."],
@@ -791,7 +804,7 @@ const PRINCIPES = [
     {nom: "Égalité et non-discrimination",
       def: ["Le fait de ne pas traiter différemment les personnes en raison de leur origine, de leur sexe ou de tout autre critère interdit par la loi."],
       ex: ["Rompre un contrat de collaboration en raison d’une grossesse","Harceler un collaborateur, y compris sexuellement"],
-      savoir: ["La loi interdit aussi, par exemple, les distinctions fondées sur l’âge, le handicap, l’orientation sexuelle ou les opinions politiques (<a target=\"_blank\" rel=\"noopener\" href=\"https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045391831\">code pénal, art. 225-1</a>).","L’égalité vaut également entre avocats : le contrat de travail de l’avocat salarié ne peut pas y porter atteinte (<a target=\"_blank\" rel=\"noopener\" href=\"https://www.legifrance.gouv.fr/loda/id/LEGITEXT000047776332\">code de déontologie, art. 41</a>)."]},
+      savoir: ["La loi interdit aussi, par exemple, les distinctions fondées sur l’âge, le handicap, l’orientation sexuelle ou les opinions politiques (<a target=\"_blank\" rel=\"noopener\" href=\"https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045391831\">code pénal, art. 225-1</a>).","L’égalité vaut également entre avocats : le contrat de travail de l’avocat salarié ne peut pas y porter atteinte (code de déontologie, art. 41)."]},
     {nom: "Désintéressement",
       def: ["Le fait de faire passer les intérêts de son client avant ses propres intérêts, matériels ou personnels."],
       ex: ["Réclamer des honoraires à un client à l’aide juridictionnelle partielle, sans convention ni égard pour sa situation, puis continuer à en réclamer une fois l’aide totale accordée","Demander systématiquement un carnet de timbres aux clients assistés au titre de l’aide juridictionnelle","Percevoir des honoraires excessifs, par exemple un pourcentage très élevé sur l’indemnisation d’un client en situation de handicap"],
@@ -799,11 +812,11 @@ const PRINCIPES = [
     {nom: "Confraternité",
       def: ["Le fait d’entretenir des relations de confiance avec ses confrères, fondées sur l’appartenance à une même profession."],
       ex: ["Dénigrer un confrère auprès d’un client","Contacter directement la partie adverse alors qu’elle a un avocat","Produire en justice une lettre confidentielle entre avocats"],
-      savoir: ["La confraternité ne doit jamais passer avant l’intérêt du client : elle ne doit pas opposer les intérêts de l’avocat à ceux de son client (<a target=\"_blank\" rel=\"noopener\" href=\"https://www.legifrance.gouv.fr/loda/id/LEGITEXT000047776332\">code de déontologie, art. 20</a>).","Avec la courtoisie, c’est ce principe qui justifie les visites d’usage."]},
+      savoir: ["La confraternité ne doit jamais passer avant l’intérêt du client : elle ne doit pas opposer les intérêts de l’avocat à ceux de son client (code de déontologie, art. 20).","Avec la courtoisie, c’est ce principe qui justifie les visites d’usage."]},
     {nom: "Délicatesse",
       def: ["Le fait d’agir avec retenue, discrétion et prévenance envers les autres."],
       ex: ["Insulter un confrère","Demander la mise en examen d’un confrère pour le contraindre à produire un document couvert par le secret professionnel","Lire les messages personnels de ses collaboratrices et les produire contre elles","Ne pas parler de l’aide juridictionnelle à un client aux revenus modestes"],
-      savoir: ["Un manquement peut être sanctionné même pour des faits extérieurs à la profession (décret du 27 novembre 1991, art. 183). Exemple : l’avocat condamné pénalement pour avoir détruit le rétroviseur d’une voiture.","C’est ce principe qui justifie que l’avocat successeur prévienne l’avocat qu’il remplace (<a target=\"_blank\" rel=\"noopener\" href=\"https://cnb.avocat.fr/reglement-interieur-national-de-la-profession-d-avocat-rin\">RIN, art. 9.1</a>)."]},
+      savoir: ["Un manquement peut être sanctionné même pour des faits extérieurs à la profession (décret du 27 novembre 1991, art. 183). Exemple : l’avocat condamné pénalement pour avoir détruit le rétroviseur d’une voiture.","C’est ce principe qui justifie que l’avocat successeur prévienne l’avocat qu’il remplace (RIN, art. 9.1)."]},
     {nom: "Modération",
       def: ["Le fait de mesurer ses propos et son attitude, à l’audience comme en dehors, en évitant tout excès."],
       ex: ["Mettre en cause l’éthique professionnelle d’un magistrat ou manifester une animosité personnelle contre lui","Accuser un juge des enfants de mauvaise foi et mettre en cause l’impartialité du conseil de discipline","Menacer la partie adverse pour lui imposer une transaction","Percevoir des honoraires excessifs"],
@@ -811,13 +824,13 @@ const PRINCIPES = [
     {nom: "Courtoisie",
       def: ["Le fait de respecter les règles de politesse, le savoir-vivre et les usages de la profession."],
       ex: ["Quitter un procès d’assises pendant une suspension d’audience, sans prévenir la cour ni s’expliquer","Écrire à un greffier sur un ton méprisant et menaçant","Laisser sans réponse les demandes d’explication de son bâtonnier"],
-      savoir: ["En pratique, l’avocat qui plaide hors de son barreau doit se présenter au président, au magistrat du ministère public, au bâtonnier et à son confrère adverse (<a target=\"_blank\" rel=\"noopener\" href=\"https://cnb.avocat.fr/reglement-interieur-national-de-la-profession-d-avocat-rin\">RIN, art. 1 bis</a>). Pourtant, beaucoup d’avocats ne font plus cette visite, et certains magistrats s’étonnent de la recevoir. Cette règle tend à tomber en désuétude, mais elle reste en vigueur.","Autre usage à l’audience, repris dans de nombreux règlements intérieurs : le bâtonnier en exercice plaide en priorité.","Ne pas se rendre à la convocation du bâtonnier dans une procédure disciplinaire n’est pas forcément un manquement à la courtoisie si l’avocat l’a prévenu : il exerce ses droits de la défense. Avant d’être entendu, il est d’ailleurs informé de son droit de se taire (décret du 27 novembre 1991, art. 187-1)."]}
+      savoir: ["En pratique, l’avocat qui plaide hors de son barreau doit se présenter au président, au magistrat du ministère public, au bâtonnier et à son confrère adverse (RIN, art. 1 bis). Pourtant, beaucoup d’avocats ne font plus cette visite, et certains magistrats s’étonnent de la recevoir. Cette règle tend à tomber en désuétude, mais elle reste en vigueur.","Autre usage à l’audience, repris dans de nombreux règlements intérieurs : le bâtonnier en exercice plaide en priorité.","Ne pas se rendre à la convocation du bâtonnier dans une procédure disciplinaire n’est pas forcément un manquement à la courtoisie si l’avocat l’a prévenu : il exerce ses droits de la défense. Avant d’être entendu, il est d’ailleurs informé de son droit de se taire (décret du 27 novembre 1991, art. 187-1)."]}
   ]},
   {titre: "Les 4 principes à l’égard du client", fiches: [
     {nom: "Compétence",
       def: ["Le fait de disposer des connaissances nécessaires pour traiter les affaires de son client."],
       ex: ["Ne pas se déporter alors que l’on ne dispose pas de la compétence nécessaire pour traiter un dossier","Manquer à son obligation de conseil et d’information, par exemple en n’informant pas son client d’un risque fiscal, des voies de recours possibles ou d’une jurisprudence incertaine"],
-      savoir: ["Le code de déontologie des avocats européens prévoit expressément que l’avocat refuse une affaire pour laquelle il n’a pas la compétence, sauf à coopérer avec un confrère compétent (<a target=\"_blank\" rel=\"noopener\" href=\"https://cnb.avocat.fr/reglement-interieur-national-de-la-profession-d-avocat-rin\">RIN, art. 21.3.1.3</a>).","Ce devoir de compétence justifie aussi les obligations de formation : la formation initiale, avec en principe un master en droit et le certificat d’aptitude à la profession d’avocat, puis la formation continue, obligatoire pour tous les avocats inscrits au tableau (loi du 31 décembre 1971, art. 11 et 14-2)."]},
+      savoir: ["Le code de déontologie des avocats européens prévoit expressément que l’avocat refuse une affaire pour laquelle il n’a pas la compétence, sauf à coopérer avec un confrère compétent (RIN, art. 21.3.1.3).","Ce devoir de compétence justifie aussi les obligations de formation : la formation initiale, avec en principe un master en droit et le certificat d’aptitude à la profession d’avocat, puis la formation continue, obligatoire pour tous les avocats inscrits au tableau (loi du 31 décembre 1971, art. 11 et 14-2)."]},
     {nom: "Dévouement",
       def: ["Le fait de se mettre pleinement au service de son client, avec sérieux et disponibilité."],
       ex: ["S’absenter pendant une longue durée en laissant sa collaboratrice gérer seule les dossiers, sans soutien ni contrôle","Percevoir des honoraires sans effectuer de diligences pour son client, ni se présenter à l’audience"],
@@ -829,7 +842,7 @@ const PRINCIPES = [
     {nom: "Prudence",
       def: ["Le fait d’agir avec précaution, en mesurant les risques de ses conseils et de sa stratégie."],
       ex: ["Conseiller à son client de continuer à conduire malgré un permis invalidé, sans l’avertir des risques","Accepter un chèque en paiement sans s’interroger sur sa provenance"],
-      savoir: ["Le RIN consacre un article entier au devoir de prudence (<a target=\"_blank\" rel=\"noopener\" href=\"https://cnb.avocat.fr/reglement-interieur-national-de-la-profession-d-avocat-rin\">RIN, art. 1.5</a>). L’avocat ne doit pas conseiller une solution à son client s’il n’est pas en mesure d’apprécier la situation, de savoir à qui le conseil est destiné et d’identifier précisément son client.","Si l’avocat soupçonne que l’acte ou le montage demandé par son client peut conduire à une infraction, il doit immédiatement chercher à l’en dissuader. S’il n’y parvient pas, il doit se retirer du dossier.","L’avocat doit déconseiller à son client une action vouée à l’échec (<a target=\"_blank\" rel=\"noopener\" href=\"https://www.courdecassation.fr/decision/60794d249ba5988459c4824c\">Cass. 1re civ., 23 novembre 2004, n° 03-15.090</a>)."]}
+      savoir: ["Le RIN consacre un article entier au devoir de prudence (RIN, art. 1.5). L’avocat ne doit pas conseiller une solution à son client s’il n’est pas en mesure d’apprécier la situation, de savoir à qui le conseil est destiné et d’identifier précisément son client.","Si l’avocat soupçonne que l’acte ou le montage demandé par son client peut conduire à une infraction, il doit immédiatement chercher à l’en dissuader. S’il n’y parvient pas, il doit se retirer du dossier.","L’avocat doit déconseiller à son client une action vouée à l’échec (<a target=\"_blank\" rel=\"noopener\" href=\"https://www.courdecassation.fr/decision/60794d249ba5988459c4824c\">Cass. 1re civ., 23 novembre 2004, n° 03-15.090</a>)."]}
   ]}
 ];
 const INSTITUTIONS = [
@@ -866,7 +879,7 @@ function vLexique() {
   const fiche = f => `<details class="fiche"><summary><h4>${f.nom}</h4></summary><div class="fc">
     <div class="fdef">${f.def.map(p => `<p>${p}</p>`).join('')}</div>
     ${f.ex ? `<div><h5>Exemple${f.ex.length > 1 ? 's' : ''} de manquement</h5><ul>${f.ex.map(e => `<li>${e}</li>`).join('')}</ul></div>` : ''}
-    ${f.savoir ? `<div><h5>Bon à savoir</h5>${f.savoir.map(p => `<p>${p}</p>`).join('')}</div>` : ''}${f.points ? `<div><h5>Bon à savoir</h5><ul>${f.points.map(p => `<li>${p}</li>`).join('')}</ul></div>` : ''}</div></details>`;
+    ${f.savoir ? `<div><h5>Bon à savoir</h5>${f.savoir.map(p => `<p>${p}</p>`).join('')}</div>` : ''}${f.points ? `<div><h5>Bon à savoir</h5><ul>${f.points.map(p => `<li>${p}</li>`).join('')}</ul></div>` : ''}${lireFiche(f)}</div></details>`;
   const partie = p => p.map(g => `<h3>${g.titre}</h3>${g.fiches.map(fiche).join('')}`).join('');
   return `
   <section class="intro lxi"><h1>Lexique</h1>
