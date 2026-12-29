@@ -11550,5 +11550,24 @@
   "source_type": "Décret de 1991",
   "source_ref": "Art. 33 et 34",
   "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000030044299"
+ },
+ {
+  "id": "lot9-167",
+  "theme": "0-3",
+  "autres_themes": [
+   31
+  ],
+  "question": "En plus de sa place au CNB, dans quel domaine le décret de 1991 donne-t-il un rôle au président de la Conférence des bâtonniers ?",
+  "choix": [
+   "La discipline des avocats",
+   "Les litiges sur les honoraires",
+   "Le contrôle des CARPA",
+   "L'accès à la profession"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Il siège à la commission de régulation des CARPA et désigne trois des douze membres de la commission de contrôle. Cette dernière a son siège à la Conférence des bâtonniers.",
+  "source_type": "Décret de 1991",
+  "source_ref": "Art. 241-3-1 et 241-3-2",
+  "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000048909725"
  }
 ]
