@@ -2,28 +2,6 @@
  {
   "t": "h",
   "lvl": 1,
-  "text": "Visas",
-  "ab": false,
-  "pre": true
- },
- {
-  "t": "a",
-  "num": "Visas",
-  "status": "",
-  "meta": [],
-  "body": [
-   "Le garde des sceaux, ministre de la justice et des libertés,",
-   "Vu la loi n° 71-1130 du 31 décembre 1971 modifiée portant réforme de certaines professions judiciaires et juridiques, notamment son article 11 ;",
-   "Vu le décret n° 91-1197 du 27 novembre 1991 modifié organisant la profession d'avocat, notamment ses articles 98 et 98-1 ;",
-   "Vu l'avis du Conseil national des barreaux en date des 20 et 21 avril 2012,",
-   "Arrête :"
-  ],
-  "ab": false,
-  "pre": true
- },
- {
-  "t": "h",
-  "lvl": 1,
   "text": "Articles 1 à 5",
   "ab": false
  },
@@ -154,9 +132,7 @@
    },
    "L'assurance de responsabilité civile professionnelle.",
    "Les réclamations.",
-   "Les mesures préventives.",
-   "Fait le 30 avril 2012.",
-   "Michel Mercier"
+   "Les mesures préventives."
   ],
   "ab": false,
   "pre": true,
