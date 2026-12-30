@@ -227,7 +227,7 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 .legal p+p{margin-top:8px}
 .legal .photo{display:block;width:100%;max-width:480px;height:auto;margin:16px auto 0;border-radius:12px}
 /* lexique */
-.az{position:sticky;z-index:4;background:var(--bg);display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 0;padding:8px 0;border-bottom:1px solid var(--line)}
+.az{position:sticky;z-index:4;background:var(--bg);display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:14px 0 0;padding:8px 0;border-bottom:1px solid var(--line)}
 .az button{flex:0 0 auto;min-width:28px;height:40px;padding:0 6px;border:0;border-radius:8px;background:none;color:var(--acc);font:inherit;font-weight:700;font-size:17px;cursor:pointer}
 @media (hover:hover){.az button:hover{background:light-dark(#eaeefb,#1f2740)}}
 .defs{margin:24px 0 0}
@@ -912,7 +912,7 @@ const DEFINITIONS = [
   ["Admonestation (anciennement admonestation paternelle)", "Mise en garde que le bâtonnier adresse à un avocat contre ses négligences, en dehors de toute poursuite disciplinaire. Ce n’est pas une sanction disciplinaire."],
   ["Agent sportif", "Personne qui met en relation, contre rémunération, les parties à un contrat sportif, comme un joueur et un club. Cette activité de courtage est commerciale, donc incompatible avec la profession d’avocat."],
   ["Aide juridictionnelle", "Aide de l’État qui prend en charge, en totalité ou en partie, les frais de justice des personnes aux ressources insuffisantes. La CARPA reçoit une dotation de l’État, avec laquelle elle paie les avocats qui effectuent ces missions."],
-  ["Apport d’affaires", "Recommandation d’un avocat à un client, en contrepartie d’une rémunération. Cette rémunération est interdite à ce jour. En décembre 2026, le CNB s’est prononcé pour l’autoriser entre avocats, de manière occasionnelle."],
+  ["Apport d’affaires", "Fait, pour un tiers ou un avocat, de recommander un avocat à un client, contre rémunération. La rémunération de l’apport d’affaires est interdite à ce jour. En décembre 2026, le CNB s’est prononcé pour l’autoriser entre avocats, de manière occasionnelle."],
   ["Avertissement", "Sanction disciplinaire la plus légère, qui met seulement l’avocat en garde. Elle est inscrite au dossier de l’avocat et pourra être prise en compte en cas de récidive."],
   ["Domaine d’activité dominante (ou domaine de compétence)", "Matière dans laquelle l’avocat a une pratique dominante, effective et habituelle, et qu’il peut mentionner sans certificat de spécialisation, dans la limite de trois. L’avocat qui revendique un tel domaine ne peut pas utiliser les termes « spécialiste » ou « expert »."],
   ["Blâme", "Sanction disciplinaire plus sévère que l’avertissement, qui exprime une réprobation de la conduite de l’avocat. Il est inscrit au dossier de l’avocat et pourra être pris en compte en cas de récidive."],
@@ -939,11 +939,18 @@ const DEFINITIONS = [
   ["RPVA", "Réseau privé virtuel des avocats. Il leur permet de communiquer avec les juridictions par voie électronique."],
   ["Tableau", "Liste des avocats inscrits à un barreau, arrêtée par le conseil de l’ordre et publiée au moins une fois par an, au 1er janvier."],
   ["Vice-bâtonnier", "Avocat élu avec le bâtonnier, pour la même durée de deux ans, afin de l’assister. Il le remplace en cas de décès ou d’empêchement définitif, jusqu’aux nouvelles élections."],
-  ["Interdiction temporaire d’exercice", "Sanction disciplinaire qui empêche l’avocat d’exercer pendant trois ans au plus. Elle peut être assortie du sursis."],
+  ["Interdiction temporaire d’exercice", "Sanction disciplinaire qui empêche l’avocat d’exercer pendant une certaine durée, au maximum trois ans. Elle peut être assortie du sursis."],
   ["Radiation", "Sanction disciplinaire la plus grave. L’avocat est retiré du tableau et ne peut plus exercer."],
   ["Omission", "Retrait de l’avocat du tableau, décidé par le conseil de l’ordre. Ce n’est pas une sanction disciplinaire. Elle est obligatoire, par exemple, si l’avocat n’est plus assuré, et possible s’il ne paie pas ses cotisations sans motif valable."],
   ["Réinscription", "Retour au tableau d’un avocat qui n’y figurait plus. Elle est décidée par le conseil de l’ordre, qui vérifie qu’il remplit les conditions requises."],
   ["Suspension provisoire", "Mesure d’urgence qui empêche d’exercer un avocat poursuivi pénalement ou disciplinairement. Ce n’est pas une sanction. Le conseil de l’ordre la prononce pour six mois au plus, renouvelables une fois, ou plus longtemps si l’avocat est poursuivi au pénal pour les mêmes faits."],
+  ["Émoluments", "Rémunération fixée par un tarif réglementé, et non librement par l’avocat avec le client. Elle concerne la saisie immobilière, le partage, la licitation et les sûretés judiciaires."],
+  ["Taxation des honoraires", "Nom courant de la procédure de fixation, de contestation ou de recouvrement des honoraires devant le bâtonnier. Il décide dans les quatre mois, délai qu’il peut prolonger de quatre mois au plus. Sa décision peut être contestée dans le mois devant le premier président de la cour d’appel. À défaut de recours, elle peut être rendue exécutoire par le président du tribunal judiciaire."],
+  ["Honoraires", "Rémunération de l’avocat pour son travail. Ils sont fixés librement avec le client, dans une convention d’honoraires écrite, sauf exceptions."],
+  ["Honoraire de résultat", "Honoraire complémentaire, qui dépend du résultat obtenu ou du service rendu. Il doit être prévu dans la convention et s’ajouter à la rémunération du travail accompli. La convention peut aussi le prévoir en cas de dessaisissement."],
+  ["Pacte de quota litis", "Convention qui fixe les honoraires uniquement en fonction du résultat. Il est interdit."],
+  ["Rétrocession d’honoraires", "Somme que le cabinet verse à son collaborateur libéral en rémunération de son travail. Elle ne peut pas être inférieure au minimum fixé par le conseil de l’ordre."],
+  ["Ordre", "Ensemble des avocats inscrits au tableau d’un barreau, auxquels s’ajoutent les avocats honoraires de ce barreau. Dans l’usage, le mot est souvent employé comme synonyme de barreau. Il désigne aussi l’institution qui administre la profession localement, avec le bâtonnier et le conseil de l’ordre."],
   ["Ducroire (obligation de)", "Obligation, pour l’avocat qui confie un dossier à un confrère ou le consulte, de payer lui-même ses honoraires, frais et débours. Elle ne s’applique pas à la simple mise en relation, et les avocats peuvent l’écarter par écrit dès l’origine."],
   ["Sous-traitance", "Fait, pour un avocat, de confier à un confrère tout ou partie d’un dossier, sous sa responsabilité. Le client n’a de lien qu’avec le premier avocat. Sauf accord écrit contraire, celui-ci doit payer lui-même son confrère, même si le client ne paie pas : c’est le ducroire."],
 ];
