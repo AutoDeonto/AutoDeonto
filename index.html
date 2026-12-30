@@ -227,7 +227,12 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 .legal p+p{margin-top:8px}
 .legal .photo{display:block;width:100%;max-width:480px;height:auto;margin:16px auto 0;border-radius:12px}
 /* lexique */
-.defs{margin:18px 0 0}
+.az{position:sticky;z-index:4;background:var(--bg);display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 0;padding:8px 0;border-bottom:1px solid var(--line)}
+.az button{flex:0 0 auto;min-width:28px;height:40px;padding:0 6px;border:0;border-radius:8px;background:none;color:var(--acc);font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+@media (hover:hover){.az button:hover{background:light-dark(#eaeefb,#1f2740)}}
+.defs{margin:24px 0 0}
+.defs h2{font-size:24px;line-height:1.2;color:var(--acc);outline:0}
+.defs dl{margin:8px 0 0}
 .defs dt{font-weight:700;font-size:17px;line-height:1.3;padding-top:14px;border-top:1px solid var(--line)}
 .defs dd{margin:4px 0 14px;font-size:17px;line-height:1.5}
 .lxi p+p{margin-top:16px}
@@ -903,11 +908,23 @@ const DEFINITIONS = [
 function vLexique() {
   const defs = [PRINCIPES, INSTITUTIONS, DEVOIRS].flat().flatMap(g => g.fiches).map(f => [f.nom.replace(/ \((?:et|ou) [^)]*\)/, ''), f.def[0]])
     .concat(DEFINITIONS).sort((a, b) => a[0].localeCompare(b[0], 'fr'));
+  const lettres = new Map(); // É est classé à E
+  for (const d of defs) { const l = d[0].normalize('NFD')[0].toUpperCase(); lettres.set(l, [...(lettres.get(l) || []), d]); }
   return `
   <section class="intro lxi"><h1>Lexique</h1>
     <p>Les définitions viennent des textes applicables ou, à défaut, ont été formulées par AutoDéonto, sur la base des manuels de référence.</p>
   </section>
-  <dl class="defs">${defs.map(([n, d]) => `<dt>${n}</dt><dd>${d}</dd>`).join('')}</dl>`;
+  <div class="az" id="az" role="navigation" aria-label="Aller à une lettre">${[...lettres.keys()].map(l => `<button type="button" data-lettre="${l}" aria-label="Lettre ${l}">${l}</button>`).join('')}</div>
+  ${[...lettres].map(([l, ds]) => `<section class="defs"><h2 id="lettre-${l}" tabindex="-1">${l}</h2><dl>${ds.map(([n, d]) => `<dt>${n}</dt><dd>${d}</dd>`).join('')}</dl></section>`).join('')}`;
+}
+// la barre des lettres reste collée sous l'en-tête
+const hauteurAz = () => { const az = $('az'); if (az) { az.style.top = document.querySelector('header').offsetHeight + 'px'; } };
+after.lexique = hauteurAz;
+new ResizeObserver(hauteurAz).observe(document.querySelector('header')); // rotation, police chargée
+function allerLettre(l) {
+  const h = $('lettre-' + l); if (!h) return;
+  h.focus({preventScroll: true});
+  scrollTo({top: h.getBoundingClientRect().top + scrollY - document.querySelector('header').offsetHeight - $('az').offsetHeight - 14, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 function vFiches() {
   const fiche = f => `<details class="fiche"><summary><h4>${f.nom}</h4></summary><div class="fc">
@@ -1104,8 +1121,9 @@ $('nav').addEventListener('click', e => {
   go(routeFromHashStr(a.getAttribute('href').slice(1)));
 });
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-act],[data-go],[data-pick],[data-theme],[data-text],[data-node]');
+  const t = e.target.closest('[data-lettre],[data-act],[data-go],[data-pick],[data-theme],[data-text],[data-node]');
   if (!t || t.disabled) return;
+  if (t.dataset.lettre) { allerLettre(t.dataset.lettre); return; }
   if (t.dataset.go) { go(t.dataset.go); return; }
   if (t.dataset.pick !== undefined) {
     if (!quiz || quiz.checked || quiz.back != null) return;
