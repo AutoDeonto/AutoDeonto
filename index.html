@@ -904,6 +904,13 @@ const DEVOIRS = [
 ];
 // définitions du Lexique sans fiche : [notion, définition] ; celles des fiches (première phrase) s'ajoutent toutes seules
 const DEFINITIONS = [
+  ["Acte d’avocat", "Acte sous signature privée contresigné par un ou plusieurs avocats. L’acte d’avocat atteste que les parties ont été pleinement éclairées sur ses conséquences juridiques. La signature des parties ne peut être contestée que par la procédure de faux."],
+  ["Activité commerciale", "Fait d’accomplir des actes de commerce de façon habituelle. L’activité commerciale est incompatible avec la profession d’avocat, sauf la vente accessoire de biens ou de services connexes."],
+  ["Admonestation (anciennement admonestation paternelle)", "Mise en garde que le bâtonnier adresse à un avocat contre ses négligences, en dehors de toute poursuite disciplinaire. Ce n’est pas une sanction disciplinaire."],
+  ["Agent sportif", "Personne qui met en relation, contre rémunération, les parties à un contrat sportif, comme un joueur et un club. Cette activité de courtage est commerciale, donc incompatible avec la profession d’avocat."],
+  ["Aide juridictionnelle", "Aide de l’État qui prend en charge, en totalité ou en partie, les frais de justice des personnes aux ressources insuffisantes. La CARPA reçoit une dotation de l’État, avec laquelle elle paie les avocats qui effectuent ces missions."],
+  ["Apport d’affaires", "Recommandation d’un avocat à un client, en contrepartie d’une rémunération. Cette rémunération est interdite à ce jour. En décembre 2026, le CNB s’est prononcé pour l’autoriser entre avocats, de manière occasionnelle."],
+  ["Domaine d’activité dominante (ou domaine de compétence)", "Matière que l’avocat pratique réellement et qu’il peut mentionner sans certificat de spécialisation, dans la limite de trois. L’avocat qui revendique un tel domaine ne peut pas utiliser les termes « spécialiste » ou « expert »."],
 ];
 function vLexique() {
   const defs = [PRINCIPES, INSTITUTIONS, DEVOIRS].flat().flatMap(g => g.fiches).map(f => [f.nom.replace(/ \((?:et|ou) [^)]*\)/, ''), f.def[0]])
