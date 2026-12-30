@@ -490,7 +490,7 @@ function render() {
 const after = {};
 
 /* ---------- accueil : choix du thème ---------- */
-const MAJ = '30 décembre 2026'; // remplacée à chaque publication
+const MAJ = '31 décembre 2026'; // remplacée à chaque publication
 const openGroups = new Set(); // garde les rubriques ouvertes au retour d’un QCM
 after.home = () => { for (const d of document.querySelectorAll('.tgroup')) d.addEventListener('toggle', () => { d.open ? openGroups.add(d.id) : openGroups.delete(d.id); }); };
 function vHome() {
@@ -951,6 +951,10 @@ const DEFINITIONS = [
   ["Pacte de quota litis", "Convention qui fixe les honoraires uniquement en fonction du résultat. Il est interdit."],
   ["Rétrocession d’honoraires", "Somme que le cabinet verse à son collaborateur libéral en rémunération de son travail. Elle ne peut pas être inférieure au minimum fixé par le conseil de l’ordre."],
   ["Ordre", "Ensemble des avocats inscrits au tableau d’un barreau, auxquels s’ajoutent les avocats honoraires de ce barreau. Dans l’usage, le mot est souvent employé comme synonyme de barreau. Il désigne aussi l’institution qui administre la profession localement, avec le bâtonnier et le conseil de l’ordre."],
+  ["Publicité fonctionnelle", "Publicité destinée à faire connaître la profession d’avocat et son organisation. Elle relève des institutions de la profession, et non de chaque avocat."],
+  ["Publicité personnelle", "Toute communication destinée à promouvoir les services d’un avocat. La sollicitation personnalisée en est une forme."],
+  ["Sollicitation personnalisée", "Mode de publicité adressé à une personne déterminée, pour lui proposer les services d’un avocat. Elle se fait par lettre ou par email, jamais par téléphone, par SMS ou en se déplaçant."],
+  ["Communication de l’avocat", "Elle comprend la publicité personnelle de l’avocat, qui vise à promouvoir ses services auprès du public, et l’information professionnelle de l’avocat, qui s’adresse surtout aux personnes déjà clientes ou à la recherche d’un avocat (plaque, cartes de visite, papier à en-tête)."],
   ["Ducroire (obligation de)", "Obligation, pour l’avocat qui confie un dossier à un confrère ou le consulte, de payer lui-même ses honoraires, frais et débours. Elle ne s’applique pas à la simple mise en relation, et les avocats peuvent l’écarter par écrit dès l’origine."],
   ["Sous-traitance", "Fait, pour un avocat, de confier à un confrère tout ou partie d’un dossier, sous sa responsabilité. Le client n’a de lien qu’avec le premier avocat. Sauf accord écrit contraire, celui-ci doit payer lui-même son confrère, même si le client ne paie pas : c’est le ducroire."],
 ];
