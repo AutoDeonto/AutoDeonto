@@ -230,11 +230,24 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 .az{position:sticky;z-index:4;background:var(--bg);display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:14px 0 0;padding:8px 0;border-bottom:1px solid var(--line)}
 .az button{flex:0 0 auto;min-width:28px;height:40px;padding:0 6px;border:0;border-radius:8px;background:none;color:var(--acc);font:inherit;font-weight:700;font-size:17px;cursor:pointer}
 @media (hover:hover){.az button:hover{background:light-dark(#eaeefb,#1f2740)}}
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.filtres button{min-height:40px;padding:0 14px;border:1px solid light-dark(#cfd8f5,#33406b);border-radius:20px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.filtres button[aria-pressed="true"]{background:var(--acc-bg);border-color:var(--acc-bg);color:#fff;font-weight:600}
+#app .compte{margin:12px 0 0;font-size:14px;color:var(--soft)}
 .defs{margin:24px 0 0}
 .defs h2{font-size:24px;line-height:1.2;color:var(--acc);outline:0}
 .defs dl{margin:8px 0 0}
 .defs dt{font-weight:700;font-size:17px;line-height:1.3;padding-top:14px;border-top:1px solid var(--line)}
 .defs dd{margin:4px 0 14px;font-size:17px;line-height:1.5}
+/* notions cliquables */
+.notion{text-decoration:underline dotted;text-decoration-color:var(--acc);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.notion.ouverte{background:light-dark(#dfe6fb,#2a3f9e)}
+#bulle{position:fixed;z-index:20;width:min(360px,calc(100vw - 24px));overflow:auto;overscroll-behavior:contain;padding:12px 14px 14px;border:1px solid light-dark(#cfd8f5,#33406b);border-radius:14px;background:light-dark(#ffffff,#1e2128);box-shadow:0 10px 30px rgb(0 0 0/.22)}
+#bulle[hidden]{display:none}
+#bulle-tete{display:flex;align-items:flex-start;gap:8px}
+#bulle-nom{flex:1;margin:0;padding-top:9px;font-weight:700;font-size:17px;line-height:1.3;color:var(--acc)}
+#bulle-x{flex:none;width:44px;height:44px;margin:-4px -8px 0 0;border:0;border-radius:10px;background:none;color:var(--soft);font:inherit;font-size:26px;line-height:1;cursor:pointer}
+#bulle-def{margin:2px 0 0;font-size:16px;line-height:1.5;text-align:justify;-webkit-hyphens:auto;hyphens:auto}
 .lxi p+p{margin-top:16px}
 .lx{margin-top:18px;border:1px solid light-dark(#cfd8f5,#33406b);border-radius:14px;background:light-dark(#eaeefb,#1f2740)}
 .lx summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}
@@ -273,6 +286,7 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
   </nav>
 </header>
 <p class="maj" id="maj" hidden></p>
+<div id="bulle" role="dialog" aria-labelledby="bulle-nom" aria-describedby="bulle-def" hidden><div id="bulle-tete"><p id="bulle-nom"></p><button type="button" id="bulle-x" aria-label="Fermer la définition">×</button></div><p id="bulle-def"></p></div>
 <main class="wrap" id="app" aria-live="polite"><p class="muted" style="padding-top:24px">Chargement…</p></main>
 <footer class="foot" id="foot"><a href="#a-propos">À propos</a><a href="#mentions">Mentions légales</a><button type="button" id="mode">Mode sombre</button></footer>
 
@@ -483,6 +497,7 @@ function render() {
   }
   const app = $('app');
   app.innerHTML = ({home: vHome, quiz: vQuiz, result: vResult, fiches: vFiches, lexique: vLexique, textes: vTextes, texte: vTexte, liens: vLiens, mentions: vMentions, apropos: vApropos}[view] || vHome)();
+  fermerNotion();
   insecables(app);
   after[view]?.();
   snap();
@@ -980,21 +995,37 @@ const DEFINITIONS = [
   ["Ducroire (obligation de)", "Obligation, pour l’avocat qui confie un dossier à un confrère ou le consulte, de payer lui-même ses honoraires, frais et débours. Elle ne s’applique pas à la simple mise en relation, et les avocats peuvent l’écarter par écrit dès l’origine."],
   ["Sous-traitance", "Fait, pour un avocat, de confier à un confrère tout ou partie d’un dossier, sous sa responsabilité. Le client n’a de lien qu’avec le premier avocat. Sauf accord écrit contraire, celui-ci doit payer lui-même son confrère, même si le client ne paie pas : c’est le ducroire."],
 ];
+const lexique = () => [PRINCIPES, INSTITUTIONS, DEVOIRS].flat().flatMap(g => g.fiches).map(f => [f.nom.replace(/ \((?:et|ou) [^)]*\)/, ''), f.lex || f.def[0]])
+  .concat(DEFINITIONS).sort((a, b) => a[0].localeCompare(b[0], 'fr'));
+// thèmes du Lexique : une notion peut être dans plusieurs thèmes ; les principes viennent des fiches
+const THEMES_LEXIQUE = [
+  ['Principes essentiels', PRINCIPES.flatMap(g => g.fiches).map(f => f.nom)],
+  ['Institutions', ['Assemblée générale de l’ordre', 'Assemblée générale du barreau', 'Barreau', 'Bâtonnier', 'Caisse des règlements pécuniaires des avocats (CARPA)', 'Centre régional de formation professionnelle d’avocats (CRFPA)', 'Conférence des bâtonniers', 'Conseil de l’ordre', 'Conseil national des barreaux (CNB)', 'Ordre', 'Tableau', 'Vice-bâtonnier', 'Visa du bâtonnier']],
+  ['Devoirs', ['Activité commerciale', 'Clause de conscience', 'Déclaration de soupçon', 'Déontologie', 'Déport', 'Dessaisissement', 'Droit de rétention', 'Foi du palais', 'Garde à vue', 'Incompatibilité', 'Lettre officielle', 'Perquisition', 'Robe', 'Secret professionnel', 'Succession d’avocats', 'Visa du bâtonnier', 'Visite domiciliaire']],
+  ['Discipline', ['Admonestation (anciennement admonestation paternelle)', 'Avertissement', 'Blâme', 'Délit d’audience', 'Droit de se taire', 'Échevinage', 'Interdiction temporaire d’exercice', 'Radiation', 'Suspension provisoire']],
+  ['Formation', ['Centre régional de formation professionnelle d’avocats (CRFPA)', 'Certificat d’aptitude à la profession d’avocat (CAPA)', 'Spécialisation']],
+  ['Exercice', ['Activité commerciale', 'Bureau secondaire', 'Clause de conscience', 'Cotraitance', 'Domicile professionnel', 'Honorariat', 'Incompatibilité', 'Omission', 'Pluralité d’exercice', 'Réinscription', 'Réseau d’avocats', 'Réseau pluridisciplinaire', 'Rétrocession d’honoraires', 'Robe', 'RPVA', 'Sous-traitance', 'Spécialisation', 'Structure d’exercice', 'Structure de moyens', 'Tableau']],
+  ['Honoraires et fonds', ['Aide juridictionnelle', 'Apport d’affaires', 'Caisse des règlements pécuniaires des avocats (CARPA)', 'Convention d’honoraires', 'Débours', 'Droit de rétention', 'Droits de plaidoirie', 'Ducroire (obligation de)', 'Émoluments', 'Frais', 'Honoraire de résultat', 'Honoraires', 'Maniement de fonds', 'Pacte de quota litis', 'Rétrocession d’honoraires', 'Séquestre', 'Taxation des honoraires']],
+  ['Communication', ['Communication de l’avocat', 'Démarchage', 'Domaine d’activité dominante (ou domaine de compétence)', 'Publicité fonctionnelle', 'Publicité personnelle', 'Sollicitation personnalisée', 'Spécialisation']],
+  ['Missions', ['Acte d’avocat', 'Agent sportif', 'Aide juridictionnelle', 'Commission d’office', 'Cotraitance', 'Dessaisissement', 'Fiducie', 'Garde à vue', 'Mandat ad litem', 'Mandataire sportif', 'Postulation', 'Séquestre', 'Sous-traitance', 'Succession d’avocats']]
+];
+let themeLexique = ''; // '' : toutes les notions
 function vLexique() {
-  const defs = [PRINCIPES, INSTITUTIONS, DEVOIRS].flat().flatMap(g => g.fiches).map(f => [f.nom.replace(/ \((?:et|ou) [^)]*\)/, ''), f.lex || f.def[0]])
-    .concat(DEFINITIONS).sort((a, b) => a[0].localeCompare(b[0], 'fr'));
+  const garde = THEMES_LEXIQUE.find(t => t[0] === themeLexique)?.[1];
+  const defs = lexique().filter(d => !garde || garde.includes(d[0]));
   const lettres = new Map(); // É est classé à E
   for (const d of defs) { const l = d[0].normalize('NFD')[0].toUpperCase(); lettres.set(l, [...(lettres.get(l) || []), d]); }
   return `
   <section class="intro lxi"><h1>Lexique</h1>
     <p>Les définitions viennent des textes applicables ou, à défaut, ont été formulées par AutoDéonto, sur la base des manuels de référence.</p>
   </section>
+  <div class="filtres" role="group" aria-label="Filtrer par thème">${['', ...THEMES_LEXIQUE.map(t => t[0])].map(t => `<button type="button" data-filtre="${t}" aria-pressed="${t === themeLexique}">${t || 'Tout'}</button>`).join('')}</div>
+  <p class="compte" aria-live="polite">${defs.length} définition${defs.length > 1 ? 's' : ''}</p>
   <div class="az" id="az" role="navigation" aria-label="Aller à une lettre">${[...lettres.keys()].map(l => `<button type="button" data-lettre="${l}" aria-label="Lettre ${l}">${l}</button>`).join('')}</div>
   ${[...lettres].map(([l, ds]) => `<section class="defs"><h2 id="lettre-${l}" tabindex="-1">${l}</h2><dl>${ds.map(([n, d]) => `<dt>${n}</dt><dd>${d}</dd>`).join('')}</dl></section>`).join('')}`;
 }
 // la barre des lettres reste collée sous l'en-tête
 const hauteurAz = () => { const az = $('az'); if (az) { az.style.top = document.querySelector('header').offsetHeight + 'px'; } };
-after.lexique = hauteurAz;
 new ResizeObserver(hauteurAz).observe(document.querySelector('header')); // rotation, police chargée
 function allerLettre(l) {
   const h = $('lettre-' + l); if (!h) return;
@@ -1002,7 +1033,7 @@ function allerLettre(l) {
   scrollTo({top: h.getBoundingClientRect().top + scrollY - document.querySelector('header').offsetHeight - $('az').offsetHeight - 14, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 function vFiches() {
-  const fiche = f => `<details class="fiche"><summary><h4>${f.nom}</h4></summary><div class="fc">
+  const fiche = f => `<details class="fiche" data-nom="${f.nom.replace(/ \((?:et|ou) [^)]*\)/, '')}"><summary><h4>${f.nom}</h4></summary><div class="fc">
     <div class="fdef">${f.def.map(p => Array.isArray(p) ? `<ul>${p.map(t => `<li>${t}</li>`).join('')}</ul>` : `<p>${p}</p>`).join('')}</div>
     ${f.ex ? `<div><h5>Exemple${f.ex.length > 1 ? 's' : ''} de manquement</h5><ul>${f.ex.map(e => `<li>${e}</li>`).join('')}</ul></div>` : ''}
     ${f.savoir ? `<div><h5>Bon à savoir</h5>${f.savoir.map(p => `<p>${p}</p>`).join('')}</div>` : ''}${f.points ? `<div><h5>Bon à savoir</h5><ul>${f.points.map(p => `<li>${p}</li>`).join('')}</ul></div>` : ''}${lireFiche(f)}</div></details>`;
@@ -1015,6 +1046,78 @@ function vFiches() {
   <details class="lx"><summary><h2>Les institutions</h2></summary><div class="lxc">${partie(INSTITUTIONS)}</div></details>
   <details class="lx"><summary><h2>Les devoirs particuliers de l’avocat</h2></summary><div class="lxc">${partie(DEVOIRS)}</div></details>`;
 }
+
+/* ---------- notions cliquables : la définition s'ouvre dans une petite fenêtre ---------- */
+// notions laissées sans lien : principes essentiels et mots présents partout
+const SANS_LIEN = new Set([...PRINCIPES.flatMap(g => g.fiches).map(f => f.nom), 'Barreau', 'Ordre', 'Bâtonnier', 'Conseil de l’ordre', 'Déontologie', 'Frais', 'Honoraires', 'Robe']);
+const definitions = new Map(), formes = new Map(); // notion → définition ; forme écrite → notion
+let motif;
+const cle = t => t.toLowerCase().replace(/\s+/g, ' ').replace(/(?<=\p{L}{3})(?:s|x)(?!\p{L})/gu, '');
+function preparerNotions() {
+  for (const [n, d] of lexique()) {
+    if (SANS_LIEN.has(n)) continue;
+    definitions.set(n, d);
+    const sigle = n.match(/\((\p{Lu}{2,})\)/u)?.[1], nom = n.replace(/ \(.*\)/, '');
+    for (const f of [nom, sigle]) if (f) formes.set(cle(f), n);
+  }
+  const mots = [...formes.keys()].sort((a, b) => b.length - a.length).map(f => f.split(' ').map(m => m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/(\p{L}{3})(?=’|$)/gu, '$1[sx]?')).join('\\s+'));
+  motif = new RegExp(`(?<![\\p{L}-])(?:${mots.join('|')})(?![\\p{L}-])`, 'giu');
+}
+// un seul lien par notion dans chaque fiche, jamais vers la notion de la fiche elle-même
+function lierNotions(bloc, titre) {
+  if (!motif) preparerNotions();
+  const vues = new Set([titre]), textes = [], w = document.createTreeWalker(bloc, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) if (!w.currentNode.parentElement.closest('a,button,b,h5,summary')) textes.push(w.currentNode);
+  for (const t of textes) {
+    const v = t.nodeValue, morceaux = []; let fin = 0;
+    for (const m of v.matchAll(motif)) {
+      const n = formes.get(cle(m[0])); if (!n || vues.has(n)) continue;
+      vues.add(n);
+      const e = document.createElement('span');
+      e.className = 'notion'; e.tabIndex = 0; e.setAttribute('role', 'button'); e.setAttribute('aria-haspopup', 'dialog'); e.dataset.notion = n; e.textContent = m[0];
+      morceaux.push(v.slice(fin, m.index), e); fin = m.index + m[0].length;
+    }
+    if (morceaux.length) t.replaceWith(...morceaux, v.slice(fin));
+  }
+}
+let origine = null; // mot touché, pour y revenir à la fermeture
+function fermerNotion(retour) {
+  if (!origine) return;
+  const o = origine; origine = null; $('bulle').hidden = true; o.classList.remove('ouverte');
+  if (retour && o.isConnected) o.focus({preventScroll: true});
+}
+function ouvrirNotion(e) {
+  if (origine === e) { fermerNotion(true); return; }
+  fermerNotion();
+  origine = e; e.classList.add('ouverte');
+  const b = $('bulle');
+  $('bulle-nom').textContent = e.dataset.notion; $('bulle-def').innerHTML = definitions.get(e.dataset.notion);
+  insecables(b); b.hidden = false; b.scrollTop = 0;
+  // sous le mot s'il y a la place, sinon au-dessus ; toujours entière à l'écran
+  const m = e.getClientRects()[0], haut = document.querySelector('header').getBoundingClientRect().bottom, L = document.documentElement.clientWidth, H = innerHeight, marge = 12;
+  b.style.maxHeight = '';
+  const dessous = H - m.bottom - marge - 8, dessus = m.top - Math.max(haut, 0) - marge - 8, enBas = b.offsetHeight <= dessous || dessous >= dessus;
+  b.style.maxHeight = Math.max(enBas ? dessous : dessus, 140) + 'px';
+  b.style.left = Math.min(Math.max(m.left + m.width / 2 - b.offsetWidth / 2, marge), L - b.offsetWidth - marge) + 'px';
+  b.style.top = (enBas ? m.bottom + 8 : m.top - 8 - b.offsetHeight) + 'px';
+  $('bulle-x').focus({preventScroll: true});
+}
+after.fiches = () => { for (const f of document.querySelectorAll('.fiche')) lierNotions(f.querySelector('.fc'), f.dataset.nom); };
+after.lexique = hauteurAz;
+// un toucher hors de la fenêtre la ferme, sans rien déclencher d'autre que ce qui est touché
+document.addEventListener('click', e => {
+  const n = e.target.closest('.notion');
+  if (n) { ouvrirNotion(n); return; }
+  if (e.target.closest('#bulle-x')) { fermerNotion(true); return; }
+  if (!e.target.closest('#bulle')) fermerNotion();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') fermerNotion(true);
+  else if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('notion')) { e.preventDefault(); ouvrirNotion(e.target); }
+  else if (e.key === 'Tab' && origine) { e.preventDefault(); $('bulle-x').focus(); }
+});
+addEventListener('scroll', () => { if (origine) fermerNotion(); }, {passive: true});
+addEventListener('resize', () => fermerNotion());
 
 /* ---------- liens utiles ---------- */
 // une catégorie = un titre et des liens [nom, précision, adresse], ou des groupes de liens par section du programme
@@ -1196,8 +1299,9 @@ $('nav').addEventListener('click', e => {
   go(routeFromHashStr(a.getAttribute('href').slice(1)));
 });
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-lettre],[data-act],[data-go],[data-pick],[data-theme],[data-text],[data-node]');
+  const t = e.target.closest('[data-filtre],[data-lettre],[data-act],[data-go],[data-pick],[data-theme],[data-text],[data-node]');
   if (!t || t.disabled) return;
+  if (t.dataset.filtre !== undefined) { themeLexique = t.dataset.filtre; const y = scrollY; render(); scrollTo(0, y); document.querySelector('.filtres [aria-pressed="true"]').focus({preventScroll: true}); return; }
   if (t.dataset.lettre) { allerLettre(t.dataset.lettre); return; }
   if (t.dataset.go) { go(t.dataset.go); return; }
   if (t.dataset.pick !== undefined) {
