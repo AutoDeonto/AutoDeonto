@@ -12149,5 +12149,469 @@
   "source_type": "Autre",
   "source_ref": "Règlement intérieur du barreau de Paris, art. P.2.2.1",
   "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=27#ancre27"
+ },
+ {
+  "id": "lot9-200",
+  "theme": "0-5",
+  "question": "Qui est le bâtonnier de Lyon ?",
+  "choix": [
+   "Alban Pousset-Bougère",
+   "Serge Deygas",
+   "Hubert Mortemard de Boisse",
+   "Philippe Meysonnier"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Son mandat couvre les années 2026 et 2027. Les trois autres sont d'anciens bâtonniers de Lyon.",
+  "source_type": "Autre",
+  "source_ref": "Site du barreau de Lyon, bâtonnier et vice-bâtonnier",
+  "source_lien": "https://www.barreaulyon.com/espace-particuliers/le-barreau-de-lyon/batonnier-et-vice-batonnier-du-barreau-de-lyon/"
+ },
+ {
+  "id": "lot9-201",
+  "theme": "0-5",
+  "question": "Qui est la vice-bâtonnière de Lyon ?",
+  "choix": [
+   "Florence Wischer",
+   "Sara Kebir",
+   "Joëlle Forest-Chalvin",
+   "Marie-Josèphe Laurent"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Elle a été élue en binôme avec le bâtonnier, pour 2026 et 2027.",
+  "source_type": "Autre",
+  "source_ref": "Site du barreau de Lyon, bâtonnier et vice-bâtonnier",
+  "source_lien": "https://www.barreaulyon.com/espace-particuliers/le-barreau-de-lyon/batonnier-et-vice-batonnier-du-barreau-de-lyon/"
+ },
+ {
+  "id": "lot9-202",
+  "theme": "0-5",
+  "question": "Qui a été la première femme bâtonnier de Lyon ?",
+  "choix": [
+   "Marie-Josèphe Laurent",
+   "Myriam Picot",
+   "Sara Kebir",
+   "Florence Wischer"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Elle a pris ses fonctions le 1er janvier 2010, pour deux ans.",
+  "source_type": "Autre",
+  "source_ref": "Lyon Mag, 9 janvier 2009",
+  "source_lien": "https://www.lyonmag.com/article/9591/portrait-myriam-picot-la-future-batonniere-des-avocats-lyonnais"
+ },
+ {
+  "id": "lot9-203",
+  "theme": "0-5",
+  "question": "Combien d'avocats compte le barreau de Lyon ?",
+  "choix": [
+   "Moins de 2 000",
+   "Entre 2 000 et 3 000",
+   "Entre 3 000 et 4 000",
+   "Plus de 4 000"
+  ],
+  "bonne_reponse": "D",
+  "explication": "C'est le chiffre annoncé par le barreau sur son site. C'est le deuxième barreau de France, après Paris.",
+  "source_type": "Autre",
+  "source_ref": "Site du barreau de Lyon, missions du barreau",
+  "source_lien": "https://www.barreaulyon.com/espace-particuliers/le-barreau-de-lyon/les-missions-du-barreau-de-lyon/"
+ },
+ {
+  "id": "lot9-204",
+  "theme": "0-5",
+  "question": "Combien de barreaux compte le ressort de la cour d'appel de Lyon ?",
+  "choix": [
+   "3",
+   "5",
+   "7",
+   "9"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Ce sont les barreaux de Lyon, de Villefranche-sur-Saône, de Saint-Étienne, de Roanne et de l'Ain.",
+  "source_type": "Autre",
+  "source_ref": "Site de la cour d'appel de Lyon, les avocats",
+  "source_lien": "https://www.cours-appel.justice.fr/lyon/les-avocats"
+ },
+ {
+  "id": "lot9-205",
+  "theme": "0-5",
+  "question": "Quelle école forme les futurs avocats de la région lyonnaise ?",
+  "choix": [
+   "L'EDARA",
+   "L'HEDAC",
+   "L'EDASE",
+   "L'ERAGE"
+  ],
+  "bonne_reponse": "A",
+  "explication": "C'est l'École des avocats Rhône-Alpes. Son ressort couvre les cours d'appel de Lyon, Grenoble et Chambéry, ainsi que le barreau de l'Ardèche.",
+  "source_type": "Autre",
+  "source_ref": "Site de l'EDARA, à propos de l'école",
+  "source_lien": "https://www.edara.fr/a-propos-de-ledara/"
+ },
+ {
+  "id": "lot9-206",
+  "theme": "0-5",
+  "question": "Qu'est-ce que le barreau de Lyon a été le premier à créer en France, en 1975 ?",
+  "choix": [
+   "Une CARPA",
+   "Une école d'avocats",
+   "Une maison des avocats",
+   "Un conseil de l'ordre"
+  ],
+  "bonne_reponse": "C",
+  "explication": "C'est le bâtiment qui abrite les services de l'ordre et accueille les avocats du barreau. Les avocats voulaient marquer leur indépendance en sortant du palais de justice. Elle se trouve aujourd'hui rue de Créqui.",
+  "source_type": "Autre",
+  "source_ref": "Site du barreau de Lyon, histoire du barreau",
+  "source_lien": "https://www.barreaulyon.com/espace-particuliers/le-barreau-de-lyon/histoire-du-barreau-de-lyon/"
+ },
+ {
+  "id": "lot9-207",
+  "theme": "0-5",
+  "question": "Quel avocat lyonnais est à l'origine du CAPA, le certificat d'aptitude à la profession d'avocat ?",
+  "choix": [
+   "Albert Mouisset",
+   "Jules Favre",
+   "Édouard Herriot",
+   "Jean Appleton"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Il a aussi fondé l'Association nationale des avocats, en 1921.",
+  "source_type": "Autre",
+  "source_ref": "Site du barreau de Lyon, histoire du barreau",
+  "source_lien": "https://www.barreaulyon.com/espace-particuliers/le-barreau-de-lyon/histoire-du-barreau-de-lyon/"
+ },
+ {
+  "id": "lot9-208",
+  "theme": "0-5",
+  "question": "La bibliothèque du palais de justice historique de Lyon porte le nom de Vettius Epagathus. Qui était-il ?",
+  "choix": [
+   "Le premier bâtonnier de Lyon",
+   "Un Lyonnais décapité pour avoir défendu des chrétiens",
+   "L'architecte du palais de justice",
+   "Un juriste romain, auteur d'un traité sur la plaidoirie"
+  ],
+  "bonne_reponse": "B",
+  "explication": "En l'an 177, il a pris la parole pour défendre des chrétiens accusés. Il est devenu un symbole de l'avocat.",
+  "source_type": "Autre",
+  "source_ref": "Site du barreau de Lyon, histoire du barreau",
+  "source_lien": "https://www.barreaulyon.com/espace-particuliers/le-barreau-de-lyon/histoire-du-barreau-de-lyon/"
+ },
+ {
+  "id": "lot9-209",
+  "theme": "0-5",
+  "question": "À Lyon, le vice-bâtonnier peut-il être aussi membre du conseil de l'ordre ?",
+  "choix": [
+   "Oui, il en est membre de droit",
+   "Oui, s'il a été élu aux deux fonctions",
+   "Non, sauf accord du bâtonnier",
+   "Non, les deux fonctions sont incompatibles"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Il fait en revanche partie du bureau du conseil.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 3.2 et 2.2.1",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=11"
+ },
+ {
+  "id": "lot9-210",
+  "theme": "0-5",
+  "question": "Le bâtonnier de Lyon meurt en cours de mandat. Qui le remplace jusqu'aux élections ?",
+  "choix": [
+   "Le vice-bâtonnier",
+   "L'ancien bâtonnier",
+   "Le président de la cour d'appel",
+   "Le secrétaire du conseil de l'ordre"
+  ],
+  "bonne_reponse": "A",
+  "explication": "S'il n'y a pas de vice-bâtonnier, c'est le membre du conseil de l'ordre le plus ancien au tableau.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 2.2.2",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=10"
+ },
+ {
+  "id": "lot9-211",
+  "theme": "0-5",
+  "question": "Un avocat lyonnais veut suivre les débats du conseil de l'ordre. Est-ce possible ?",
+  "choix": [
+   "Non, ils sont toujours confidentiels",
+   "Oui, en ligne depuis son cabinet",
+   "Oui, à la maison des avocats",
+   "Non, sauf s'il est convoqué"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Les débats y sont retransmis en direct. Ils restent confidentiels pour certains sujets, comme la discipline ou la situation personnelle d'un avocat.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 2.1.2",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=8"
+ },
+ {
+  "id": "lot9-212",
+  "theme": "0-5",
+  "question": "Un avocat suit la retransmission d'une séance du conseil de l'ordre de Lyon. Peut-il l'enregistrer ?",
+  "choix": [
+   "Oui, pour son usage personnel",
+   "Non, il risque des poursuites disciplinaires",
+   "Oui, avec l'accord d'un membre du conseil",
+   "Non, sauf pour contester une décision"
+  ],
+  "bonne_reponse": "B",
+  "explication": "L'interdiction vise le son et l'image.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 2.1.2",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=9"
+ },
+ {
+  "id": "lot9-213",
+  "theme": "0-5",
+  "question": "Une avocate de 45 ans est inscrite au barreau de Lyon depuis deux ans. Fait-elle partie du « jeune barreau » ?",
+  "choix": [
+   "Oui, seule l'inscription compte",
+   "Non, il faut avoir moins de 40 ans",
+   "Oui, si elle en fait la demande",
+   "Non, il faut avoir moins de 35 ans"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Le jeune barreau réunit les avocats lyonnais inscrits à un barreau depuis cinq ans au plus.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 5.1",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=12"
+ },
+ {
+  "id": "lot9-214",
+  "theme": "0-5",
+  "question": "Les représentants du jeune barreau assistent au conseil de l'ordre de Lyon. Peuvent-ils voter ?",
+  "choix": [
+   "Oui, comme les autres membres",
+   "Oui, sauf en matière disciplinaire",
+   "Non, ils donnent seulement leur avis",
+   "Non, ils ne peuvent pas prendre la parole"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Ils ont une voix consultative. Ils n'assistent pas aux affaires disciplinaires.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 2.1.1 et 5.6",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=8"
+ },
+ {
+  "id": "lot9-215",
+  "theme": "0-5",
+  "question": "Quand a lieu la rentrée du barreau de Lyon ?",
+  "choix": [
+   "Chaque année en septembre",
+   "Chaque année en janvier",
+   "Tous les trois ans en novembre",
+   "Tous les deux ans en décembre"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Un ou deux avocats de moins de cinq ans de serment y prononcent un discours.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 8",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=18"
+ },
+ {
+  "id": "lot9-216",
+  "theme": "0-5",
+  "question": "Un membre du conseil de l'ordre de Lyon est sollicité pour un procès contre l'ordre. Peut-il confier le dossier à son associé ?",
+  "choix": [
+   "Oui, l'associé n'est pas membre du conseil",
+   "Non, l'interdiction vise aussi ses associés",
+   "Oui, avec l'accord du bâtonnier",
+   "Non, sauf si le client insiste"
+  ],
+  "bonne_reponse": "B",
+  "explication": "L'interdiction dure pendant tout le mandat. Elle vise aussi le bâtonnier, le vice-bâtonnier et leurs collaborateurs.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 2.3.4",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=10"
+ },
+ {
+  "id": "lot9-217",
+  "theme": "0-5",
+  "question": "Une avocate exerce seule à Lyon, sans collaborateur. Peut-elle écrire « cabinet d'avocats » sur sa plaque ?",
+  "choix": [
+   "Non, il faut être au moins deux avocats",
+   "Oui, c'est une expression courante",
+   "Oui, si elle l'a déclaré à l'ordre",
+   "Non, sauf si elle a un salarié"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Le pluriel suppose qu'au moins deux avocats exercent au cabinet. De même, « associés » suppose au moins deux associés.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 9.3.3",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=19"
+ },
+ {
+  "id": "lot9-218",
+  "theme": "0-5",
+  "question": "Un avocat lyonnais paie sa cotisation à l'ordre en une fois. Quelle est la date limite ?",
+  "choix": [
+   "Le 31 janvier",
+   "Le 31 mars",
+   "Le 30 septembre",
+   "Le 30 juin"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Il peut aussi demander à payer en plusieurs fois, par prélèvement.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 9.4.1",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=20"
+ },
+ {
+  "id": "lot9-219",
+  "theme": "0-5",
+  "question": "Le bâtonnier de Lyon retire un avocat des permanences pénales. Est-ce une sanction disciplinaire ?",
+  "choix": [
+   "Oui, et il peut faire appel",
+   "Oui, si le retrait dure plus d'un mois",
+   "Non, ces missions ne sont pas un droit",
+   "Non, sauf s'il perd des revenus"
+  ],
+  "bonne_reponse": "C",
+  "explication": "La même règle vaut pour les commissions d'office et les consultations gratuites.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 9.2",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=19"
+ },
+ {
+  "id": "lot9-220",
+  "theme": "0-5",
+  "question": "Un avocat lyonnais vend une partie de son cabinet. Quand doit-il soumettre la convention au bâtonnier ?",
+  "choix": [
+   "Dans le mois qui suit la vente",
+   "Avant de la signer",
+   "Seulement en cas de litige",
+   "Dans les 15 jours après la signature"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Le bâtonnier vérifie qu'elle respecte les droits des clients et les principes de la profession.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 18.1",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=28"
+ },
+ {
+  "id": "lot9-221",
+  "theme": "0-5",
+  "question": "Une ancienne juriste d'entreprise devient avocate à Lyon par l'article 98. A-t-elle un avocat référent ?",
+  "choix": [
+   "Non, elle est dispensée de formation",
+   "Non, sauf si elle le demande",
+   "Oui, pendant deux ans",
+   "Oui, pendant six mois"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Le règlement de Lyon vise expressément cette voie d'accès. Un même référent accompagne huit avocats au maximum.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 22.4",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=31"
+ },
+ {
+  "id": "lot9-222",
+  "theme": "0-5",
+  "question": "Une avocate enceinte de deux mois demande à passer en priorité à l'audience. Est-ce prévu à Lyon ?",
+  "choix": [
+   "Non, il faut être enceinte de six mois",
+   "Oui, quel que soit le stade de la grossesse",
+   "Oui, avec un certificat médical",
+   "Non, c'est au juge d'en décider"
+  ],
+  "bonne_reponse": "B",
+  "explication": "L'avocat en situation de handicap peut aussi obtenir une priorité, avec une autorisation du bâtonnier.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 22.2",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=31"
+ },
+ {
+  "id": "lot9-223",
+  "theme": "0-5",
+  "question": "Un avocat de Marseille plaide à Lyon. Dans quel ordre passe-t-il à l'audience ?",
+  "choix": [
+   "Les confrères lyonnais le laissent passer",
+   "Il passe après tous les confrères lyonnais",
+   "Il passe selon son ancienneté",
+   "Il passe selon l'heure de son arrivée"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Les avocats présents doivent aussi l'aider pour que son intervention se passe bien.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 22.2",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=30"
+ },
+ {
+  "id": "lot9-224",
+  "theme": "0-5",
+  "question": "Que prévoit le règlement de Lyon sur les signes portés avec la robe ?",
+  "choix": [
+   "Seules les décorations sont permises",
+   "Seuls les signes religieux sont interdits",
+   "L'accord du bâtonnier est nécessaire",
+   "Aucun signe distinctif n'est permis"
+  ],
+  "bonne_reponse": "D",
+  "explication": "La robe se porte aussi lors des cérémonies de l'ordre.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 24",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=33"
+ },
+ {
+  "id": "lot9-225",
+  "theme": "0-5",
+  "question": "Un avocat lyonnais veut assigner un notaire. Que doit-il faire avant ?",
+  "choix": [
+   "Obtenir l'autorisation du bâtonnier",
+   "Prévenir la chambre des notaires",
+   "Informer le bâtonnier",
+   "Rien de particulier"
+  ],
+  "bonne_reponse": "C",
+  "explication": "C'est le visa du bâtonnier : il faut le prévenir, mais pas obtenir son autorisation. La même règle vaut pour une action contre un avocat, un magistrat ou un autre professionnel réglementé du droit.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 25",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=33"
+ },
+ {
+  "id": "lot9-226",
+  "theme": "0-5",
+  "question": "Pendant les vacances judiciaires, un avocat lyonnais veut signifier un acte qui fait courir un délai. Que prévoit l'usage ?",
+  "choix": [
+   "Il doit l'éviter si possible",
+   "Il ne peut jamais le faire",
+   "Il doit obtenir l'accord du confrère",
+   "Il doit prévenir le juge"
+  ],
+  "bonne_reponse": "A",
+  "explication": "L'intérêt du client reste prioritaire.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 22.1.2",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=30"
+ },
+ {
+  "id": "lot9-227",
+  "theme": "0-5",
+  "question": "Au cours d'un procès, un avocat lyonnais reproche un manque de courtoisie à son confrère de Paris. À qui en parler ?",
+  "choix": [
+   "Au juge saisi du dossier",
+   "Au bâtonnier de Lyon",
+   "Au Conseil national des barreaux",
+   "Au procureur général"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Cet incident n'a pas à être soumis au juge, sauf si une règle de procédure est en cause.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 22.1.3",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=30"
+ },
+ {
+  "id": "lot9-228",
+  "theme": "0-5",
+  "question": "Un avocat lyonnais plaide un dossier comme correspondant d'un confrère. Peut-il écrire directement au client ?",
+  "choix": [
+   "Oui, c'est aussi son client",
+   "Oui, s'il en envoie une copie au confrère",
+   "Non, même s'il y a urgence dans le dossier",
+   "Non, sauf accord du confrère ou nécessité"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Le confrère qui garde la maîtrise du dossier s'appelle le « dominus litis ». Le correspondant passe aussi par lui pour demander ses honoraires.",
+  "source_type": "Autre",
+  "source_ref": "Règlement intérieur du barreau de Lyon, art. 22.5.1",
+  "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=33"
  }
 ]
