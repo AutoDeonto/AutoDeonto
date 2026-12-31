@@ -1315,7 +1315,9 @@ document.addEventListener('click', e => {
   if (t.dataset.pick !== undefined) {
     if (!quiz || quiz.checked || quiz.back != null) return;
     quiz.pick = +t.dataset.pick;
-    render();
+    for (const c of $('app').querySelectorAll('.choice')) c.setAttribute('aria-pressed', c === t); // sans tout réafficher, pour garder sa place au clavier
+    $('app').querySelector('[data-act=check]').disabled = false;
+    snap();
     return;
   }
   if (t.dataset.theme !== undefined) { startQuiz(t.dataset.theme); return; }
