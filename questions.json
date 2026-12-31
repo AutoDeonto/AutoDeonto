@@ -466,7 +466,7 @@
   "question": "Deux avocats français négocient par lettres sans mention particulière. L'un veut les produire en justice pour prouver un accord. Le peut-il ?",
   "choix": [
    "Oui, à condition que les deux avocats soient d'accord pour lever la confidentialité",
-   "Non, elles sont confidentielles par nature et ne peuvent jamais être produites",
+   "Non, ces lettres sont confidentielles par nature",
    "Oui, si le bâtonnier autorise la production au vu des lettres",
    "Oui, dès lors que l'accord a reçu un début d'exécution"
   ],
@@ -12613,5 +12613,243 @@
   "source_type": "Autre",
   "source_ref": "Règlement intérieur du barreau de Lyon, art. 22.5.1",
   "source_lien": "https://www.barreaulyon.com/wp-content/uploads/2025/12/RIL-maj-03.12.2025.pdf#page=33"
+ },
+ {
+  "id": "lot9-229",
+  "theme": 2,
+  "question": "Un avocat échange avec un confrère et un conseil en propriété industrielle. Ses lettres à ce dernier sont-elles couvertes par le secret ?",
+  "choix": [
+   "Non, seuls les avocats sont protégés",
+   "Oui, sauf mention « officielle »",
+   "Oui, même avec la mention « officielle »",
+   "Non, sauf accord écrit du client"
+  ],
+  "bonne_reponse": "B",
+  "explication": "La loi le prévoit depuis la fin de 2021.",
+  "source_type": "Autre",
+  "source_ref": "Code de la propriété intellectuelle, art. L. 422-11",
+  "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044570118"
+ },
+ {
+  "id": "lot9-230",
+  "theme": 2,
+  "autres_themes": [
+   4
+  ],
+  "question": "Un avocat écrit à un avocat au Conseil d'État et à la Cour de cassation, sans mention particulière. Sa lettre est-elle confidentielle ?",
+  "choix": [
+   "Non, ce sont deux professions distinctes",
+   "Non, sauf accord préalable",
+   "Oui, si le client l'accepte",
+   "Oui, comme entre deux avocats"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Cette règle date de 2015.",
+  "source_type": "Autre",
+  "source_ref": "Ordonnance du 10 septembre 1817, art. 15-2",
+  "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000030988727"
+ },
+ {
+  "id": "lot9-231",
+  "theme": 2,
+  "question": "Le fisc saisit des courriels entre un avocat et l'expert-comptable de son client. Sont-ils couverts par le secret professionnel ?",
+  "choix": [
+   "Non, l'expert-comptable n'est ni client ni avocat",
+   "Oui, car il représente le client",
+   "Oui, car il travaille sur le même dossier",
+   "Non, sauf s'ils portent la mention « confidentiel »"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Le secret professionnel de l'avocat couvre ses correspondances avec son client ou avec d'autres avocats, pas celles avec l'expert-comptable du client.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. com., 4 novembre 2014, n° 13-20.322",
+  "source_lien": "https://www.courdecassation.fr/decision/6137290ccd580146774342f1"
+ },
+ {
+  "id": "lot9-232",
+  "theme": 2,
+  "question": "Un avocat négocie un bail comme gérant d'une société qui n'est pas son cabinet. Le projet de bail porte la mention « confidentiel ». Est-il protégé ?",
+  "choix": [
+   "Oui, la mention « confidentiel » suffit à le protéger",
+   "Oui, car un avocat est toujours tenu au secret professionnel",
+   "Non, il n'agissait pas dans le cadre de sa profession d'avocat",
+   "Non, un bail n'est jamais confidentiel, même entre avocats"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Il négociait comme gérant de la société. La mention « confidentiel » n'y change rien : à elle seule, elle ne suffit pas à créer une obligation de confidentialité.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 31 mai 2005, n° 24.0065 (code de déontologie annoté du barreau de Paris, art. 3)",
+  "source_lien": "https://codedeonto.avocatparis.org/index.php?id=54&layout=pdf&option=com_deonto&view=articles"
+ },
+ {
+  "id": "lot9-233",
+  "theme": 2,
+  "autres_themes": [
+   16
+  ],
+  "question": "Les échanges d'un avocat débutant avec son avocat référent sont-ils confidentiels ?",
+  "choix": [
+   "Seulement par écrit",
+   "Oui, par nature",
+   "Seulement s'ils le prévoient",
+   "Non, le bâtonnier peut les lire"
+  ],
+  "bonne_reponse": "B",
+  "explication": "La règle vaut pour les échanges écrits et verbaux.",
+  "source_type": "RIN",
+  "source_ref": "Art. 22.3",
+  "source_lien": "https://cnb.avocat.fr/rin/titre-septieme-accompagnement-de-l-avocat-au-cours-de-ses-deux-premieres-annees-d-exercice"
+ },
+ {
+  "id": "lot9-234",
+  "theme": 2,
+  "autres_themes": [
+   8
+  ],
+  "question": "Un avocat français reçoit une lettre d'un avocat suisse. Peut-il la produire devant un juge français ?",
+  "choix": [
+   "Oui, la Suisse est hors de l'Union européenne",
+   "Oui, si elle est communiquée à l'adversaire",
+   "Non, sauf accord du bâtonnier",
+   "Non, si le code suisse impose le secret"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Le secret dépend des règles du pays de l'avocat qui a écrit la lettre. Hors de l'Union européenne, il faut vérifier ces règles avant tout échange confidentiel. À défaut de protection, il faut un accord de confidentialité ou l'accord du client sur le risque.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 5 février 2009, n° 07-17.525 ; RIN, art. 3.4",
+  "source_lien": "https://www.courdecassation.fr/decision/60795ffd9ba5988459c49678"
+ },
+ {
+  "id": "lot9-235",
+  "theme": 2,
+  "autres_themes": [
+   4
+  ],
+  "question": "Une société soupçonne son adversaire d'avoir fait semblant de négocier. Peut-elle produire les lettres entre avocats pour le prouver ?",
+  "choix": [
+   "Oui, la fraude fait tomber le secret",
+   "Oui, au nom du procès équitable",
+   "Non, le secret reste absolu",
+   "Non, sauf accord du bâtonnier"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Invoquer ce secret n'est pas une fraude : au contraire, il est consacré par la loi. Les lettres entre avocats sont couvertes par le secret professionnel, sauf si elles portent la mention « officielle ». Ce secret absolu n'est pas non plus contraire au droit à un procès équitable.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 27 janvier 2004, n° 01-13.976 ; loi du 31 décembre 1971, art. 66-5",
+  "source_lien": "https://www.courdecassation.fr/decision/60794d2e9ba5988459c484f8"
+ },
+ {
+  "id": "lot9-236",
+  "theme": 2,
+  "autres_themes": [
+   4
+  ],
+  "question": "Un avocat voit un possible chantage dans les lettres de négociation d'un confrère. Peut-il les remettre à son client pour qu'il porte plainte ?",
+  "choix": [
+   "Oui, pour dénoncer une infraction",
+   "Oui, s'il en informe le confrère",
+   "Non, seul le juge peut les demander",
+   "Non, c'est une faute disciplinaire"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Les lettres entre avocats sont confidentielles. L'avocat peut informer son client de leur contenu, mais pas lui en donner une copie. Vouloir dénoncer une infraction ne l'y autorise pas.",
+  "source_type": "Autre",
+  "source_ref": "RIN, art. 3.1 ; Cass. 1re civ., 1er février 1983, n° 82-10.720 ; barreau de Paris, avis du 8 novembre 2005 et du 16 février 2010 (code de déontologie annoté, art. 3)",
+  "source_lien": "https://codedeonto.avocatparis.org/index.php?option=com_deonto&view=articles&layout=pdf&id=47"
+ },
+ {
+  "id": "lot9-237",
+  "theme": 2,
+  "autres_themes": [
+   4
+  ],
+  "question": "Pour se plaindre d'un confrère, un avocat écrit au tribunal et révèle qu'une négociation confidentielle a eu lieu. Est-ce possible ?",
+  "choix": [
+   "Oui, s'il n'en donne pas le contenu",
+   "Non, il viole la confidentialité",
+   "Oui, pour dénoncer un confrère",
+   "Non, sauf si le confrère l'accepte"
+  ],
+  "bonne_reponse": "B",
+  "explication": "L'existence même de la négociation est confidentielle. Dans l'affaire jugée, l'avocat avait révélé des pourparlers et un projet d'accord marqué « confidentiel ».",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 27 mai 2003, n° 21.4975 (code de déontologie annoté du barreau de Paris, art. 3)",
+  "source_lien": "https://codedeonto.avocatparis.org/index.php?id=54&layout=pdf&option=com_deonto&view=articles"
+ },
+ {
+  "id": "lot9-238",
+  "theme": 2,
+  "autres_themes": [
+   4
+  ],
+  "question": "Un avocat insulte son confrère dans une lettre sans mention « officielle », au sujet d'un dossier. Peut-il être sanctionné pour ces propos ?",
+  "choix": [
+   "Oui, pour manque de délicatesse",
+   "Oui, si le confrère porte plainte",
+   "Non, la lettre est couverte par le secret",
+   "Non, l'insulte entre avocats est tolérée"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Dans l'affaire jugée, l'interdiction d'exercer pendant six mois a été annulée.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 15 juin 2016, n° 15-10.966",
+  "source_lien": "https://www.courdecassation.fr/decision/5fd92ef02afeae0e9c1b3536"
+ },
+ {
+  "id": "lot9-239",
+  "theme": 2,
+  "autres_themes": [
+   4
+  ],
+  "question": "Dans un courriel portant la mention « officiel », un avocat tient des propos déplacés envers un confrère. Peut-il être sanctionné ?",
+  "choix": [
+   "Oui, ce courriel n'est pas confidentiel",
+   "Non, les échanges entre avocats sont secrets",
+   "Non, seul un juge pénal peut le condamner",
+   "Oui, mais seulement si le confrère l'accepte"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Dans l'affaire jugée, il a manqué à la confraternité, à la délicatesse, à la modération et à la courtoisie. Ses courriels sans cette mention, même injurieux, n'ont pas pu être sanctionnés.",
+  "source_type": "Jurisprudence",
+  "source_ref": "CA Paris, 11 juin 2026, n° 24/18964",
+  "source_lien": "https://www.courdecassation.fr/decision/6a2bd3d4cdc6046d4709d232"
+ },
+ {
+  "id": "lot9-240",
+  "theme": 2,
+  "autres_themes": [
+   4
+  ],
+  "question": "Par lettre « officielle », un avocat annonce à son confrère que son client accepte de vendre un bien. L'acheteur, qui n'est pas destinataire, peut-il s'en servir ?",
+  "choix": [
+   "Non, elle ne vaut qu'entre avocats",
+   "Non, sauf accord du vendeur",
+   "Oui, si le bâtonnier l'autorise",
+   "Oui, elle n'est pas couverte par le secret"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Dans l'affaire jugée, elle a permis de prouver la vente.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 3e civ., 9 mai 2012, n° 11-15.161",
+  "source_lien": "https://www.courdecassation.fr/decision/60796f629ba5988459c49c86"
+ },
+ {
+  "id": "lot9-241",
+  "theme": 2,
+  "autres_themes": [
+   28
+  ],
+  "question": "À l'aide juridictionnelle, un avocat obtient une transaction avant tout procès. À qui peut-il communiquer les échanges pour être rétribué ?",
+  "choix": [
+   "À personne",
+   "Au président du bureau d'aide juridictionnelle",
+   "À la CARPA",
+   "Au bâtonnier seulement"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Il doit en avoir prévenu l'autre partie par écrit. Pour une transaction, il peut communiquer tous les courriers échangés. Pour un divorce par consentement mutuel, seules les lettres portant la mention « Officiel » peuvent l'être. Le cas échéant, le président de la juridiction peut aussi les recevoir.",
+  "source_type": "Autre",
+  "source_ref": "Décret n° 2020-1717 du 28 décembre 2020, art. 83",
+  "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000042873420"
  }
 ]
