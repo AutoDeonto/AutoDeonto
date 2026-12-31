@@ -644,7 +644,7 @@ function vQuiz() {
     verdict = `<div class="verdict ${good ? 'ok' : 'ko'}" id="verdict" tabindex="-1">
       <h3>${good ? 'Bonne réponse' : 'Mauvaise réponse'}</h3>
       ${good ? '' : `<p class="ans">La bonne réponse était <b>${LETTERS[q.answer]}</b> : ${esc(q.choices[q.answer])}</p>`}
-      ${q.expl ? `<p>${esc(q.expl)}</p>` : ''}
+      ${q.expl ? `<p class="expl">${esc(q.expl)}</p>` : ''}
       ${sourceHtml(q)}
     </div>`;
   }
@@ -656,7 +656,7 @@ function vQuiz() {
   ${verdict}
   <div class="qact">${at > 0 ? '<button class="btn" data-act="prev">Question précédente</button>' : ''}${show ? `<button class="btn main" data-act="next">${!old && isLast() ? 'Voir le bilan' : 'Question suivante'}</button>` : `<button class="btn main" data-act="check" ${pick === null ? 'disabled' : ''}>Valider</button>`}</div>`;
 }
-after.quiz = () => { if (quiz?.checked && quiz.back == null) { const v = $('verdict'); v?.focus({preventScroll: true}); v?.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } };
+after.quiz = () => { lierCorrection($('app')); if (quiz?.checked && quiz.back == null) { const v = $('verdict'); v?.focus({preventScroll: true}); v?.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } };
 
 function check() {
   const q = qById(quiz.order[quiz.pos]);
@@ -698,7 +698,7 @@ function vResult() {
       <p class="rq">${esc(q.q)}</p>
       <p class="yours">Votre réponse : ${LETTERS[pick]}. ${esc(q.choices[pick] ?? '')}</p>
       <p class="right">Bonne réponse : ${LETTERS[q.answer]}. ${esc(q.choices[q.answer])}</p>
-      ${q.expl ? `<p>${esc(q.expl)}</p>` : ''}
+      ${q.expl ? `<p class="expl">${esc(q.expl)}</p>` : ''}
       ${sourceHtml(q)}
     </li>`).join('')}</ul>` : '<p class="muted">Toutes les réponses sont justes.</p>'}
   </section>`;
@@ -1092,7 +1092,7 @@ function vFiches() {
 const SANS_LIEN = new Set([...PRINCIPES.flatMap(g => g.fiches).map(f => f.nom), 'Barreau', 'Ordre', 'Bâtonnier', 'Conseil de l’ordre', 'Déontologie', 'Frais', 'Honoraires', 'Robe']);
 const definitions = new Map(), formes = new Map(); // notion → définition ; forme écrite → notion
 let motif;
-const cle = t => t.toLowerCase().replace(/\s+/g, ' ').replace(/(?<=\p{L}{3})(?:s|x)(?!\p{L})/gu, '');
+const cle = t => t.toLowerCase().replace(/'/g, '’').replace(/\s+/g, ' ').replace(/(?<=\p{L}{3})(?:s|x)(?!\p{L})/gu, '');
 function preparerNotions() {
   for (const [n, d] of lexique()) {
     if (SANS_LIEN.has(n)) continue;
@@ -1100,7 +1100,7 @@ function preparerNotions() {
     const sigle = n.match(/\((\p{Lu}{2,})\)/u)?.[1], nom = n.replace(/ \(.*\)/, '');
     for (const f of [nom, sigle]) if (f) formes.set(cle(f), n);
   }
-  const mots = [...formes.keys()].sort((a, b) => b.length - a.length).map(f => f.split(' ').map(m => m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/(\p{L}{3})(?=’|$)/gu, '$1[sx]?')).join('\\s+'));
+  const mots = [...formes.keys()].sort((a, b) => b.length - a.length).map(f => f.split(' ').map(m => m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/(\p{L}{3})(?=’|$)/gu, '$1[sx]?').replace(/’/g, "['’]")).join('\\s+'));
   motif = new RegExp(`(?<![\\p{L}-])(?:${mots.join('|')})(?![\\p{L}-])`, 'giu');
 }
 // un seul lien par notion dans chaque fiche, jamais vers la notion de la fiche elle-même
@@ -1143,6 +1143,9 @@ function ouvrirNotion(e) {
   $('bulle-x').focus({preventScroll: true});
 }
 after.fiches = () => { for (const f of document.querySelectorAll('.fiche')) lierNotions(f.querySelector('.fc'), f.dataset.nom); };
+// QCM : dans la correction et dans le bilan, jamais avant d'avoir répondu
+function lierCorrection(bloc) { for (const p of bloc.querySelectorAll('p.expl')) lierNotions(p, ''); }
+after.result = () => lierCorrection($('app'));
 after.lexique = hauteurAz;
 // un toucher hors de la fenêtre la ferme, sans rien déclencher d'autre que ce qui est touché
 document.addEventListener('click', e => {
