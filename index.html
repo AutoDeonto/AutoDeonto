@@ -404,6 +404,9 @@ const $ = id => document.getElementById(id);
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 // une question peut figurer dans plusieurs thèmes ; elle ne compte qu'une fois dans le total et dans une même rubrique
 const themesOf = q => [q.theme, ...(q.others || [])];
+// questions du programme : les 34 thèmes, sans celles qui ne relèvent que de la culture générale
+const themeProgramme = q => themesOf(q).find(t => !CULTURE.includes(t));
+const duProgramme = () => db.questions.filter(themeProgramme);
 function themes(all) {
   const m = new Map(all ? [...CULTURE, ...PROGRAMME].map(t => [t, 0]) : []);
   for (const q of db.questions) for (const t of themesOf(q)) m.set(t, (m.get(t) || 0) + 1);
@@ -541,9 +544,9 @@ function vHome() {
     <p>Vous trouverez ci-dessous des QCM organisés selon les 34 thèmes du programme de l’examen de déontologie (article 98), ainsi que des QCM de culture générale sur la profession.</p>
   </section>
   <ul class="themes">
-    ${encours ? `<li><button class="theme encours" data-act="resume"><span class="tn">Reprendre la série en cours</span><span class="tm">${esc(encours.theme ? tlabel(encours.theme) : 'Tous les thèmes')} · question ${encours.pos + 1} sur ${encours.order.length}</span></button></li>` : ''}
-    ${n > MINI ? `<li><button class="theme all mini" data-act="mini"><span class="tn">${MINI} questions au hasard</span><span class="tm">Sur tout le programme</span></button></li>` : ''}
-    <li><button class="theme all" data-theme=""><span class="tn">Toutes les questions (${n})</span><span class="tm">Sur tout le programme</span></button></li>
+    ${encours ? `<li><button class="theme encours" data-act="resume"><span class="tn">Reprendre la série en cours</span><span class="tm">${esc(encours.theme ? tlabel(encours.theme) : 'Tout le programme')} · question ${encours.pos + 1} sur ${encours.order.length}</span></button></li>` : ''}
+    ${n > MINI ? `<li><button class="theme all mini" data-act="mini"><span class="tn">${MINI} questions au hasard</span><span class="tm">Tout le programme</span></button></li>` : ''}
+    <li><button class="theme all" data-theme=""><span class="tn">Toutes les questions (${duProgramme().length})</span><span class="tm">Tout le programme</span></button></li>
     ${SECTIONS.map(group).join('')}
     ${[...count].filter(([t]) => !known.has(t)).map(([t, c]) => card(t, c, tlabel(t))).join('')}
   </ul>`;
@@ -551,14 +554,14 @@ function vHome() {
 
 /* ---------- questions en continu ---------- */
 let lastTheme = '';
-function poolFor(theme) { return db.questions.filter(q => !theme || themesOf(q).includes(theme)).map(q => q.id); }
+function poolFor(theme) { return (theme ? db.questions.filter(q => themesOf(q).includes(theme)) : duProgramme()).map(q => q.id); }
 // tirage court : un thème différent par question (tant qu'il en reste), sans reprendre le tirage précédent
 const MINI = 20;
 let lastDraw = [];
 function drawMini() {
   const groups = new Map();
-  for (const q of shuffle(db.questions)) {
-    const g = CULTURE.includes(q.theme) ? THEME0 : q.theme; // la culture générale compte pour un seul thème
+  for (const q of shuffle(duProgramme())) {
+    const g = themeProgramme(q);
     groups.has(g) ? groups.get(g).push(q.id) : groups.set(g, [q.id]);
   }
   const fresh = [], old = [];
@@ -651,8 +654,8 @@ function vQuiz() {
     </div>`;
   }
   return `
-  <div class="qtop"><span class="qcount">${esc(quiz.theme ? tlabel(quiz.theme) : 'Tous les thèmes')}</span><span class="qtheme">Question ${at + 1} sur ${quiz.order.length}</span></div>
-  ${quiz.retry ? '<p class="qsub">Questions ratées</p>' : ''}${quiz.theme ? '' : `<p class="qsub">${esc(tlabel(q.theme))}</p>`}
+  <div class="qtop"><span class="qcount">${esc(quiz.theme ? tlabel(quiz.theme) : 'Tout le programme')}</span><span class="qtheme">Question ${at + 1} sur ${quiz.order.length}</span></div>
+  ${quiz.retry ? '<p class="qsub">Questions ratées</p>' : ''}${quiz.theme ? '' : `<p class="qsub">${esc(tlabel(themeProgramme(q) || q.theme))}</p>`}
   <h1 class="qtext">${esc(q.q)}</h1>
   <ul class="choices">${items}</ul>
   ${verdict}
@@ -690,8 +693,8 @@ function vResult() {
   return `
   <section class="intro">
     <h1>${!r.all ? 'Série interrompue' : r.retry ? 'Questions ratées revues' : r.theme ? 'Thème terminé' : r.mini ? 'Série terminée' : 'Tout est terminé'}</h1>
-    <p>${r.theme ? esc(tlabel(r.theme)) : 'Tous les thèmes'} · ${plural(r.ok, 'bonne réponse', 'bonnes réponses')} sur ${r.n}</p>
-    ${r.all && !r.retry && !r.mini ? '<p>Vous avez répondu à toutes les questions.</p>' : ''}
+    <p>${r.theme ? esc(tlabel(r.theme)) : 'Tout le programme'} · ${plural(r.ok, 'bonne réponse', 'bonnes réponses')} sur ${r.n}</p>
+    ${r.all && !r.retry && !r.mini ? `<p>Vous avez répondu à toutes les questions${r.theme ? '' : ' du programme'}.</p>` : ''}
   </section>
   <div class="actions" style="justify-content:center">${wrong.length ? `<button class="btn main" data-act="redo">Reprendre les questions ratées</button>` : ''}<button class="btn ${wrong.length ? '' : 'main'}" data-act="${r.mini ? 'mini' : 'again'}">${r.mini ? MINI + ' nouvelles questions' : r.retry ? (r.theme ? 'Reprendre tout le thème' : 'Reprendre toutes les questions') : r.all ? 'Recommencer' : 'Continuer ce thème'}</button><button class="btn" data-go="home">Changer de thème</button></div>
   <section class="sec">
