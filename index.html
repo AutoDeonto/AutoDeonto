@@ -483,8 +483,8 @@ function routeFromHashStr(h) {
 
 function renderMaj() {
   $('maj').hidden = view === 'quiz' || !db.questions.length;
-  // le nombre dépend de l'onglet ; aucun dans Sources et Liens utiles
-  const [nom, n] = view === 'fiches' ? ['fiches', [PRINCIPES, INSTITUTIONS, DEVOIRS].flat().flatMap(g => g.fiches).length] : view === 'lexique' ? ['définitions', lexique().length] : ['textes', 'texte', 'liens'].includes(view) ? [] : ['questions', db.questions.length];
+  // le nombre dépend de l'onglet ; aucun dans Sources, Liens utiles, À propos et Mentions légales
+  const [nom, n] = view === 'fiches' ? ['fiches', [PRINCIPES, INSTITUTIONS, DEVOIRS].flat().flatMap(g => g.fiches).length] : view === 'lexique' ? ['définitions', lexique().length] : ['textes', 'texte', 'liens', 'apropos', 'mentions'].includes(view) ? [] : ['questions', db.questions.length];
   $('maj').innerHTML = `<span><u>Dernière mise à jour du site</u> : ${MAJ}</span>${nom ? `<span><u>Nombre de ${nom}</u> : ${n}</span>` : ''}`;
 }
 // espaces insécables avant ? ! : ; » et après « : à l'affichage seulement
