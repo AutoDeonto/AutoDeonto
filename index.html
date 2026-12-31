@@ -489,8 +489,11 @@ function insecables(el) {
     if (n !== v) w.currentNode.nodeValue = n;
   }
 }
+// titre propre à chaque onglet ; l'accueil et les QCM gardent le titre complet du site
+const TITRE = document.title, TITRES = {fiches: 'Fiches', lexique: 'Lexique', textes: 'Sources', texte: 'Sources', liens: 'Liens utiles', mentions: 'Mentions légales', apropos: 'À propos'};
 function render() {
   const inQuiz = view === 'quiz';
+  document.title = TITRES[view] ? TITRES[view] + ' – AutoDéonto.fr' : TITRE;
   $('nav').hidden = inQuiz;
   $('quit').hidden = !inQuiz;
   for (const a of $('foot').querySelectorAll('a')) { if (inQuiz) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); a.removeAttribute('rel'); } } // pendant un QCM : nouvel onglet, pour ne pas perdre la partie
