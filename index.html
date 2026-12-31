@@ -100,6 +100,7 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 .tgroup .theme .tn{font-size:17px}
 .theme.all{background:var(--acc-bg);border-color:var(--acc-bg);color:#fff}
 .theme.all .tm{color:#fff;opacity:.85}
+.theme.encours{border:2px solid var(--acc)}#app .theme.encours .tm{text-align:left!important;hyphens:manual!important;-webkit-hyphens:manual!important}
 .empty{border:2px dashed var(--line);border-radius:14px;padding:24px 20px;margin-top:24px;text-align:center}
 .loading{padding:32px 0;text-align:center;color:var(--soft)}
 .empty h2{font-size:21px;margin-bottom:8px}
@@ -394,7 +395,7 @@ async function loadQuestions() {
   } catch (e) { loadError = !db.questions.length; }
   if (!loadError && JSON.stringify(db.questions) === before) return;
   if (!loadError) try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {}
-  if (view === 'home') render(); else renderMaj();
+  if (view === 'home') { if (!history.state?.serie || !reprendreSerie()) render(); } else renderMaj();
 }
 
 /* ---------- utilitaires ---------- */
@@ -507,6 +508,7 @@ function render() {
   app.innerHTML = ({home: vHome, quiz: vQuiz, result: vResult, fiches: vFiches, lexique: vLexique, textes: vTextes, texte: vTexte, liens: vLiens, mentions: vMentions, apropos: vApropos}[view] || vHome)();
   fermerNotion();
   insecables(app);
+  if (view === 'quiz' && quiz) garderSerie();
   after[view]?.();
   snap();
 }
@@ -527,6 +529,7 @@ function vHome() {
       <span class="tm">${plural(c, 'question')}</span>
     </button></li>`;
   };
+  const encours = lireSerie()?.quiz;
   const count = new Map(themes(true)), known = new Set(SECTIONS.flatMap(x => x.themes));
   const group = x => `<li><details class="tgroup" id="${x.id}"${openGroups.has(x.id) ? ' open' : ''}><summary><span><span class="tn">${esc(x.name)}</span><span class="tm">${x.nums} · ${plural(db.questions.filter(q => themesOf(q).some(t => x.themes.includes(t))).length, 'question')}</span></span></summary>
       <ul>${x.themes.map(t => card(t, count.get(t) || 0, tlabel(t))).join('')}</ul></details></li>`;
@@ -536,6 +539,7 @@ function vHome() {
     <p>Vous trouverez ci-dessous des QCM organisés selon les 34 thèmes du programme de l’examen de déontologie (article 98), ainsi que des QCM de culture générale sur la profession.</p>
   </section>
   <ul class="themes">
+    ${encours ? `<li><button class="theme encours" data-act="resume"><span class="tn">Reprendre la série en cours</span><span class="tm">${esc(encours.theme ? tlabel(encours.theme) : 'Tous les thèmes')} · question ${encours.pos + 1} sur ${encours.order.length}</span></button></li>` : ''}
     ${n > MINI ? `<li><button class="theme all mini" data-act="mini"><span class="tn">Tous les thèmes (${MINI} questions)</span></button></li>` : ''}
     <li><button class="theme all" data-theme=""><span class="tn">Tous les thèmes (toutes les questions)</span></button></li>
     ${SECTIONS.map(group).join('')}
@@ -570,9 +574,31 @@ function startQuiz(theme, only) {
   lastTheme = theme;
   quiz = {theme, retry: !!only, order: shuffle(ids), pos: 0, pick: null, checked: false, done: []};
   view = 'quiz';
+  entrerSerie();
   render();
   scrollTo(0, 0);
 }
+/* Série en cours : gardée dans le navigateur, pour la reprendre après un rechargement ou un retour en arrière. Une seule à la fois, effacée dès qu'elle est terminée. */
+const SERIE_KEY = 'autodeonto-serie';
+function garderSerie() { try { localStorage.setItem(SERIE_KEY, JSON.stringify({quiz, lastTheme})); } catch (e) {} }
+function effacerSerie() { try { localStorage.removeItem(SERIE_KEY); } catch (e) {} }
+function lireSerie() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SERIE_KEY)), z = s?.quiz;
+    if (Array.isArray(z?.order) && Array.isArray(z.done) && z.pos >= 0 && z.order.some(qById)) return s;
+  } catch (e) {}
+  return null;
+}
+function reprendreSerie() {
+  const s = lireSerie();
+  if (!s) return false;
+  ({quiz, lastTheme = ''} = s);
+  view = 'quiz';
+  entrerSerie(); render(); scrollTo(0, 0);
+  return true;
+}
+// une étape dans l'historique du navigateur : le bouton retour ramène à la liste des thèmes au lieu de quitter le site
+function entrerSerie() { if (!history.state?.serie) history.pushState({serie: true}, ''); }
 const isLast = () => quiz.pos >= quiz.order.length - 1;
 function prevQuestion() { // relecture seule : la réponse et le bilan ne changent pas
   const at = quiz.back ?? quiz.pos;
@@ -643,6 +669,7 @@ function finish(all) {
   const done = quiz.done;
   const {theme, retry, mini} = quiz;
   quiz = null;
+  effacerSerie();
   if (!done.length) { view = 'home'; render(); scrollTo(0, 0); return; }
   const per = {};
   for (const d of done) { per[d.theme] ??= [0, 0]; per[d.theme][1]++; if (d.good) per[d.theme][0]++; }
@@ -1293,7 +1320,7 @@ function vMentions() {
     <h2>Hébergeur</h2>
     <p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
     <h2>Données personnelles et cookies</h2>
-    <p>Le site n’a ni compte utilisateur, ni publicité, ni mesure d’audience, et l’éditeur ne dépose aucun cookie. Le choix du mode clair ou sombre et une copie des questions sont enregistrés dans votre navigateur ; ils ne sont pas transmis à l’éditeur.</p>
+    <p>Le site n’a ni compte utilisateur, ni publicité, ni mesure d’audience, et l’éditeur ne dépose aucun cookie. Le choix du mode clair ou sombre, une copie des questions et la série de QCM en cours, effacée dès qu’elle est terminée, sont enregistrés dans votre navigateur ; ils ne sont pas transmis à l’éditeur.</p>
     <p>L’hébergeur, GitHub, enregistre l’adresse IP des visiteurs pour des raisons de sécurité (${a('https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement', 'politique de confidentialité')}).</p>
   </div>`;
 }
@@ -1303,6 +1330,7 @@ function go(v) {
   const h = {home: '', fiches: 'fiches', lexique: 'lexique', textes: 'textes', texte: 'textes', liens: 'liens', mentions: 'mentions', apropos: 'a-propos'}[v] ?? '';
   view = v;
   if (location.hash.slice(1) !== h) { navLock = true; location.hash = h; }
+  else if (history.state?.serie) history.replaceState(null, '');
   render(); scrollTo(0, 0);
 }
 let navLock = false;
@@ -1326,7 +1354,7 @@ document.addEventListener('click', e => {
     quiz.pick = +t.dataset.pick;
     for (const c of $('app').querySelectorAll('.choice')) c.setAttribute('aria-pressed', c === t); // sans tout réafficher, pour garder sa place au clavier
     $('app').querySelector('[data-act=check]').disabled = false;
-    snap();
+    garderSerie(); snap();
     return;
   }
   if (t.dataset.theme !== undefined) { startQuiz(t.dataset.theme); return; }
@@ -1335,6 +1363,7 @@ document.addEventListener('click', e => {
   switch (t.dataset.act) {
     case 'again': startQuiz(lastTheme); break;
     case 'mini': startMini(); break;
+    case 'resume': reprendreSerie(); break;
     case 'redo': { const mini = lastResult.mini; startQuiz(lastResult.theme, [...new Set(lastResult.rows.filter(x => { const q = qById(x.id); return q && x.pick !== q.answer; }).map(x => x.id))]); if (quiz) quiz.mini = mini; break; }
     case 'check': check(); break;
     case 'prev': prevQuestion(); break;
@@ -1357,9 +1386,20 @@ $('mode').addEventListener('click', () => {
 sombre.addEventListener('change', libelleMode);
 libelleMode();
 $('quit').addEventListener('click', () => { if (quiz) finish(); });
+addEventListener('popstate', () => {
+  const dedans = view === 'quiz' || view === 'result';
+  if (history.state?.serie) { // retour sur une série ou sur son bilan
+    if (dedans || reprendreSerie()) return;
+    view = lastResult ? 'result' : routeFromHash();
+  } else { // sortie : la série reste gardée et peut être reprise
+    if (!dedans) return;
+    quiz = null; view = routeFromHash();
+  }
+  render(); scrollTo(0, 0);
+});
 addEventListener('hashchange', () => {
   if (navLock) { navLock = false; return; }
-  if (view === 'quiz') return;
+  if (view === 'quiz' || history.state?.serie) return;
   const r = routeFromHash();
   if (r === 'textes' && view === 'texte') return;
   view = r; render(); scrollTo(0, 0);
@@ -1379,7 +1419,7 @@ function start(d) {
     else if (d.view === 'result' && lastResult) view = 'result';
     else if (d.view === 'texte' && reader && textById(reader.id)) view = 'texte';
   }
-  render();
+  if (view !== 'home' || !history.state?.serie || !reprendreSerie()) render();
   loadQuestions();
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
