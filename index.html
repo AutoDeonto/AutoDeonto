@@ -230,10 +230,12 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 .az{position:sticky;z-index:4;background:var(--bg);display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:14px 0 0;padding:8px 0;border-bottom:1px solid var(--line)}
 .az button{flex:0 0 auto;min-width:28px;height:40px;padding:0 6px;border:0;border-radius:8px;background:none;color:var(--acc);font:inherit;font-weight:700;font-size:17px;cursor:pointer}
 @media (hover:hover){.az button:hover{background:light-dark(#eaeefb,#1f2740)}}
-.filtres{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-.filtres button{min-height:40px;padding:0 14px;border:1px solid light-dark(#cfd8f5,#33406b);border-radius:20px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
-.filtres button[aria-pressed="true"]{background:var(--acc-bg);border-color:var(--acc-bg);color:#fff;font-weight:600}
-#app .compte{margin:12px 0 0;font-size:14px;color:var(--soft)}
+.filtre{position:relative;margin:18px 0 0;border:1px solid light-dark(#cfd8f5,#33406b);border-radius:12px;background:light-dark(#eaeefb,#1f2740)}
+.filtre label{position:absolute;left:16px;top:0;line-height:50px;font-size:16px;color:var(--soft);pointer-events:none}
+.filtre select{display:block;width:100%;height:50px;padding:0 42px 0 78px;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;font-size:17px;font-weight:600;-webkit-appearance:none;appearance:none;cursor:pointer;text-overflow:ellipsis}
+.filtre select:focus-visible{outline:2px solid var(--acc);outline-offset:-1px}
+.filtre option{background:var(--card);color:var(--ink);font-weight:400}
+.filtre::after{content:'';position:absolute;right:20px;top:18px;width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
 .defs{margin:24px 0 0}
 .defs h2{font-size:24px;line-height:1.2;color:var(--acc);outline:0}
 .defs dl{margin:8px 0 0}
@@ -1019,8 +1021,7 @@ function vLexique() {
   <section class="intro lxi"><h1>Lexique</h1>
     <p>Les définitions viennent des textes applicables ou, à défaut, ont été formulées par AutoDéonto, sur la base des manuels de référence.</p>
   </section>
-  <div class="filtres" role="group" aria-label="Filtrer par thème">${['', ...THEMES_LEXIQUE.map(t => t[0])].map(t => `<button type="button" data-filtre="${t}" aria-pressed="${t === themeLexique}">${t || 'Tout'}</button>`).join('')}</div>
-  <p class="compte" aria-live="polite">${defs.length} définition${defs.length > 1 ? 's' : ''}</p>
+  <div class="filtre"><label for="filtre">Thème</label><select id="filtre">${['', ...THEMES_LEXIQUE.map(t => t[0])].map(t => `<option value="${t}"${t === themeLexique ? ' selected' : ''}>${t || 'Tous'} (${t ? THEMES_LEXIQUE.find(x => x[0] === t)[1].length : lexique().length})</option>`).join('')}</select></div>
   <div class="az" id="az" role="navigation" aria-label="Aller à une lettre">${[...lettres.keys()].map(l => `<button type="button" data-lettre="${l}" aria-label="Lettre ${l}">${l}</button>`).join('')}</div>
   ${[...lettres].map(([l, ds]) => `<section class="defs"><h2 id="lettre-${l}" tabindex="-1">${l}</h2><dl>${ds.map(([n, d]) => `<dt>${n}</dt><dd>${d}</dd>`).join('')}</dl></section>`).join('')}`;
 }
@@ -1293,15 +1294,19 @@ function go(v) {
   render(); scrollTo(0, 0);
 }
 let navLock = false;
+document.addEventListener('change', e => {
+  if (e.target.id !== 'filtre') return;
+  themeLexique = e.target.value;
+  const y = scrollY; render(); scrollTo(0, y); $('filtre').focus({preventScroll: true});
+});
 $('nav').addEventListener('click', e => {
   const a = e.target.closest('a'); if (!a) return;
   e.preventDefault();
   go(routeFromHashStr(a.getAttribute('href').slice(1)));
 });
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-filtre],[data-lettre],[data-act],[data-go],[data-pick],[data-theme],[data-text],[data-node]');
+  const t = e.target.closest('[data-lettre],[data-act],[data-go],[data-pick],[data-theme],[data-text],[data-node]');
   if (!t || t.disabled) return;
-  if (t.dataset.filtre !== undefined) { themeLexique = t.dataset.filtre; const y = scrollY; render(); scrollTo(0, y); document.querySelector('.filtres [aria-pressed="true"]').focus({preventScroll: true}); return; }
   if (t.dataset.lettre) { allerLettre(t.dataset.lettre); return; }
   if (t.dataset.go) { go(t.dataset.go); return; }
   if (t.dataset.pick !== undefined) {
