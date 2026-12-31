@@ -542,8 +542,8 @@ function vHome() {
   </section>
   <ul class="themes">
     ${encours ? `<li><button class="theme encours" data-act="resume"><span class="tn">Reprendre la série en cours</span><span class="tm">${esc(encours.theme ? tlabel(encours.theme) : 'Tous les thèmes')} · question ${encours.pos + 1} sur ${encours.order.length}</span></button></li>` : ''}
-    ${n > MINI ? `<li><button class="theme all mini" data-act="mini"><span class="tn">${MINI} questions au hasard</span></button></li>` : ''}
-    <li><button class="theme all" data-theme=""><span class="tn">Toutes les questions (${n})</span></button></li>
+    ${n > MINI ? `<li><button class="theme all mini" data-act="mini"><span class="tn">${MINI} questions au hasard</span><span class="tm">Sur tout le programme</span></button></li>` : ''}
+    <li><button class="theme all" data-theme=""><span class="tn">Toutes les questions (${n})</span><span class="tm">Sur tout le programme</span></button></li>
     ${SECTIONS.map(group).join('')}
     ${[...count].filter(([t]) => !known.has(t)).map(([t, c]) => card(t, c, tlabel(t))).join('')}
   </ul>`;
