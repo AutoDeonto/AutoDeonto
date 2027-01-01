@@ -266,6 +266,9 @@
  {
   "id": "lot1-16",
   "theme": 1,
+  "autres_themes": [
+   "0-5"
+  ],
   "question": "L'avocat honoraire est-il encore tenu par les obligations résultant du serment ?",
   "choix": [
    "Oui, mais pendant cinq ans",
@@ -12152,7 +12155,7 @@
  },
  {
   "id": "lot9-200",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Qui est le bâtonnier de Lyon ?",
   "choix": [
    "Alban Pousset-Bougère",
@@ -12168,7 +12171,7 @@
  },
  {
   "id": "lot9-201",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Qui est la vice-bâtonnière de Lyon ?",
   "choix": [
    "Florence Wischer",
@@ -12184,7 +12187,7 @@
  },
  {
   "id": "lot9-202",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Qui a été la première femme bâtonnier de Lyon ?",
   "choix": [
    "Marie-Josèphe Laurent",
@@ -12200,7 +12203,7 @@
  },
  {
   "id": "lot9-203",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Combien d'avocats compte le barreau de Lyon ?",
   "choix": [
    "Moins de 2 000",
@@ -12216,7 +12219,7 @@
  },
  {
   "id": "lot9-204",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Combien de barreaux compte le ressort de la cour d'appel de Lyon ?",
   "choix": [
    "3",
@@ -12232,7 +12235,7 @@
  },
  {
   "id": "lot9-205",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Quelle école forme les futurs avocats de la région lyonnaise ?",
   "choix": [
    "L'EDARA",
@@ -12248,7 +12251,7 @@
  },
  {
   "id": "lot9-206",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Qu'est-ce que le barreau de Lyon a été le premier à créer en France, en 1975 ?",
   "choix": [
    "Une CARPA",
@@ -12264,7 +12267,7 @@
  },
  {
   "id": "lot9-207",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Quel avocat lyonnais est à l'origine du CAPA, le certificat d'aptitude à la profession d'avocat ?",
   "choix": [
    "Albert Mouisset",
@@ -12280,7 +12283,7 @@
  },
  {
   "id": "lot9-208",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "La bibliothèque du palais de justice historique de Lyon porte le nom de Vettius Epagathus. Qui était-il ?",
   "choix": [
    "Le premier bâtonnier de Lyon",
@@ -12296,7 +12299,7 @@
  },
  {
   "id": "lot9-209",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "À Lyon, le vice-bâtonnier peut-il être aussi membre du conseil de l'ordre ?",
   "choix": [
    "Oui, il en est membre de droit",
@@ -12312,7 +12315,7 @@
  },
  {
   "id": "lot9-210",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Le bâtonnier de Lyon meurt en cours de mandat. Qui le remplace jusqu'aux élections ?",
   "choix": [
    "Le vice-bâtonnier",
@@ -12328,7 +12331,7 @@
  },
  {
   "id": "lot9-211",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Un avocat lyonnais veut suivre les débats du conseil de l'ordre. Est-ce possible ?",
   "choix": [
    "Non, ils sont toujours confidentiels",
@@ -12344,7 +12347,7 @@
  },
  {
   "id": "lot9-212",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Un avocat suit la retransmission d'une séance du conseil de l'ordre de Lyon. Peut-il l'enregistrer ?",
   "choix": [
    "Oui, pour son usage personnel",
@@ -12360,7 +12363,7 @@
  },
  {
   "id": "lot9-213",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Une avocate de 45 ans est inscrite au barreau de Lyon depuis deux ans. Fait-elle partie du « jeune barreau » ?",
   "choix": [
    "Oui, seule l'inscription compte",
@@ -12376,7 +12379,7 @@
  },
  {
   "id": "lot9-214",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Les représentants du jeune barreau assistent au conseil de l'ordre de Lyon. Peuvent-ils voter ?",
   "choix": [
    "Oui, comme les autres membres",
@@ -12392,7 +12395,7 @@
  },
  {
   "id": "lot9-215",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Quand a lieu la rentrée du barreau de Lyon ?",
   "choix": [
    "Chaque année en septembre",
@@ -12408,7 +12411,7 @@
  },
  {
   "id": "lot9-216",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Un membre du conseil de l'ordre de Lyon est sollicité pour un procès contre l'ordre. Peut-il confier le dossier à son associé ?",
   "choix": [
    "Oui, l'associé n'est pas membre du conseil",
@@ -12424,7 +12427,7 @@
  },
  {
   "id": "lot9-217",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Une avocate exerce seule à Lyon, sans collaborateur. Peut-elle écrire « cabinet d'avocats » sur sa plaque ?",
   "choix": [
    "Non, il faut être au moins deux avocats",
@@ -12440,7 +12443,7 @@
  },
  {
   "id": "lot9-218",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Un avocat lyonnais paie sa cotisation à l'ordre en une fois. Quelle est la date limite ?",
   "choix": [
    "Le 31 janvier",
@@ -12456,7 +12459,7 @@
  },
  {
   "id": "lot9-219",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Le bâtonnier de Lyon retire un avocat des permanences pénales. Est-ce une sanction disciplinaire ?",
   "choix": [
    "Oui, et il peut faire appel",
@@ -12472,7 +12475,7 @@
  },
  {
   "id": "lot9-220",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Un avocat lyonnais vend une partie de son cabinet. Quand doit-il soumettre la convention au bâtonnier ?",
   "choix": [
    "Dans le mois qui suit la vente",
@@ -12488,7 +12491,7 @@
  },
  {
   "id": "lot9-221",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Une ancienne juriste d'entreprise devient avocate à Lyon par l'article 98. A-t-elle un avocat référent ?",
   "choix": [
    "Non, elle est dispensée de formation",
@@ -12504,7 +12507,7 @@
  },
  {
   "id": "lot9-222",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Une avocate enceinte de deux mois demande à passer en priorité à l'audience. Est-ce prévu à Lyon ?",
   "choix": [
    "Non, il faut être enceinte de six mois",
@@ -12520,7 +12523,7 @@
  },
  {
   "id": "lot9-223",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Un avocat de Marseille plaide à Lyon. Dans quel ordre passe-t-il à l'audience ?",
   "choix": [
    "Les confrères lyonnais le laissent passer",
@@ -12536,7 +12539,7 @@
  },
  {
   "id": "lot9-224",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Que prévoit le règlement de Lyon sur les signes portés avec la robe ?",
   "choix": [
    "Seules les décorations sont permises",
@@ -12552,7 +12555,7 @@
  },
  {
   "id": "lot9-225",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Un avocat lyonnais veut assigner un notaire. Que doit-il faire avant ?",
   "choix": [
    "Obtenir l'autorisation du bâtonnier",
@@ -12568,7 +12571,7 @@
  },
  {
   "id": "lot9-226",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Pendant les vacances judiciaires, un avocat lyonnais veut signifier un acte qui fait courir un délai. Que prévoit l'usage ?",
   "choix": [
    "Il doit l'éviter si possible",
@@ -12584,7 +12587,7 @@
  },
  {
   "id": "lot9-227",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Au cours d'un procès, un avocat lyonnais reproche un manque de courtoisie à son confrère de Paris. À qui en parler ?",
   "choix": [
    "Au juge saisi du dossier",
@@ -12600,7 +12603,7 @@
  },
  {
   "id": "lot9-228",
-  "theme": "0-5",
+  "theme": "0-6",
   "question": "Un avocat lyonnais plaide un dossier comme correspondant d'un confrère. Peut-il écrire directement au client ?",
   "choix": [
    "Oui, c'est aussi son client",
@@ -13134,7 +13137,10 @@
  },
  {
   "id": "lot9-257",
-  "theme": "0-1",
+  "theme": "0-5",
+  "autres_themes": [
+   "0-1"
+  ],
   "question": "Depuis quand le titre d'avocat honoraire existe-t-il en France ?",
   "choix": [
    "Depuis le décret du 9 juin 1972",
@@ -13150,7 +13156,7 @@
  },
  {
   "id": "lot9-258",
-  "theme": "0-3",
+  "theme": "0-5",
   "question": "Un avocat démissionne et demande le titre d'avocat honoraire. Combien d'années doit-il avoir exercé ?",
   "choix": [
    "10 ans au moins",
@@ -13166,7 +13172,7 @@
  },
  {
   "id": "lot9-259",
-  "theme": "0-3",
+  "theme": "0-5",
   "question": "Un avocat honoraire se présente encore comme avocat pour rendre visite à un ancien client détenu. Qui peut lui retirer son titre ?",
   "choix": [
    "Le bâtonnier, après avoir consulté le conseil de l'ordre",
@@ -13182,7 +13188,7 @@
  },
  {
   "id": "lot9-260",
-  "theme": "0-3",
+  "theme": "0-5",
   "question": "Un avocat démissionne et devient juriste salarié de son ancien cabinet. L'ordre peut-il lui refuser l'honorariat pour ce seul motif ?",
   "choix": [
    "Oui, car un avocat honoraire ne peut pas être salarié",
@@ -13198,7 +13204,7 @@
  },
  {
   "id": "lot9-261",
-  "theme": "0-3",
+  "theme": "0-5",
   "question": "Un ancien avocat demande l'honorariat. Le conseil de l'ordre le convoque sans l'informer des faits qui lui sont reprochés, l'entend, puis refuse sa demande. Ce refus est-il régulier ?",
   "choix": [
    "Oui, car il a pu s'expliquer devant l'ordre",
@@ -13214,7 +13220,7 @@
  },
  {
   "id": "lot9-263",
-  "theme": "0-3",
+  "theme": "0-5",
   "question": "Un ancien client demande une consultation à un avocat honoraire. Peut-il la donner ?",
   "choix": [
    "Oui, car il connaît déjà ce client",
@@ -13230,7 +13236,7 @@
  },
  {
   "id": "lot9-264",
-  "theme": "0-3",
+  "theme": "0-5",
   "question": "Le conseil de l'ordre refuse l'honorariat à un ancien avocat. Peut-il contester ce refus ?",
   "choix": [
    "Oui, devant la cour d'appel",
@@ -13246,7 +13252,7 @@
  },
  {
   "id": "lot9-265",
-  "theme": "0-3",
+  "theme": "0-5",
   "question": "Un ancien avocat conteste le refus de l'honorariat devant la cour d'appel. Que doit faire la cour avant de juger ?",
   "choix": [
    "Demander l'avis du Conseil national des barreaux",
@@ -13262,7 +13268,7 @@
  },
  {
   "id": "lot9-266",
-  "theme": "0-3",
+  "theme": "0-5",
   "question": "Un avocat honoraire veut plaider une dernière affaire. Le bâtonnier peut-il l'y autoriser ?",
   "choix": [
    "Oui, à titre exceptionnel et par écrit",
@@ -13278,7 +13284,7 @@
  },
  {
   "id": "lot9-267",
-  "theme": "0-3",
+  "theme": "0-5",
   "question": "Un avocat honoraire conseille régulièrement un ancien client. Le bâtonnier peut-il lui donner une autorisation générale ?",
   "choix": [
    "Non, il l'autorise au cas par cas",
@@ -13294,7 +13300,7 @@
  },
  {
   "id": "lot9-269",
-  "theme": "0-3",
+  "theme": "0-5",
   "question": "Un avocat honoraire a commis des fautes quand il exerçait. L'ordre les connaissait déjà en lui accordant le titre. Ces fautes peuvent-elles justifier un retrait ?",
   "choix": [
    "Oui, si elles sont assez graves",
@@ -13310,7 +13316,7 @@
  },
  {
   "id": "lot9-270",
-  "theme": "0-3",
+  "theme": "0-5",
   "question": "Un avocat honoraire suit le dossier d'un client. Il écrit au notaire sur un papier à lettres d'avocat en exercice. Peut-il invoquer une simple négligence ?",
   "choix": [
    "Non, car il a agi en avocat en exercice",
