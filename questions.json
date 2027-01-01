@@ -13329,5 +13329,336 @@
   "source_type": "Autre",
   "source_ref": "Conseil de discipline de Paris, 14 décembre 2004, n° 23.7659, confirmé par CA Paris, 26 mai 2005, n° 05/02664 (code de déontologie annoté du barreau de Paris, art. 13, note 11)",
   "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=3012#ancre3012"
+ },
+ {
+  "id": "lot9-271",
+  "theme": 21,
+  "autres_themes": [
+   9
+  ],
+  "question": "Un avocat ne paie plus ses cotisations de retraite. La Caisse nationale des barreaux français (CNBF) peut-elle demander son omission ?",
+  "choix": [
+   "Oui, car c'est elle qui n'est pas payée",
+   "Oui, avec l'accord du bâtonnier",
+   "Non, mais l'ordre peut agir d'office",
+   "Non, ce n'est pas un cas d'omission"
+  ],
+  "bonne_reponse": "C",
+  "explication": "La procédure d'omission peut commencer de trois façons : le conseil de l'ordre agit d'office, le procureur général la demande, ou l'avocat la demande lui-même. La lettre de la CNBF sert seulement à alerter l'ordre.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 10 décembre 2002, n° 00-21.316 ; décret du 27 novembre 1991, art. 106",
+  "source_lien": "https://www.courdecassation.fr/decision/60794d029ba5988459c47c83"
+ },
+ {
+  "id": "lot9-272",
+  "theme": 21,
+  "question": "Un avocat risque l'omission du tableau pour cotisations impayées. Peut-il demander au juge des délais de paiement pour l'éviter ?",
+  "choix": [
+   "Oui, comme n'importe quel débiteur qui ne peut pas payer",
+   "Oui, mais le juge ne peut pas lui accorder plus de deux ans",
+   "Non, mais il peut invoquer un motif valable devant le conseil de l'ordre",
+   "Non, car l'omission du tableau est une sanction à caractère pénal"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Avant de décider, le conseil de l'ordre convoque l'avocat et l'entend. L'avocat peut alors expliquer pourquoi il n'a pas payé. Si le conseil de l'ordre estime que ce motif est valable, l'avocat n'est pas omis. Comme le décret de 1991 prévoit déjà cette possibilité, les délais de paiement du code civil ne s'appliquent pas.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 18 octobre 2000, n° 98-15.528 ; décret du 27 novembre 1991, art. 105 et 106",
+  "source_lien": "https://www.courdecassation.fr/decision/60794ce49ba5988459c476d7"
+ },
+ {
+  "id": "lot9-273",
+  "theme": 21,
+  "autres_themes": [
+   22
+  ],
+  "question": "Un avocat est omis pour cotisations impayées, puis placé en redressement judiciaire. L'ordre peut-il refuser sa réinscription tant qu'il n'a pas payé ?",
+  "choix": [
+   "Oui, car la cause de l'omission existe toujours",
+   "Oui, sauf si la CNBF accepte d'attendre",
+   "Non, car la loi lui interdit de payer cette dette",
+   "Non, car le redressement efface ses dettes"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Dès l'ouverture de la procédure, l'avocat ne peut plus payer les dettes nées avant. L'ordre ne peut donc pas lui reprocher de ne pas régler ces cotisations.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 26 octobre 2022, n° 21-10.938",
+  "source_lien": "https://www.courdecassation.fr/decision/6358cfe699f67905a719f943"
+ },
+ {
+  "id": "lot9-274",
+  "theme": 21,
+  "autres_themes": [
+   9
+  ],
+  "question": "Un avocat omis demande sa réinscription. L'ordre ne répond pas pendant trois mois. Que vaut ce silence ?",
+  "choix": [
+   "Une acceptation",
+   "Un refus",
+   "Une réinscription provisoire",
+   "Rien, il faut refaire la demande"
+  ],
+  "bonne_reponse": "B",
+  "explication": "En principe, le silence de l'administration vaut acceptation. La réinscription fait partie des exceptions. À la fin des trois mois, l'avocat peut saisir la cour d'appel. Il a un mois pour le faire.",
+  "source_type": "Autre",
+  "source_ref": "Décret n° 2015-1458 du 10 novembre 2015, annexe ; décret du 27 novembre 1991, art. 16, 102 et 108",
+  "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000045387713"
+ },
+ {
+  "id": "lot9-275",
+  "theme": 21,
+  "question": "Un avocat omis pour maladie demande sa réinscription. Il suit encore un traitement. Peut-il être réinscrit ?",
+  "choix": [
+   "Oui, s'il justifie que la maladie ne l'empêche plus d'exercer",
+   "Oui, car l'ordre ne peut pas refuser une réinscription",
+   "Non, il doit attendre la fin complète de son traitement",
+   "Non, car une omission pour maladie est définitive"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Dans l'affaire jugée, l'avocat avait été omis à cause d'un état dépressif. Il avait aussi détourné des fonds déposés sur son compte CARPA, mais il a été déclaré pénalement irresponsable au moment des faits. Par la suite, il a suivi un traitement efficace, n'a pas rechuté pendant dix ans et a travaillé normalement. La cour d'appel a donc ordonné sa réinscription, et la Cour de cassation a validé cette décision. L'avocat doit aussi respecter les principes de probité et de moralité de la profession.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 2 décembre 2003, n° 01-03.297",
+  "source_lien": "https://www.courdecassation.fr/decision/6137243ecd58014677413e20"
+ },
+ {
+  "id": "lot9-276",
+  "theme": 21,
+  "question": "Un avocat est trop malade pour exercer. Peut-il rester au tableau en raison de son ancienneté et du préjudice moral que lui causerait l'omission ?",
+  "choix": [
+   "Oui, car l'omission nuirait à sa réputation",
+   "Oui, après trente ans d'exercice",
+   "Non, seule compte sa capacité réelle à exercer",
+   "Non, toute maladie grave impose l'omission"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Le conseil de l'ordre, puis le juge en cas de recours, vérifie seulement si la maladie empêche l'avocat d'exercer réellement. L'omission n'est pas une sanction disciplinaire : en cas de maladie, elle constate seulement que l'avocat ne peut pas exercer. Elle n'a donc rien d'infamant. Ce cas d'omission figure aujourd'hui à l'article 105 du décret de 1991.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 7 février 1990, n° 88-10.249 ; Cass. 1re civ., 10 décembre 2002, n° 00-21.316",
+  "source_lien": "https://www.courdecassation.fr/decision/60794c369ba5988459c44f5a"
+ },
+ {
+  "id": "lot9-277",
+  "theme": 21,
+  "question": "Un avocat décède. Le bâtonnier peut-il désigner un avocat honoraire comme administrateur provisoire de son cabinet ?",
+  "choix": [
+   "Oui, si l'avocat honoraire accepte",
+   "Oui, si la famille du défunt est d'accord",
+   "Non, car c'est au tribunal de choisir",
+   "Non, car il n'exerce plus la profession"
+  ],
+  "bonne_reponse": "D",
+  "explication": "L'administrateur remplace l'avocat dans ses fonctions. Or l'avocat honoraire ne peut faire aucun acte de la profession, sauf une consultation ou la rédaction d'un acte, sur autorisation du bâtonnier.",
+  "source_type": "Code de déontologie (décret 2023)",
+  "source_ref": "Art. 42 et 49",
+  "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000047776438"
+ },
+ {
+  "id": "lot9-278",
+  "theme": 21,
+  "autres_themes": [
+   2
+  ],
+  "question": "Un avocat décède. Ses enfants, qui héritent de lui, veulent récupérer tout le contenu de son cabinet, archives comprises. Est-ce possible ?",
+  "choix": [
+   "Non, à cause du secret professionnel",
+   "Oui, à condition d'avoir accepté la succession",
+   "Oui, car le cabinet fait partie de l'héritage",
+   "Non, sauf si le bâtonnier les y autorise"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Les enfants héritent des biens de l'avocat, mais pas du droit de lire les dossiers de ses clients. Le secret professionnel est absolu et illimité dans le temps. Les dossiers sont confiés à l'administrateur désigné par le bâtonnier.",
+  "source_type": "Code de déontologie (décret 2023)",
+  "source_ref": "Art. 4 et 49",
+  "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000051064281"
+ },
+ {
+  "id": "lot9-279",
+  "theme": 21,
+  "autres_themes": [
+   19
+  ],
+  "question": "Un avocat est interdit d'exercer pendant trois ans. Le conseil de l'ordre peut-il l'omettre du tableau pour cette raison ?",
+  "choix": [
+   "Oui, car il ne peut plus exercer",
+   "Oui, avec l'accord du procureur général",
+   "Non, car il a toujours la qualité d'avocat",
+   "Non, car il doit d'abord être radié"
+  ],
+  "bonne_reponse": "C",
+  "explication": "L'interdiction temporaire ne fait pas partie des cas d'omission. L'avocat reste inscrit, et son cabinet continue de fonctionner sous la direction d'un administrateur provisoire.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 15 juin 1999, n° 96-19.641 ; décret du 27 novembre 1991, art. 105",
+  "source_lien": "https://www.courdecassation.fr/decision/60794cd89ba5988459c47489"
+ },
+ {
+  "id": "lot9-280",
+  "theme": 21,
+  "question": "Un avocat qui exerce seul est hospitalisé pendant deux mois et ne peut plus travailler. Qui choisit son suppléant en premier lieu ?",
+  "choix": [
+   "Le bâtonnier, sans le consulter",
+   "L'avocat, dans son propre barreau",
+   "L'avocat, dans le barreau de son choix",
+   "Le conseil de l'ordre, par un vote"
+  ],
+  "bonne_reponse": "B",
+  "explication": "L'avocat informe aussitôt le bâtonnier de son choix. S'il ne peut pas choisir ou ne le fait pas, le bâtonnier désigne lui-même le suppléant.",
+  "source_type": "Code de déontologie (décret 2023)",
+  "source_ref": "Art. 46 et 47",
+  "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000047776432"
+ },
+ {
+  "id": "lot9-281",
+  "theme": 21,
+  "question": "Combien de temps une suppléance peut-elle durer au maximum, renouvellement compris ?",
+  "choix": [
+   "Six mois",
+   "Un an",
+   "Deux ans",
+   "Trois ans"
+  ],
+  "bonne_reponse": "C",
+  "explication": "La suppléance dure un an au maximum. Le bâtonnier peut la renouveler une fois, pour un an au maximum. À la fin de ces deux ans, il désigne un administrateur provisoire.",
+  "source_type": "Code de déontologie (décret 2023)",
+  "source_ref": "Art. 47 et 49",
+  "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000047776434"
+ },
+ {
+  "id": "lot9-282",
+  "theme": 21,
+  "autres_themes": [
+   25
+  ],
+  "question": "Les deux associés d'une société civile professionnelle (SCP) démissionnent du barreau. Le bâtonnier peut-il désigner un administrateur provisoire ?",
+  "choix": [
+   "Oui, car plus personne ne gère le cabinet",
+   "Oui, si les deux associés sont d'accord",
+   "Non, car la société doit être liquidée",
+   "Non, car il faut recourir à la suppléance"
+  ],
+  "bonne_reponse": "D",
+  "explication": "L'administration provisoire est réservée au décès, à la suspension provisoire, à l'interdiction temporaire, à la radiation et à la fin des deux ans de suppléance. La démission n'en fait pas partie.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 16 novembre 2016, n° 15-26.852",
+  "source_lien": "https://www.courdecassation.fr/decision/5fd918b31a983db46467ae15"
+ },
+ {
+  "id": "lot9-283",
+  "theme": 21,
+  "question": "Un avocat malade est remplacé par un suppléant. Dans un de ses dossiers en cours, la représentation par avocat est obligatoire. L'instance est-elle interrompue ?",
+  "choix": [
+   "Oui, jusqu'au retour de l'avocat",
+   "Oui, si le client le demande au juge",
+   "Non, sauf si le juge en décide autrement",
+   "Non, car l'avocat n'a pas cessé ses fonctions"
+  ],
+  "bonne_reponse": "D",
+  "explication": "L'article 369 du code de procédure civile prévoit que l'instance est interrompue quand l'avocat cesse ses fonctions. Or l'avocat suppléé reste en fonctions : il est seulement remplacé pour un temps. Dans l'affaire jugée, les clients n'avaient pas déposé de conclusions et ont perdu leur appel.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 2e civ., 21 février 1990, n° 89-10.840 ; code de procédure civile, art. 369",
+  "source_lien": "https://www.courdecassation.fr/decision/60794c419ba5988459c45083"
+ },
+ {
+  "id": "lot9-284",
+  "theme": 21,
+  "autres_themes": [
+   9
+  ],
+  "question": "Un avocat suppléant demande au bâtonnier de mettre fin à sa mission. Le bâtonnier refuse. Le suppléant peut-il contester ce refus ?",
+  "choix": [
+   "Oui, devant la cour d'appel, selon la procédure gracieuse",
+   "Oui, devant le conseil de l'ordre, dans un délai d'un mois",
+   "Non, car il a accepté la mission pour toute sa durée",
+   "Non, car seul l'avocat remplacé peut le contester"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Le code de déontologie ne prévoit pas de recours contre les décisions du bâtonnier sur la suppléance, mais la Cour de cassation l'admet. Comme il n'y a pas d'adversaire, le recours suit les règles de la procédure gracieuse.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 3 mai 2018, n° 17-16.454",
+  "source_lien": "https://www.courdecassation.fr/decision/5fca92169f7b5f85f85e5135"
+ },
+ {
+  "id": "lot9-285",
+  "theme": 21,
+  "question": "Un avocat est sanctionné d'une interdiction temporaire d'exercer. Un administrateur provisoire gère son cabinet. Peut-il accepter un nouveau dossier pour ce cabinet ?",
+  "choix": [
+   "Oui, car le cabinet continue de fonctionner",
+   "Oui, mais seulement avec l'accord du bâtonnier",
+   "Non, il termine seulement les dossiers en cours",
+   "Non, il doit envoyer le client à un confrère"
+  ],
+  "bonne_reponse": "A",
+  "explication": "L'administrateur s'occupe des dossiers anciens comme des affaires nouvelles. L'avocat interdit d'exercer n'y participe pas.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 15 juin 1999, n° 96-19.641",
+  "source_lien": "https://www.courdecassation.fr/decision/60794cd89ba5988459c47489"
+ },
+ {
+  "id": "lot9-286",
+  "theme": 21,
+  "autres_themes": [
+   19
+  ],
+  "question": "Un avocat est sanctionné d'une interdiction temporaire d'exercer. Le bâtonnier n'a pas encore désigné d'administrateur provisoire. L'avocat peut-il plaider une affaire urgente ?",
+  "choix": [
+   "Oui, pour protéger les intérêts de son client",
+   "Oui, avec l'autorisation du bâtonnier",
+   "Non, car l'interdiction s'applique déjà",
+   "Non, sauf si son client le lui demande"
+  ],
+  "bonne_reponse": "C",
+  "explication": "L'interdiction ne dépend pas de la désignation de l'administrateur. Dans l'affaire jugée, l'avocat avait continué à plaider en attendant cette désignation. Il a été radié pour plusieurs fautes, dont celle-ci.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 9 avril 2026, n° 25-11.099",
+  "source_lien": "https://www.courdecassation.fr/decision/69d743f7cdc6046d479c791b"
+ },
+ {
+  "id": "lot9-287",
+  "theme": 21,
+  "question": "Un avocat interdit d'exercer refuse de remettre le courrier du cabinet à l'administrateur provisoire. L'administrateur peut-il le faire réexpédier par La Poste ?",
+  "choix": [
+   "Non, à cause du secret des correspondances",
+   "Oui, car ce courrier relève de la gestion du cabinet",
+   "Non, sauf si le juge l'y autorise",
+   "Oui, mais il doit le remettre fermé à l'avocat"
+  ],
+  "bonne_reponse": "B",
+  "explication": "L'administrateur peut trier et traiter le courrier adressé au cabinet. L'avocat interdit d'exercer, lui, doit s'abstenir de tout acte professionnel.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 7 novembre 2006, n° 05-19.367",
+  "source_lien": "https://www.courdecassation.fr/decision/60794dfc9ba5988459c48d18"
+ },
+ {
+  "id": "lot9-288",
+  "theme": 21,
+  "question": "Un avocat est sanctionné d'une interdiction temporaire d'exercer. Un administrateur provisoire gère son cabinet. L'URSSAF peut-elle reprocher à l'avocat interdit l'absence de déclaration des salaires pendant l'administration provisoire ?",
+  "choix": [
+   "Oui, car il reste l'employeur des salariés",
+   "Oui, car ce n'est pas un acte d'avocat",
+   "Non, car il ne gère plus son cabinet",
+   "Non, car ses contrats sont suspendus"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Dans l'affaire jugée, la cour d'appel estimait que l'avocat restait responsable de cette déclaration en tant qu'employeur. La Cour de cassation a cassé cet arrêt, car il ne gérait plus son cabinet.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 2e civ., 21 juin 2005, n° 04-30.150",
+  "source_lien": "https://www.courdecassation.fr/decision/61372460cd58014677414ffd"
+ },
+ {
+  "id": "lot9-289",
+  "theme": 21,
+  "autres_themes": [
+   19
+  ],
+  "question": "Un avocat est interdit d'exercer pendant six mois. Un administrateur provisoire est désigné trois semaines après le début de l'interdiction. Quand la mission de l'administrateur se termine-t-elle ?",
+  "choix": [
+   "Six mois après sa désignation",
+   "À la fin de l'interdiction",
+   "Quand le bâtonnier y met fin",
+   "Quand les dossiers sont terminés"
+  ],
+  "bonne_reponse": "B",
+  "explication": "La mission se termine automatiquement avec l'interdiction. Dans l'affaire jugée, l'interdiction prenait fin le 9 décembre, mais le bâtonnier avait désigné l'administrateur jusqu'au 1er janvier. Après le 9 décembre, la décision du bâtonnier était sans effet.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 9 avril 2014, n° 13-14.939 ; code de déontologie, art. 49",
+  "source_lien": "https://www.courdecassation.fr/decision/613728e0cd58014677433338"
  }
 ]
