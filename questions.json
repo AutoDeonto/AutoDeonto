@@ -12851,5 +12851,285 @@
   "source_type": "Autre",
   "source_ref": "Décret n° 2020-1717 du 28 décembre 2020, art. 83",
   "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000042873420"
+ },
+ {
+  "id": "lot9-242",
+  "theme": 22,
+  "question": "Un avocat est en cessation des paiements. Quel tribunal peut ouvrir sa liquidation judiciaire ?",
+  "choix": [
+   "Le tribunal des activités économiques",
+   "Le tribunal de commerce",
+   "Le tribunal judiciaire",
+   "La cour d'appel"
+  ],
+  "bonne_reponse": "C",
+  "explication": "En matière de procédures collectives, la loi exclut les avocats et quelques autres professions de la compétence du tribunal des activités économiques, au profit du tribunal judiciaire. Le tribunal de commerce, lui, est réservé aux commerçants et aux artisans.",
+  "source_type": "Autre",
+  "source_ref": "Code de commerce, art. L. 621-2 ; loi n° 2023-1059 du 20 novembre 2023, art. 26, II",
+  "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000048431961"
+ },
+ {
+  "id": "lot9-243",
+  "theme": 22,
+  "question": "Un avocat est en cessation des paiements et n'a pas demandé de conciliation. Dans quel délai doit-il demander l'ouverture d'une procédure collective ?",
+  "choix": [
+   "Dans les 15 jours qui suivent la cessation des paiements",
+   "Dans les 45 jours qui suivent la cessation des paiements",
+   "Dans les 3 mois qui suivent la cessation des paiements",
+   "Aucun délai ne lui est imposé"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Ce délai vaut pour le redressement comme pour la liquidation judiciaire. Il ne s'impose pas si l'avocat a demandé une conciliation dans ces 45 jours.",
+  "source_type": "Autre",
+  "source_ref": "Code de commerce, art. L. 631-4 et L. 640-4",
+  "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000028724166"
+ },
+ {
+  "id": "lot9-244",
+  "theme": 22,
+  "autres_themes": [
+   9
+  ],
+  "question": "L'ordre, qui n'est pas créancier, apprend qu'un avocat ne peut plus payer ses dettes. Peut-il demander lui-même sa liquidation judiciaire au tribunal ?",
+  "choix": [
+   "Oui, c'est le rôle du bâtonnier",
+   "Oui, après une mise en demeure",
+   "Non, sauf accord de l'avocat",
+   "Non, il n'a pas ce pouvoir"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Le tribunal peut être saisi par l'avocat lui-même, par un créancier ou par le ministère public.",
+  "source_type": "Autre",
+  "source_ref": "Code de commerce, art. L. 640-4 et L. 640-5",
+  "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039280307"
+ },
+ {
+  "id": "lot9-245",
+  "theme": 22,
+  "autres_themes": [
+   9
+  ],
+  "question": "Un créancier demande la liquidation judiciaire d'un avocat. Que doit faire le tribunal avant de statuer ?",
+  "choix": [
+   "Obtenir l'accord de l'ordre",
+   "Entendre l'ordre, ou au moins le convoquer",
+   "Attendre la décision du conseil de discipline",
+   "Demander l'avis du Conseil national des barreaux"
+  ],
+  "bonne_reponse": "B",
+  "explication": "L'ordre peut présenter ses observations, mais c'est le tribunal qui décide.",
+  "source_type": "Autre",
+  "source_ref": "Code de commerce, art. L. 621-1",
+  "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044052565"
+ },
+ {
+  "id": "lot9-246",
+  "theme": 22,
+  "autres_themes": [
+   23,
+   25
+  ],
+  "question": "Un avocat exerce depuis peu à titre individuel. Il ne peut pas payer des dettes qui sont nées avant la création de cette activité. Peut-il être mis en liquidation judiciaire ?",
+  "choix": [
+   "Oui, car les dettes n'ont pas à venir de l'activité individuelle",
+   "Oui, si tous ses créanciers l'acceptent",
+   "Non, les dettes doivent venir de l'activité individuelle",
+   "Non, il doit exercer ainsi depuis un an"
+  ],
+  "bonne_reponse": "A",
+  "explication": "L'avocat qui exerce à titre individuel a une activité indépendante : il peut donc faire l'objet d'une procédure collective, comme la liquidation judiciaire. Des dettes plus anciennes peuvent la justifier s'il peut encore être poursuivi pour ces dettes au jour de l'ouverture.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Code de commerce, art. L. 640-2 ; Cass. com., 10 septembre 2025, n° 24-15.275",
+  "source_lien": "https://www.courdecassation.fr/decision/68c13305021d8d629a16120a"
+ },
+ {
+  "id": "lot9-247",
+  "theme": 22,
+  "autres_themes": [
+   9
+  ],
+  "question": "Pendant la liquidation judiciaire d'un avocat, quel rôle la loi donne-t-elle à l'ordre ?",
+  "choix": [
+   "Liquidateur",
+   "Contrôleur, seulement s'il est créancier",
+   "Contrôleur d'office",
+   "Aucun rôle après l'ouverture"
+  ],
+  "bonne_reponse": "C",
+  "explication": "En principe, les contrôleurs sont choisis parmi les créanciers qui le demandent. Pour un avocat en liquidation, l'ordre est automatiquement contrôleur. À ce titre, son représentant assiste le liquidateur dans ses fonctions et le juge-commissaire dans la surveillance de la procédure.",
+  "source_type": "Autre",
+  "source_ref": "Code de commerce, art. L. 621-10 et L. 621-11",
+  "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000028723930"
+ },
+ {
+  "id": "lot9-248",
+  "theme": 22,
+  "autres_themes": [
+   9,
+   21
+  ],
+  "question": "Pendant la liquidation judiciaire d'un avocat individuel, qui accomplit les actes de la profession à sa place ?",
+  "choix": [
+   "Le bâtonnier ou son délégué",
+   "Le liquidateur, avec l'accord de l'ordre",
+   "Le juge-commissaire ou son greffier",
+   "Un confrère choisi par les clients de l'avocat en liquidation"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Le liquidateur gère les biens, mais il ne peut pas exercer la profession d'avocat. Le tribunal désigne donc le bâtonnier, qui peut déléguer cette mission à un confrère.",
+  "source_type": "Autre",
+  "source_ref": "Code de commerce, art. R. 641-36 ; Cass. com., 4 juillet 2018, n° 15-18.134",
+  "source_lien": "https://www.courdecassation.fr/decision/5fca89d3a676257b8315e33f"
+ },
+ {
+  "id": "lot9-249",
+  "theme": 22,
+  "autres_themes": [
+   28,
+   2
+  ],
+  "question": "Un client conteste les honoraires d'un avocat en liquidation judiciaire. Le liquidateur peut-il demander lui-même au bâtonnier de les fixer ?",
+  "choix": [
+   "Oui, car il exerce tous les droits de l'avocat",
+   "Oui, si le juge-commissaire l'y autorise",
+   "Non, c'est à l'avocat en liquidation de le demander",
+   "Non, c'est un acte de la profession d'avocat"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Cette demande suppose d'examiner des pièces couvertes par le secret professionnel. Elle revient donc au délégué du bâtonnier, pas au liquidateur.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. com., 4 juillet 2018, n° 15-18.134",
+  "source_lien": "https://www.courdecassation.fr/decision/5fca89d3a676257b8315e33f"
+ },
+ {
+  "id": "lot9-250",
+  "theme": 22,
+  "autres_themes": [
+   21
+  ],
+  "question": "Le conseil de l'ordre omet un avocat du tableau, au seul motif qu'il est en liquidation judiciaire. Est-ce possible ?",
+  "choix": [
+   "Oui, car il ne peut plus exercer seul",
+   "Non, ce n'est pas un cas d'omission",
+   "Oui, mais seulement jusqu'à la clôture",
+   "Non, sauf si un créancier le demande"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Les cas d'omission sont fixés par les articles 104 et 105 du décret de 1991, et la liquidation judiciaire n'en fait pas partie.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. com., 5 avril 2011, n° 10-30.232",
+  "source_lien": "https://www.courdecassation.fr/decision/6079da4f9ba5988459c5be15"
+ },
+ {
+  "id": "lot9-251",
+  "theme": 22,
+  "autres_themes": [
+   23,
+   25
+  ],
+  "question": "Une société d'avocats est mise en liquidation judiciaire, mais pas ses associés. L'un d'eux peut-il s'installer à titre individuel ?",
+  "choix": [
+   "Oui, car il n'est pas lui-même en liquidation",
+   "Oui, mais seulement après la clôture",
+   "Non, il doit rejoindre une autre société",
+   "Non, sauf autorisation du tribunal"
+  ],
+  "bonne_reponse": "A",
+  "explication": "L'interdiction d'exercer à titre individuel ne vise que la personne physique elle-même en liquidation judiciaire.",
+  "source_type": "Autre",
+  "source_ref": "Code de commerce, art. L. 641-9, III",
+  "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045178146"
+ },
+ {
+  "id": "lot9-252",
+  "theme": 22,
+  "autres_themes": [
+   2
+  ],
+  "question": "Un avocat est en liquidation judiciaire. Qui doit être présent lors de l'inventaire de ses biens ?",
+  "choix": [
+   "Un magistrat du parquet",
+   "Un représentant des clients",
+   "Un représentant de l'ordre",
+   "Un officier de police judiciaire"
+  ],
+  "bonne_reponse": "C",
+  "explication": "L'inventaire ne doit en aucun cas porter atteinte au secret professionnel.",
+  "source_type": "Autre",
+  "source_ref": "Code de commerce, art. L. 622-6",
+  "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045178124"
+ },
+ {
+  "id": "lot9-253",
+  "theme": 22,
+  "autres_themes": [
+   2
+  ],
+  "question": "Un avocat est en liquidation judiciaire. Le juge-commissaire peut-il ordonner que son courrier soit adressé au liquidateur ?",
+  "choix": [
+   "Oui, comme pour tout débiteur",
+   "Oui, sauf les lettres de ses clients",
+   "Non, sauf accord du bâtonnier",
+   "Non, à cause du secret professionnel"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Le juge-commissaire peut l'ordonner pour les autres débiteurs, mais pas pour ceux qui sont soumis au secret professionnel. La règle est la même pour les courriels.",
+  "source_type": "Autre",
+  "source_ref": "Code de commerce, art. L. 641-15",
+  "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045178144"
+ },
+ {
+  "id": "lot9-254",
+  "theme": 22,
+  "autres_themes": [
+   2
+  ],
+  "question": "Un avocat est en liquidation judiciaire. Qui décide du sort de ses archives ?",
+  "choix": [
+   "Le liquidateur, en accord avec l'ordre",
+   "Le liquidateur seul, comme d'habitude",
+   "Le juge-commissaire, après avis des clients",
+   "L'avocat seul, car il reste tenu au secret"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Cet accord est exigé parce que les archives sont couvertes par le secret professionnel.",
+  "source_type": "Autre",
+  "source_ref": "Code de commerce, art. L. 642-23",
+  "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006238837"
+ },
+ {
+  "id": "lot9-255",
+  "theme": 22,
+  "autres_themes": [
+   19
+  ],
+  "question": "Un avocat en redressement judiciaire est poursuivi pour des dettes accumulées avant l'ouverture de la procédure. Il répond que la loi lui interdit de les payer. Peut-il faire l'objet d'une sanction disciplinaire ?",
+  "choix": [
+   "Non, la procédure suspend les poursuites disciplinaires",
+   "Oui, accumuler ces dettes peut être une faute en soi",
+   "Non, seul le tribunal peut le sanctionner",
+   "Oui, car toute procédure collective est une faute"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Le fait d'être soumis à une procédure collective n'est pas une faute en soi. Cette procédure interdit effectivement de payer les dettes antérieures. Mais le fait de ne pas les avoir payées avant son ouverture peut constituer un manquement disciplinaire.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 10 décembre 2014, n° 13-25.808",
+  "source_lien": "https://www.courdecassation.fr/decision/61372915cd58014677434594"
+ },
+ {
+  "id": "lot9-256",
+  "theme": 22,
+  "question": "Un avocat en liquidation judiciaire a caché une partie de ses biens à ses créanciers. Quel délit a-t-il commis ?",
+  "choix": [
+   "Un abus de biens sociaux",
+   "Un abus de confiance",
+   "Une banqueroute",
+   "Une prise illégale d'intérêts"
+  ],
+  "bonne_reponse": "C",
+  "explication": "La banqueroute n'existe que si un redressement ou une liquidation judiciaire est ouvert. Elle est punie de cinq ans d'emprisonnement et de 75 000 € d'amende, en plus d'éventuelles sanctions disciplinaires.",
+  "source_type": "Autre",
+  "source_ref": "Code de commerce, art. L. 654-2 et L. 654-3",
+  "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019984474"
  }
 ]
