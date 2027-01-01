@@ -425,8 +425,9 @@ function sourceHtml(q) {
   const livre = /T\. Revet, LGDJ/.test(q.sref); // source papier : pas de lien
   const art = articlesDe(q); // l'article se lit sur place : pas de lien en double
   const arret = /^https:\/\/www\.courdecassation\.fr\/decision\//.test(q.surl); // article et arrêt cités ensemble : le lien mène à l'arrêt
-  const link = (!art || arret) && !livre && q.surl && /^https?:\/\//i.test(q.surl) ? ` <a href="${esc(q.surl)}" target="_blank" rel="noopener">${art ? 'Voir l\u2019arrêt' : 'Voir la source'}</a>` : '';
-  return `<p class="src"><b>Source :</b> ${label || ''}${link}</p>${art ? lireHtml(art.id, art.nums, '', q.surl) : ''}`;
+  const note = /^https:\/\/codedeonto\.avocatparis\.org\//.test(q.surl); // article et note du code annoté : le lien mène à la note
+  const link = (!art || arret || note) && !livre && q.surl && /^https?:\/\//i.test(q.surl) ? ` <a href="${esc(q.surl)}" target="_blank" rel="noopener">${art && arret ? 'Voir l\u2019arrêt' : 'Voir la source'}</a>` : '';
+  return `<p class="src"><b>Source :</b> ${label || ''}${link}</p>${art ? lireHtml(art.id, art.nums, '', note ? '' : q.surl) : ''}`;
 }
 const lireHtml = (id, nums, texte = '', url = '', objet = '') => `<details class="lire" data-lire="${esc(id + '|' + nums.join('|'))}"${url ? ` data-url="${esc(url)}"` : ''}><summary>${objet ? '<span>' : ''}Lire ${nums.length > 1 ? 'les articles' : 'l\u2019article'} ${esc(nums.map(n => n === '1' ? '1er' : n).join(', ').replace(/, ([^,]*)$/, ' et $1') + texte)}${objet ? `<small>${esc(objet)}</small></span>` : ''}</summary><div class="lu"><p class="muted">Chargement…</p></div></details>`;
 // textes cités dans une fiche du Lexique : [nom dans la fiche, texte, fin du bouton]

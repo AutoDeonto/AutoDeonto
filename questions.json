@@ -13131,5 +13131,197 @@
   "source_type": "Autre",
   "source_ref": "Code de commerce, art. L. 654-2 et L. 654-3",
   "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019984474"
+ },
+ {
+  "id": "lot9-257",
+  "theme": "0-1",
+  "question": "Depuis quand le titre d'avocat honoraire existe-t-il en France ?",
+  "choix": [
+   "Depuis le décret du 9 juin 1972",
+   "Depuis le décret du 20 juin 1920",
+   "Depuis la loi du 31 décembre 1971",
+   "Depuis le décret du 27 novembre 1991"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Auparavant, l'avocat qui cessait d'exercer ne recevait aucun titre. Le décret de 1920 exigeait trente ans d'exercice. Cette durée a été réduite à vingt ans par le décret du 9 juin 1972.",
+  "source_type": "Autre",
+  "source_ref": "Barreau de Paris, rapport « Procédure de demande d'honorariat », 2017",
+  "source_lien": "https://www.avocatparis.org/system/files/publications/rapport_honoraires.pdf"
+ },
+ {
+  "id": "lot9-258",
+  "theme": "0-3",
+  "question": "Un avocat démissionne et demande le titre d'avocat honoraire. Combien d'années doit-il avoir exercé ?",
+  "choix": [
+   "10 ans au moins",
+   "15 ans au moins",
+   "20 ans au moins",
+   "30 ans au moins"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Le titre n'est pas automatique : le conseil de l'ordre peut le refuser. Jusqu'en 1972, il fallait avoir exercé trente ans.",
+  "source_type": "Décret de 1991",
+  "source_ref": "Art. 109",
+  "source_lien": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006922821"
+ },
+ {
+  "id": "lot9-259",
+  "theme": "0-3",
+  "question": "Un avocat honoraire se présente encore comme avocat pour rendre visite à un ancien client détenu. Qui peut lui retirer son titre ?",
+  "choix": [
+   "Le bâtonnier, après avoir consulté le conseil de l'ordre",
+   "Le conseil de l'ordre, en province comme à Paris",
+   "Le conseil de discipline en province, le conseil de l'ordre à Paris",
+   "Le Conseil national des barreaux, à la demande du bâtonnier"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Le retrait du titre est une peine disciplinaire. Le conseil de l'ordre peut refuser le titre, mais pas le retirer. À Paris, il peut le faire, car il siège comme conseil de discipline.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 6 février 2019, n° 17-28.878",
+  "source_lien": "https://www.courdecassation.fr/decision/5fca78c83ef2a166aab9dce3"
+ },
+ {
+  "id": "lot9-260",
+  "theme": "0-3",
+  "question": "Un avocat démissionne et devient juriste salarié de son ancien cabinet. L'ordre peut-il lui refuser l'honorariat pour ce seul motif ?",
+  "choix": [
+   "Oui, car un avocat honoraire ne peut pas être salarié",
+   "Oui, car les clients risquent de le croire encore avocat",
+   "Non, car les incompatibilités ne s'appliquent plus à lui",
+   "Non, car l'honorariat est accordé de plein droit"
+  ],
+  "bonne_reponse": "C",
+  "explication": "L'avocat honoraire ne doit pas accomplir d'actes de la profession. Mais l'ordre ne peut pas supposer d'avance qu'il le fera dans son nouveau poste.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 13 mars 2008, n° 06-22.089",
+  "source_lien": "https://www.courdecassation.fr/decision/613726c0cd58014677428163"
+ },
+ {
+  "id": "lot9-261",
+  "theme": "0-3",
+  "question": "Un ancien avocat demande l'honorariat. Le conseil de l'ordre le convoque sans l'informer des faits qui lui sont reprochés, l'entend, puis refuse sa demande. Ce refus est-il régulier ?",
+  "choix": [
+   "Oui, car il a pu s'expliquer devant l'ordre",
+   "Oui, car ce refus n'est pas une sanction",
+   "Non, car seul le bâtonnier peut refuser",
+   "Non, car il n'a pas pu préparer sa défense"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Il fallait l'informer des faits reprochés avant la réunion, pour qu'il puisse préparer sa défense. Dans l'affaire jugée, l'avocat avait pourtant été entendu pendant 45 minutes. La cour annule la décision de l'ordre, mais refuse elle-même le titre, à cause de gestes et de propos déplacés envers des consœurs.",
+  "source_type": "Jurisprudence",
+  "source_ref": "CA Rennes, 16 décembre 2022, n° 22/02549",
+  "source_lien": "https://www.courdecassation.fr/decision/639d6cb1d06fce05df96bc1a"
+ },
+ {
+  "id": "lot9-263",
+  "theme": "0-3",
+  "question": "Un ancien client demande une consultation à un avocat honoraire. Peut-il la donner ?",
+  "choix": [
+   "Oui, car il connaît déjà ce client",
+   "Oui, à condition qu'elle soit gratuite",
+   "Non, il ne peut plus faire aucun acte de la profession",
+   "Non, sauf si le bâtonnier l'y autorise"
+  ],
+  "bonne_reponse": "D",
+  "explication": "L'autorisation est donnée au cas par cas, pour chaque consultation ou chaque acte à rédiger. L'avocat honoraire ne peut en revanche ni plaider ni représenter un client.",
+  "source_type": "Code de déontologie (décret 2023)",
+  "source_ref": "Art. 42 ; avis du CNB, 1er avril 2004 (code de déontologie annoté du barreau de Paris, art. 13, note 3)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=2993#ancre2993"
+ },
+ {
+  "id": "lot9-264",
+  "theme": "0-3",
+  "question": "Le conseil de l'ordre refuse l'honorariat à un ancien avocat. Peut-il contester ce refus ?",
+  "choix": [
+   "Oui, devant la cour d'appel",
+   "Oui, devant le Conseil national des barreaux",
+   "Non, car c'est une décision interne à l'ordre",
+   "Non, car il n'exerce plus la profession"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Il n'exerce plus, mais il garde un intérêt moral à obtenir ce titre. Cet intérêt suffit pour agir. Il a un mois pour saisir la cour d'appel, à compter de la notification du refus.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 7 avril 1987, n° 85-17.768 ; décret du 27 novembre 1991, art. 16 et 102",
+  "source_lien": "https://www.courdecassation.fr/decision/60794b9c9ba5988459c4385a"
+ },
+ {
+  "id": "lot9-265",
+  "theme": "0-3",
+  "question": "Un ancien avocat conteste le refus de l'honorariat devant la cour d'appel. Que doit faire la cour avant de juger ?",
+  "choix": [
+   "Demander l'avis du Conseil national des barreaux",
+   "Inviter le bâtonnier à présenter ses observations",
+   "Demander au conseil de l'ordre une nouvelle décision",
+   "Tenter une conciliation entre l'avocat et l'ordre"
+  ],
+  "bonne_reponse": "B",
+  "explication": "Le bâtonnier est élu par ses confrères pour veiller au respect de la déontologie. La cour doit l'inviter à donner son avis, même si l'ordre a déjà présenté ses arguments.",
+  "source_type": "Jurisprudence",
+  "source_ref": "Cass. 1re civ., 26 avril 2017, n° 16-10.816",
+  "source_lien": "https://www.courdecassation.fr/decision/5fd905e348910e9d9d106e5d"
+ },
+ {
+  "id": "lot9-266",
+  "theme": "0-3",
+  "question": "Un avocat honoraire veut plaider une dernière affaire. Le bâtonnier peut-il l'y autoriser ?",
+  "choix": [
+   "Oui, à titre exceptionnel et par écrit",
+   "Oui, mais pour un ancien client seulement",
+   "Non, le bâtonnier n'a pas ce pouvoir",
+   "Non, seul le conseil de l'ordre le peut"
+  ],
+  "bonne_reponse": "C",
+  "explication": "Le bâtonnier peut seulement autoriser une consultation ou la rédaction d'un acte.",
+  "source_type": "Autre",
+  "source_ref": "Avis du CNB, 15 avril 2002 (code de déontologie annoté du barreau de Paris, art. 13, note 7) ; code de déontologie, art. 42",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=3002#ancre3002"
+ },
+ {
+  "id": "lot9-267",
+  "theme": "0-3",
+  "question": "Un avocat honoraire conseille régulièrement un ancien client. Le bâtonnier peut-il lui donner une autorisation générale ?",
+  "choix": [
+   "Non, il l'autorise au cas par cas",
+   "Oui, car le client est toujours le même",
+   "Oui, si cette autorisation est écrite",
+   "Non, seul le conseil de l'ordre le peut"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Une autorisation ne vaut jamais pour toutes les consultations à venir. La règle est la même pour la rédaction d'actes.",
+  "source_type": "Autre",
+  "source_ref": "Avis du CNB, 1er avril 2004 (code de déontologie annoté du barreau de Paris, art. 13, note 3) ; code de déontologie, art. 42",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=2993#ancre2993"
+ },
+ {
+  "id": "lot9-269",
+  "theme": "0-3",
+  "question": "Un avocat honoraire a commis des fautes quand il exerçait. L'ordre les connaissait déjà en lui accordant le titre. Ces fautes peuvent-elles justifier un retrait ?",
+  "choix": [
+   "Oui, si elles sont assez graves",
+   "Oui, car il reste tenu par son serment",
+   "Non, car il n'exerce plus la profession",
+   "Non, car l'ordre les connaissait déjà"
+  ],
+  "bonne_reponse": "D",
+  "explication": "Le retrait est en revanche possible si l'ordre découvre les fautes après avoir accordé le titre.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 24 février 2004, n° 99.0714 (code de déontologie annoté du barreau de Paris, art. 13, note 9)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=3008#ancre3008"
+ },
+ {
+  "id": "lot9-270",
+  "theme": "0-3",
+  "question": "Un avocat honoraire suit le dossier d'un client. Il écrit au notaire sur un papier à lettres d'avocat en exercice. Peut-il invoquer une simple négligence ?",
+  "choix": [
+   "Non, car il a agi en avocat en exercice",
+   "Oui, car il connaît ce client depuis longtemps",
+   "Oui, car il porte le titre d'avocat honoraire",
+   "Non, sauf si le client était au courant"
+  ],
+  "bonne_reponse": "A",
+  "explication": "Il a exercé la profession sans autorisation. L'ancienneté de sa relation avec le client ne l'excuse pas non plus.",
+  "source_type": "Autre",
+  "source_ref": "Conseil de discipline de Paris, 14 décembre 2004, n° 23.7659, confirmé par CA Paris, 26 mai 2005, n° 05/02664 (code de déontologie annoté du barreau de Paris, art. 13, note 11)",
+  "source_lien": "https://codedeonto.avocatparis.org/acces-par-articles?id=3012#ancre3012"
  }
 ]
