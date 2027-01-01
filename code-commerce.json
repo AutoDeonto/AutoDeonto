@@ -72,6 +72,20 @@
  },
  {
   "t": "a",
+  "num": "L. 640-1",
+  "status": "En vigueur depuis le 1er janvier 2006",
+  "meta": [
+   "Création Loi n°2005-845 du 26 juillet 2005 - art. 1 et 97"
+  ],
+  "body": [
+   "Il est institué une procédure de liquidation judiciaire ouverte à tout débiteur mentionné à l'article L. 640-2 en cessation des paiements et dont le redressement est manifestement impossible.",
+   "La procédure de liquidation judiciaire est destinée à mettre fin à l'activité de l'entreprise ou à réaliser le patrimoine du débiteur par une cession globale ou séparée de ses droits et de ses biens."
+  ],
+  "ab": false,
+  "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006238437"
+ },
+ {
+  "t": "a",
   "num": "L. 640-2",
   "status": "En vigueur depuis le 15 mai 2022",
   "meta": [
@@ -118,6 +132,33 @@
   ],
   "ab": false,
   "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045178144"
+ },
+ {
+  "t": "h",
+  "lvl": 2,
+  "text": "Livre VII : Des juridictions commerciales et de l'organisation du commerce",
+  "ab": false
+ },
+ {
+  "t": "h",
+  "lvl": 3,
+  "text": "Titre II : Du tribunal de commerce",
+  "ab": false
+ },
+ {
+  "t": "a",
+  "num": "L. 722-6-1",
+  "status": "En vigueur depuis le 24 mai 2019",
+  "meta": [
+   "Modifié par LOI n°2019-486 du 22 mai 2019 - art. 40 (V)"
+  ],
+  "body": [
+   "(…)",
+   "Les juges des tribunaux de commerce ne peuvent ni exercer les professions d'avocat, de notaire, d'huissier de justice, de commissaire-priseur judiciaire, de greffier de tribunal de commerce, d'administrateur judiciaire et de mandataire judiciaire, ni travailler au service d'un membre de ces professions pendant la durée de leur mandat."
+  ],
+  "ab": false,
+  "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038610837",
+  "info": "L'article 26, II de la loi du 20 novembre 2023 renvoie à cette liste : le tribunal des activités économiques n'est pas compétent pour ces professions. Extrait : seul le second alinéa est reproduit."
  },
  {
   "t": "h",
