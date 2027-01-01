@@ -1,0 +1,154 @@
+[
+ {
+  "t": "h",
+  "lvl": 1,
+  "text": "Partie législative",
+  "ab": false
+ },
+ {
+  "t": "h",
+  "lvl": 2,
+  "text": "Livre VI : Des difficultés des entreprises",
+  "ab": false
+ },
+ {
+  "t": "h",
+  "lvl": 3,
+  "text": "Titre II : De la sauvegarde",
+  "ab": false
+ },
+ {
+  "t": "a",
+  "num": "L. 621-1",
+  "status": "En vigueur depuis le 1er octobre 2021",
+  "meta": [
+   "Modifié par Ordonnance n°2021-1193 du 15 septembre 2021 - art. 12"
+  ],
+  "body": [
+   "Le tribunal statue sur l'ouverture de la procédure, après avoir entendu ou dûment appelé en chambre du conseil le débiteur et la ou les personnes désignées par le comité social et économique.",
+   "En outre, lorsque le débiteur exerce une profession libérale soumise à un statut législatif ou réglementaire ou dont le titre est protégé, le tribunal statue après avoir entendu ou dûment appelé, dans les mêmes conditions, l'ordre professionnel ou l'autorité compétente dont, le cas échéant, il relève.",
+   "(…)"
+  ],
+  "ab": false,
+  "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044052565",
+  "info": "Prévu pour la sauvegarde, cet article s'applique aussi à la liquidation judiciaire (article L. 641-1). Extrait : seuls les deux premiers alinéas sont reproduits."
+ },
+ {
+  "t": "a",
+  "num": "L. 621-2",
+  "status": "En vigueur depuis le 15 mai 2022",
+  "meta": [
+   "Modifié par LOI n°2022-172 du 14 février 2022 - art. 5"
+  ],
+  "body": [
+   "Le tribunal compétent est le tribunal de commerce si le débiteur exerce une activité commerciale ou artisanale. Le tribunal judiciaire est compétent dans les autres cas.",
+   "(…)"
+  ],
+  "ab": false,
+  "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045178127",
+  "info": "Prévu pour la sauvegarde, cet article s'applique aussi à la liquidation judiciaire (article L. 641-1). Extrait : seul le premier alinéa est reproduit."
+ },
+ {
+  "t": "a",
+  "num": "L. 621-10",
+  "status": "En vigueur depuis le 1er juillet 2014",
+  "meta": [
+   "Modifié par Ordonnance n°2014-326 du 12 mars 2014 - art. 19"
+  ],
+  "body": [
+   "(…)",
+   "Lorsque le débiteur exerce une profession libérale soumise à un statut législatif ou réglementaire ou dont le titre est protégé, l'ordre professionnel ou l'autorité compétente dont, le cas échéant, il relève est d'office contrôleur. Dans ce cas, le juge-commissaire ne peut désigner plus de quatre contrôleurs.",
+   "La responsabilité du contrôleur n'est engagée qu'en cas de faute lourde. Il peut se faire représenter par l'un de ses préposés ou par ministère d'avocat. Tout créancier nommé contrôleur peut être révoqué par le tribunal à la demande du ministère public."
+  ],
+  "ab": false,
+  "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000028723930",
+  "info": "Prévu pour la sauvegarde, cet article s'applique aussi à la liquidation judiciaire (article L. 641-1). Extrait : seuls les deux derniers alinéas sont reproduits."
+ },
+ {
+  "t": "h",
+  "lvl": 3,
+  "text": "Titre IV : De la liquidation judiciaire et du rétablissement professionnel",
+  "ab": false
+ },
+ {
+  "t": "a",
+  "num": "L. 640-2",
+  "status": "En vigueur depuis le 15 mai 2022",
+  "meta": [
+   "Modifié par LOI n°2022-172 du 14 février 2022 - art. 5"
+  ],
+  "body": [
+   "La procédure de liquidation judiciaire est applicable à toute personne exerçant une activité commerciale, artisanale ou une activité agricole définie à l'article L. 311-1 du code rural et de la pêche maritime et à toute autre personne physique exerçant une activité professionnelle indépendante y compris une profession libérale soumise à un statut législatif ou réglementaire ou dont le titre est protégé, ainsi qu'à toute personne morale de droit privé.",
+   "A moins qu'il ne s'agisse de patrimoines distincts d'un entrepreneur, il ne peut être ouvert de nouvelle procédure de liquidation judiciaire à l'égard d'un débiteur soumis à une telle procédure tant que celle-ci n'a pas été clôturée ou à une procédure de sauvegarde ou de redressement judiciaire, tant qu'il n'a pas été mis fin aux opérations du plan qui en résulte."
+  ],
+  "ab": false,
+  "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045178171"
+ },
+ {
+  "t": "a",
+  "num": "L. 641-9",
+  "status": "En vigueur depuis le 15 mai 2022",
+  "meta": [
+   "Modifié par LOI n°2022-172 du 14 février 2022 - art. 5"
+  ],
+  "body": [
+   "I.-Le jugement qui ouvre ou prononce la liquidation judiciaire emporte de plein droit, à partir de sa date, dessaisissement pour le débiteur de l'administration et de la disposition de ses biens composant le patrimoine engagé par l'activité professionnelle, même de ceux qu'il a acquis à quelque titre que ce soit tant que la liquidation judiciaire n'est pas clôturée. Les droits et actions du débiteur concernant son patrimoine sont exercés pendant toute la durée de la liquidation judiciaire par le liquidateur.",
+   "Toutefois, le débiteur peut se constituer partie civile dans le but d'établir la culpabilité de l'auteur d'un crime ou d'un délit dont il serait victime.",
+   "Le débiteur accomplit également les actes et exerce les droits et actions qui ne sont pas compris dans la mission du liquidateur ou de l'administrateur lorsqu'il en a été désigné.",
+   "II. - Lorsque le débiteur est une personne morale, un mandataire peut être désigné, en cas de nécessité, au lieu et place des dirigeants sociaux par ordonnance du président du tribunal sur requête de tout intéressé, du liquidateur ou du ministère public.",
+   "III.-Lorsque le débiteur est une personne physique, il ne peut exercer, au cours de la liquidation judiciaire, aucune des activités mentionnées au premier alinéa de l'article L. 640-2. Toutefois, le débiteur entrepreneur individuel à responsabilité limitée peut poursuivre l'exercice d'une ou de plusieurs de ces activités, si celles-ci engagent un patrimoine autre que celui visé par la procédure.",
+   "IV. - Lorsque le débiteur relève du statut défini à la section 3 du chapitre VI du titre II du livre V, les conditions d'exercice d'une nouvelle activité mentionnée au premier alinéa de l'article L. 640-2 sont définies au titre VIII bis du présent livre."
+  ],
+  "ab": false,
+  "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045178146",
+  "info": "Le IV vise l'entrepreneur individuel. L'article L. 681-2, auquel il renvoie, lui permet d'exercer une nouvelle activité, sous conditions."
+ },
+ {
+  "t": "a",
+  "num": "L. 641-15",
+  "status": "En vigueur depuis le 15 mai 2022",
+  "meta": [
+   "Modifié par LOI n°2022-172 du 14 février 2022 - art. 5"
+  ],
+  "body": [
+   "Pendant la procédure de liquidation judiciaire, le juge-commissaire peut ordonner que le liquidateur ou l'administrateur, lorsqu'il en a été désigné, soit le destinataire du courrier adressé au débiteur.",
+   "Le débiteur, préalablement informé, peut assister à l'ouverture du courrier. Toutefois, une convocation devant une juridiction, une notification de décisions ou tout autre courrier ayant un caractère personnel doit être immédiatement remis ou restitué au débiteur. Il y a également lieu à remise ou à restitution immédiate du courrier intéressant un patrimoine du débiteur autre que celui visé par la procédure.",
+   "Le juge-commissaire peut autoriser l'accès du liquidateur et de l'administrateur, lorsqu'il en a été désigné, au courrier électronique reçu par le débiteur dans des conditions déterminées par décret en Conseil d'Etat.",
+   "Lorsque le débiteur exerce une activité pour laquelle il est soumis au secret professionnel, les dispositions du présent article ne sont pas applicables."
+  ],
+  "ab": false,
+  "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045178144"
+ },
+ {
+  "t": "h",
+  "lvl": 1,
+  "text": "Partie réglementaire",
+  "ab": false
+ },
+ {
+  "t": "h",
+  "lvl": 2,
+  "text": "Livre VI : Des difficultés des entreprises",
+  "ab": false
+ },
+ {
+  "t": "h",
+  "lvl": 3,
+  "text": "Titre IV : De la liquidation judiciaire et du rétablissement professionnel",
+  "ab": false
+ },
+ {
+  "t": "a",
+  "num": "R. 641-36",
+  "status": "En vigueur depuis le 27 mars 2007",
+  "meta": [],
+  "body": [
+   "Lorsque le débiteur exerce une profession libérale soumise à un statut législatif ou réglementaire ou dont le titre est protégé, le tribunal désigne, lors de l'ouverture de la procédure, le représentant de l'ordre professionnel ou de l'autorité compétente dont, le cas échéant, il relève, aux fins d'exercer les actes de la profession.",
+   "Ce représentant peut déléguer cette mission à l'un des membres de la profession, en activité ou retraité.",
+   "Les rémunérations ou subsides prévus à l'article L. 631-11 sont fixés par le juge-commissaire après avis du liquidateur et de l'administrateur, lorsqu'il en a été désigné.",
+   "Pour l'application du premier alinéa, le juge-commissaire fixe la rémunération de la personne chargée d'exercer les actes de la profession."
+  ],
+  "ab": false,
+  "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006269689"
+ }
+]

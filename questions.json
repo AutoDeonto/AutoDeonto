@@ -8811,10 +8811,10 @@
    "Non, il est radié définitivement"
   ],
   "bonne_reponse": "C",
-  "explication": "La liquidation judiciaire s'applique aussi aux professions libérales (art. L. 640-2). Le débiteur personne physique ne peut exercer, « au cours de la liquidation judiciaire », aucune des activités indépendantes visées par ce texte.",
+  "explication": "Pendant sa liquidation judiciaire, l'avocat ne peut plus exercer à titre individuel. Il peut en revanche exercer comme associé d'une société d'exercice, à condition de ne pas en être l'unique associé.",
   "source_type": "Autre",
-  "source_ref": "Code de commerce, art. L. 641-9, III",
-  "source_lien": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045178146"
+  "source_ref": "Code de commerce, art. L. 641-9, III ; Cass. 1re civ., 12 novembre 2026, n° 25-13.265",
+  "source_lien": "https://www.courdecassation.fr/decision/6af5614b6c2e17781288f44f"
  },
  {
   "id": "lot9-14",

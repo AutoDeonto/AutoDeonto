@@ -424,7 +424,8 @@ function sourceHtml(q) {
   const label = [type, type ? q.sref.replace(/^Art\./, 'art.') : q.sref].filter(Boolean).map(esc).join(', ');
   const livre = /T\. Revet, LGDJ/.test(q.sref); // source papier : pas de lien
   const art = articlesDe(q); // l'article se lit sur place : pas de lien en double
-  const link = !art && !livre && q.surl && /^https?:\/\//i.test(q.surl) ? ` <a href="${esc(q.surl)}" target="_blank" rel="noopener">Voir la source</a>` : '';
+  const arret = /^https:\/\/www\.courdecassation\.fr\/decision\//.test(q.surl); // article et arrêt cités ensemble : le lien mène à l'arrêt
+  const link = (!art || arret) && !livre && q.surl && /^https?:\/\//i.test(q.surl) ? ` <a href="${esc(q.surl)}" target="_blank" rel="noopener">${art ? 'Voir l\u2019arrêt' : 'Voir la source'}</a>` : '';
   return `<p class="src"><b>Source :</b> ${label || ''}${link}</p>${art ? lireHtml(art.id, art.nums, '', q.surl) : ''}`;
 }
 const lireHtml = (id, nums, texte = '', url = '', objet = '') => `<details class="lire" data-lire="${esc(id + '|' + nums.join('|'))}"${url ? ` data-url="${esc(url)}"` : ''}><summary>${objet ? '<span>' : ''}Lire ${nums.length > 1 ? 'les articles' : 'l\u2019article'} ${esc(nums.map(n => n === '1' ? '1er' : n).join(', ').replace(/, ([^,]*)$/, ' et $1') + texte)}${objet ? `<small>${esc(objet)}</small></span>` : ''}</summary><div class="lu"><p class="muted">Chargement…</p></div></details>`;
@@ -442,7 +443,7 @@ function lireFiche(f) {
 }
 // articles cités par une question et présents dans l'onglet Sources
 const TEXTE_TYPE = {'RIN': 'rin', 'Décret de 1991': 'decret-1991', 'Loi de 1971': 'loi-1971', 'Code de déontologie (décret 2023)': 'code-deontologie-2023', 'Code pénal': 'code-penal'};
-const TEXTE_REF = [['Décret n° 2024-872 ', 'decret-2024-872'], ['Ordonnance n° 2023-77 ', 'ordonnance-2023-77'], ['Code monétaire et financier', 'code-monetaire-financier'], ['Code de procédure pénale', 'code-procedure-penale'], ['Arrêté du 5 juillet 1996', 'arrete-1996'], ['Loi du 10 juillet 1991', 'loi-1991']];
+const TEXTE_REF = [['Décret n° 2024-872 ', 'decret-2024-872'], ['Ordonnance n° 2023-77 ', 'ordonnance-2023-77'], ['Code monétaire et financier', 'code-monetaire-financier'], ['Code de procédure pénale', 'code-procedure-penale'], ['Arrêté du 5 juillet 1996', 'arrete-1996'], ['Loi du 10 juillet 1991', 'loi-1991'], ['Code de commerce', 'code-commerce']];
 function articlesDe(q) {
   const id = TEXTE_TYPE[q.stype] || (q.stype === 'Autre' ? TEXTE_REF.find(([d]) => q.sref.startsWith(d))?.[1] : null);
   const refs = id && q.sref.split(' ;')[0].match(/\bart\. (.*)$/i);
@@ -521,7 +522,7 @@ function render() {
 const after = {};
 
 /* ---------- accueil : choix du thème ---------- */
-const MAJ = '31 décembre 2026'; // remplacée à chaque publication
+const MAJ = '1er janvier 2027'; // remplacée à chaque publication
 const openGroups = new Set(); // garde les rubriques ouvertes au retour d’un QCM
 after.home = () => { for (const d of document.querySelectorAll('.tgroup')) d.addEventListener('toggle', () => { d.open ? openGroups.add(d.id) : openGroups.delete(d.id); }); };
 function vHome() {
@@ -740,6 +741,9 @@ const TEXTS = [
   {id: 'loi-1991', short: 'Loi de 1991 sur l\u2019aide juridique (extraits)', title: 'Paiement des missions d\u2019aide juridictionnelle', file: 'loi-1991.json',
    subjects: {'29': 'Versement de la dotation de l\u2019État à la CARPA'},
    asof: '29 décembre 2026', note: 'extraits de Légifrance ; seuls les articles utiles à la déontologie figurent ici', url: 'https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000053547112', srcName: 'Légifrance'},
+  {id: 'code-commerce', short: 'Code de commerce (extraits)', title: 'Liquidation judiciaire de l\u2019avocat', file: 'code-commerce.json',
+   subjects: {'L. 621-1': 'Ordre professionnel entendu par le tribunal', 'L. 621-2': 'Tribunal compétent', 'L. 621-10': 'Ordre professionnel contrôleur d\u2019office', 'L. 640-2': 'Professions libérales concernées', 'L. 641-9': 'Dessaisissement et interdiction d\u2019exercer', 'L. 641-15': 'Courrier de l\u2019avocat et secret professionnel', 'R. 641-36': 'Représentant de l\u2019ordre chargé des actes de la profession'},
+   asof: '1er janvier 2027', note: 'extraits de Légifrance ; seuls les articles utiles à la déontologie figurent ici', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045178146', srcName: 'Légifrance'},
   {id: 'rin', short: 'RIN', title: 'Règlement intérieur national (RIN) de la profession d\u2019avocat', file: 'rin.json',
    asof: '30 décembre 2026', note: 'version consolidée publiée par le CNB dans un document daté du 26 novembre 2026, complétée par la décision du 11 septembre 2026 modifiant l\u2019article 10.2 (JO du 27 décembre 2026) ; les annexes (cahiers des conditions de vente) ne sont pas reprises ici', url: 'https://cnb.avocat.fr/rin/titre-premier-des-principes', srcName: 'le site du CNB'}
 ];
