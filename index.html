@@ -451,7 +451,53 @@ function sourceHtml(q) {
 }
 const lireHtml = (id, nums, texte = '', url = '', objet = '') => `<details class="lire" data-lire="${esc(id + '|' + nums.join('|'))}"${url ? ` data-url="${esc(url)}"` : ''}><summary>${objet ? '<span>' : ''}Lire ${nums.length > 1 ? 'les articles' : 'l\u2019article'} ${esc(nums.map(n => n === '1' ? '1er' : n).join(', ').replace(/, ([^,]*)$/, ' et $1') + texte)}${objet ? `<small>${esc(objet)}</small></span>` : ''}</summary><div class="lu"><p class="muted">Chargement…</p></div></details>`;
 // textes cités dans une fiche du Lexique : [nom dans la fiche, texte, fin du bouton]
-const TEXTE_LEXIQUE = {'rin': ['rin', ' du RIN'], 'code de déontologie': ['code-deontologie-2023', ' du code de déontologie'], 'loi du 31 décembre 1971': ['loi-1971', ' de la loi de 1971'], 'décret du 27 novembre 1991': ['decret-1991', ' du décret de 1991']};
+const TEXTE_LEXIQUE = {'rin': ['rin', ' du RIN'], 'code de déontologie': ['code-deontologie-2023', ' du code de déontologie'], 'loi du 31 décembre 1971': ['loi-1971', ' de la loi de 1971'], 'décret du 27 novembre 1991': ['decret-1991', ' du décret de 1991'], 'décret du 14 août 2024': ['decret-2024-872', ' du décret de 2024'], 'code pénal': ['code-penal', ' du code pénal'], 'code de commerce': ['code-commerce', ' du code de commerce']};
+// articles à lire en plus de ceux que lireFiche repère dans le texte de la fiche
+const ARTICLES_PLUS = {
+  'Secret professionnel': {'code pénal': ['226-13', '226-14']},
+  'Confidentialité des correspondances entre avocats': {'code pénal': ['226-13']},
+  'Liquidation judiciaire': {'code de commerce': ['L. 640-1', 'L. 641-9', 'L. 722-6-1', 'R. 641-36']},
+  'Omission, suppléance et administration provisoire': {'décret du 27 novembre 1991': ['105', '106'], 'code de déontologie': ['48'], 'décret du 14 août 2024': ['55', '119'], 'code pénal': ['433-17']}
+};
+// passages utiles des longs articles, par fiche : début de chaque paragraphe gardé ; les coupures sont marquées (…)
+const EXTRAITS = {
+  'Conscience': {
+    'rin|14.3.1': ["Le contrat de l'avocat collaborateur libéral ou salarié doit également", "• la faculté de demander à être déchargé", "Le contrat ne peut comporter de clauses", "• de renonciation par avance"],
+    'loi-1971|7': ["En aucun cas, les contrats"]},
+  'Indépendance': {'rin|11.3': ["Il est interdit à l’avocat de fixer", "Le pacte de quota litis"]},
+  'Honneur': {'loi-1971|11': ["Nul ne peut accéder", "4° "]},
+  'Compétence': {
+    'rin|21.3.1': ["21.3.1.3 "],
+    'loi-1971|11': ["Nul ne peut accéder", "2° ", "3° "],
+    'loi-1971|14-2': ["La formation continue est obligatoire"]},
+  'Conseil de l’ordre': {'loi-1971|17': ["Le conseil de l'ordre a pour attribution", "1° D'arrêter", "9° ", "11° ", "13° "]},
+  'Bâtonnier': {'loi-1971|21': ["Le bâtonnier représente le barreau", "II.-Le bâtonnier instruit", "Lorsque la nature de la réclamation", "L'auteur de la réclamation", "III.-Le bâtonnier prévient", "Tout différend entre avocats", "La décision du bâtonnier peut"]},
+  'Conseil national des barreaux (CNB)': {'loi-1971|21-1': ["Le Conseil national des barreaux, établissement d'utilité publique", "Le conseil national peut, devant toutes les juridictions", "Le Conseil national des barreaux est, en outre, chargé de définir"]},
+  'Secret professionnel': {
+    'loi-1971|66-5': ["En toutes matières"],
+    'rin|2.2': ["Le secret professionnel couvre en toute matière", "• ", "Aucune consultation ou saisie"]},
+  'Confidentialité des correspondances entre avocats': {
+    'loi-1971|66-5': ["En toutes matières"],
+    'code-deontologie-2023|4': ["L'avocat ne commet, en toute matière"]},
+  'Liquidation judiciaire': {
+    'code-commerce|L. 641-9': ["III.-Lorsque le débiteur est une personne physique", "IV. - Lorsque le débiteur relève"],
+    'code-commerce|R. 641-36': ["Lorsque le débiteur exerce une profession libérale", "Ce représentant peut déléguer"]},
+  'Omission, suppléance et administration provisoire': {
+    'loi-1971|21': ["Tout différend entre avocats", "La décision du bâtonnier peut"],
+    'loi-1971|22': ["L'instance disciplinaire compétente"],
+    'decret-2024-872|55': ["Si l'un des associés"],
+    'decret-2024-872|119': ["Si l'un des associés"],
+    'code-penal|433-17': ["L'usage, sans droit, d'un titre"]}
+};
+function extrait(a, debuts) {
+  if (!debuts) return a;
+  const body = [], i = a.body.findIndex(p => typeof p === 'string' && NOTA.test(p)); let coupe = false;
+  for (const p of i < 0 ? a.body : a.body.slice(0, i)) {
+    if (typeof p === 'string' && debuts.some(t => p.startsWith(t))) { if (coupe) body.push('(…)'); body.push(p); coupe = false; } else coupe = true;
+  }
+  if (coupe) body.push('(…)');
+  return {...a, body};
+}
 function lireFiche(f) {
   const txt = [...f.def.flat(), ...(f.ex || []), ...(f.savoir || []), ...(f.points || [])].join(' ').replace(/<[^>]*>/g, ''), par = new Map();
   for (const [, nom, refs] of txt.matchAll(/(RIN|code de déontologie|loi du 31 décembre 1971|décret du 27 novembre 1991), art\. (\d[\d.-]*(?: bis)?(?: et \d[\d.-]*(?: bis)?)*)/g)) {
@@ -460,7 +506,10 @@ function lireFiche(f) {
   }
   // f.lire : article affiché sans être cité dans la fiche [texte, numéros, objet]
   if (f.lire) return `<div>${lireHtml(TEXTE_LEXIQUE[f.lire[0]][0], f.lire[1], TEXTE_LEXIQUE[f.lire[0]][1], '', f.lire[2])}</div>`;
-  return par.size ? `<div>${[...par].map(([k, n]) => lireHtml(TEXTE_LEXIQUE[k][0], [...n], TEXTE_LEXIQUE[k][1])).join('')}</div>` : '';
+  const plus = ARTICLES_PLUS[f.nom] || {};
+  for (const k in plus) par.set(k, new Set([...(par.get(k) || []), ...plus[k]]));
+  const ordre = n => [...n].sort((a, b) => a.localeCompare(b, 'fr', {numeric: true}));
+  return par.size ? `<div>${[...par].map(([k, n]) => lireHtml(TEXTE_LEXIQUE[k][0], ordre(n), TEXTE_LEXIQUE[k][1])).join('')}</div>` : '';
 }
 // articles cités par une question et présents dans l'onglet Sources
 const TEXTE_TYPE = {'RIN': 'rin', 'Décret de 1991': 'decret-1991', 'Loi de 1971': 'loi-1971', 'Code de déontologie (décret 2023)': 'code-deontologie-2023', 'Code pénal': 'code-penal'};
@@ -481,7 +530,7 @@ document.addEventListener('toggle', async e => {
   try {
     const {items} = await loadText(id), t = textById(id);
     const trouve = n => items.find(x => x.t === 'a' && x.num === n) || (/^\d+(\.\d+)+$/.test(n) ? trouve(n.replace(/\.\d+$/, '')) : null); // 21.3.1.3 est un alinéa du 21.3.1
-    const arts = nums.flatMap(n => trouve(n) || items.filter(x => x.t === 'a' && x.num.startsWith(n + '.'))); // article 2 du RIN : 2.1, 2.2 et 2.3
+    const arts = nums.flatMap(n => trouve(n) || items.filter(x => x.t === 'a' && x.num.startsWith(n + '.'))).map(a => extrait(a, EXTRAITS[d.closest('.fiche')?.dataset.nom]?.[id + '|' + a.num])); // article 2 du RIN : 2.1, 2.2 et 2.3
     if (!arts.length) throw new Error('article absent');
     box.innerHTML = arts.map(a => artHtml(a, false, 'lu')).join('') + `<p class="lu-maj">Texte à jour au ${esc(t.asof)}.${arts.some(a => a.url) ? '' : ` <a href="${esc(d.dataset.url || t.url)}" target="_blank" rel="noopener">Voir sur ${esc(/legifrance/.test(d.dataset.url || '') ? 'Légifrance' : t.srcName)}</a>`}</p>`;
     insecables(box);
@@ -885,7 +934,7 @@ const PRINCIPES = [
     {nom: "Conscience",
       def: ["Le fait d’exercer sa profession avec une rigueur intellectuelle et morale, en adéquation avec ses valeurs."],
       ex: ["Faire renoncer un collaborateur, par une clause de son contrat, à la faculté de demander à être déchargé d’une mission contraire à sa conscience (RIN, art. 14.3.1)"],
-      savoir: ["Ce principe donne aussi un droit : le collaborateur, libéral ou salarié, peut demander à être déchargé d’une mission qu’il estime contraire à sa conscience (loi du 31 décembre 1971, art. 7).","Il y a cas de conscience quand plusieurs principes entrent en conflit. Par exemple, l’avocat apprend qu’un crime va être commis, mais le dénoncer violerait le secret professionnel. Il lui est recommandé d’examiner comment il peut empêcher le crime, ou d’en référer au bâtonnier."]},
+      savoir: ["Ce principe donne aussi un droit : le collaborateur, libéral ou salarié, peut demander à être déchargé d’une mission qu’il estime contraire à sa conscience (loi du 31 décembre 1971, art. 7 ; RIN, art. 14.2.3).","Il y a cas de conscience quand plusieurs principes entrent en conflit. Par exemple, l’avocat apprend qu’un crime va être commis, mais le dénoncer violerait le secret professionnel. Il lui est recommandé d’examiner comment il peut empêcher le crime, ou d’en référer au bâtonnier."]},
     {nom: "Indépendance",
       def: ["Le fait de pouvoir agir librement, tant sur le plan intellectuel que matériel, sans contrainte extérieure et sans être influencé par sa propre situation."],
       ex: ["Faire dépendre entièrement sa rémunération de la réussite d’un procès : c’est le pacte de quota litis, interdit (RIN, art. 11.3)","Servir d’intermédiaire à un client devenu un ami, pour blanchir le produit de ses escroqueries","Se faire prêter une somme importante par son client"],
