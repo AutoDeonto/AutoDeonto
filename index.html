@@ -459,12 +459,14 @@ const ARTICLES_PLUS = {
   'Liquidation judiciaire': {'code de commerce': ['L. 640-1', 'L. 641-9', 'L. 654-2', 'L. 722-6-1', 'R. 641-36']},
   'Omission, suppléance et administration provisoire': {'décret du 27 novembre 1991': ['105', '106'], 'code de déontologie': ['48'], 'décret du 14 août 2024': ['55', '119'], 'code pénal': ['433-17']}
 };
+// ordre des boutons : hiérarchie des normes (lois et codes, puis décrets, puis RIN)
+const HIERARCHIE = ['loi du 31 décembre 1971', 'code pénal', 'code de commerce', 'décret du 27 novembre 1991', 'code de déontologie', 'décret du 14 août 2024', 'rin'];
 // ce que dit chaque article, par fiche : la fiche a alors un bouton par article au lieu d'un bouton par texte
 const OBJETS = {
   'Conscience': {
-    'rin|14.2.3': 'Le collaborateur peut demander à être déchargé d’une mission contraire à sa conscience',
-    'rin|14.3.1': 'Le contrat doit garantir cette faculté, sans pouvoir y faire renoncer par avance',
-    'loi-1971|7': 'Aucun contrat ne peut porter atteinte à cette faculté'}
+    'loi-1971|7': 'Aucun contrat ne peut priver le collaborateur de la faculté de demander à être déchargé d’une mission contraire à sa conscience',
+    'rin|14.2.3': 'Le collaborateur doit faire cette demande assez tôt pour ne pas perturber le dossier, et sans en abuser',
+    'rin|14.3.1': 'Le contrat doit garantir cette faculté, sans pouvoir y faire renoncer par avance'}
 };
 // passages utiles des longs articles, par fiche : début de chaque paragraphe gardé ; les coupures sont marquées (…)
 const EXTRAITS = {
@@ -521,7 +523,7 @@ function lireFiche(f) {
     const [id, suffixe] = TEXTE_LEXIQUE[k];
     return objets ? ordre(n).map(x => lireHtml(id, [x], suffixe, '', objets[id + '|' + x])).join('') : lireHtml(id, ordre(n), suffixe);
   };
-  return par.size ? `<div>${[...par].map(boutons).join('')}</div>` : '';
+  return par.size ? `<div>${[...par].sort(([a], [b]) => HIERARCHIE.indexOf(a) - HIERARCHIE.indexOf(b)).map(boutons).join('')}</div>` : '';
 }
 // articles cités par une question et présents dans l'onglet Sources
 const TEXTE_TYPE = {'RIN': 'rin', 'Décret de 1991': 'decret-1991', 'Loi de 1971': 'loi-1971', 'Code de déontologie (décret 2023)': 'code-deontologie-2023', 'Code pénal': 'code-penal'};
