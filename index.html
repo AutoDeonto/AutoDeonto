@@ -1365,7 +1365,7 @@ function vMentions() {
     <h2>Hébergeur</h2>
     <p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
     <h2>Données personnelles et cookies</h2>
-    <p>Le site n’a ni compte utilisateur, ni publicité, ni mesure d’audience, et l’éditeur ne dépose aucun cookie. Le choix du mode clair ou sombre, une copie des questions et la série de QCM en cours, effacée dès qu’elle est terminée, sont enregistrés dans votre navigateur ; ils ne sont pas transmis à l’éditeur.</p>
+    <p>Le site n’a ni compte utilisateur, ni publicité, ni mesure d’audience, et l’éditeur ne dépose aucun cookie. Le choix du mode clair ou sombre, une copie du site et des questions, pour pouvoir réviser sans connexion, et la série de QCM en cours, effacée dès qu’elle est terminée, sont enregistrés dans votre navigateur ; ils ne sont pas transmis à l’éditeur.</p>
     <p>L’hébergeur, GitHub, enregistre l’adresse IP des visiteurs pour des raisons de sécurité (${a('https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement', 'politique de confidentialité')}).</p>
   </div>`;
 }
@@ -1466,6 +1466,9 @@ addEventListener('hashchange', () => {
   if (r === 'textes' && view === 'texte') return;
   view = r; render(); scrollTo(0, 0);
 });
+
+/* consultation hors connexion : sw.js garde une copie du site, utilisée seulement quand le réseau ne répond pas */
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {}));
 
 /* ---------- reprise après mise à jour de la page ---------- */
 function snap() {
