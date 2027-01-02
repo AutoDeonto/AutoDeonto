@@ -834,7 +834,7 @@ function vTexte() {
     loadText(t.id).then(() => { if (view === 'texte') render(); }).catch(() => { if (view === 'texte') { $('app').innerHTML = `<p class="err" style="margin-top:24px">Le texte n\u2019a pas pu être chargé. Vérifiez votre connexion et rouvrez-le.</p><button class="btn" data-go="textes">Retour aux textes</button>`; } });
     return `<p class="muted" style="padding-top:24px">Chargement du texte…</p>`;
   }
-  const top = `<div class="tbar"><button class="link" data-act="${reader.node === null || t.subjects ? 'textList' : 'plan'}">${reader.node === null || t.subjects ? '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M14 8H2.5M7.5 3l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Retour à l\u2019onglet </span>Sources' : 'Plan'}</button></div>
+  const top = `<div class="tbar"><button class="link" data-act="${reader.node === null || t.subjects ? 'textList' : 'plan'}"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M14 8H2.5M7.5 3l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${reader.node === null || t.subjects ? '<span class="sr">Retour à l\u2019onglet </span>Sources' : '<span class="sr">Retour au </span>Plan'}</button></div>
   <h1 class="ttitle">${esc(t.subjects ? t.short : t.title)}</h1>
   ${disclaimer(t)}`;
   if (t.subjects) { // extraits : quelques articles seulement, donc une simple liste sans livres ni chapitres
