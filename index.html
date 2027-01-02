@@ -291,6 +291,7 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 /* sauf les questions et les réponses, alignées à gauche et sans coupure de mots : plus lisibles sur mobile */
 #app .qtext,#app .choice>.l+span,#app p.qsub,#app p.ans,#app .review p.rq,#app .review p.yours,#app .review p.right{text-align:left!important;-webkit-hyphens:manual!important;hyphens:manual!important}
 #app .choice>.l+span{flex:1}
+#app h1:focus{outline:0}
 .choice{position:relative;padding-right:28px}.signe{position:absolute;right:8px;top:50%;transform:translateY(-50%)}.good .signe{color:var(--ok)}.bad .signe{color:var(--ko)}
 </style>
 </head>
@@ -529,6 +530,7 @@ function render() {
     if (!inQuiz && a.getAttribute('href') === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   }
   const app = $('app');
+  app.setAttribute('aria-live', inQuiz || view === 'result' ? 'off' : 'polite'); // QCM et bilan : annoncés par allerTitre, pas lus deux fois
   app.innerHTML = ({home: vHome, quiz: vQuiz, result: vResult, fiches: vFiches, lexique: vLexique, textes: vTextes, texte: vTexte, liens: vLiens, mentions: vMentions, apropos: vApropos}[view] || vHome)();
   fermerNotion();
   insecables(app);
@@ -666,7 +668,7 @@ function vQuiz() {
   if (show) {
     const good = pick === q.answer;
     verdict = `<div class="verdict ${good ? 'ok' : 'ko'}" id="verdict" tabindex="-1">
-      <h3>${good ? 'Bonne réponse' : 'Mauvaise réponse'}</h3>
+      <h3 aria-level="2">${good ? 'Bonne réponse' : 'Mauvaise réponse'}</h3>
       ${good ? '' : `<p class="ans">La bonne réponse était <b>${LETTERS[q.answer]}</b> : ${esc(q.choices[q.answer])}</p>`}
       ${q.expl ? `<p class="expl">${esc(q.expl)}</p>` : ''}
       ${sourceHtml(q)}
@@ -675,12 +677,14 @@ function vQuiz() {
   return `
   <div class="qtop"><span class="qcount">${esc(quiz.theme ? tlabel(quiz.theme) : 'Tout le programme')}</span><span class="qtheme">Question ${at + 1} sur ${quiz.order.length}</span></div>
   ${quiz.retry ? '<p class="qsub">Questions ratées</p>' : ''}${quiz.theme ? '' : `<p class="qsub">${esc(tlabel(themeProgramme(q) || q.theme))}</p>`}
-  <h1 class="qtext">${esc(q.q)}</h1>
+  <h1 class="qtext" tabindex="-1"><span class="sr">Question ${at + 1} sur ${quiz.order.length}. </span>${esc(q.q)}</h1>
   <ul class="choices">${items}</ul>
   ${verdict}
   <div class="qact">${at > 0 ? '<button class="btn" data-act="prev">Question précédente</button>' : ''}${show ? `<button class="btn main" data-act="next">${!old && isLast() ? 'Voir le bilan' : 'Question suivante'}</button>` : `<button class="btn main" data-act="check" ${pick === null ? 'disabled' : ''}>Valider</button>`}</div>`;
 }
-after.quiz = () => { lierCorrection($('app')); if (quiz?.checked && quiz.back == null) { const v = $('verdict'); v?.focus({preventScroll: true}); v?.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } };
+after.quiz = () => { lierCorrection($('app')); if (quiz?.checked && quiz.back == null) { const v = $('verdict'); v?.focus({preventScroll: true}); v?.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } else allerTitre(); };
+// nouvelle question ou bilan : le clavier et le lecteur d'écran partent du titre, pas du haut de la page
+const allerTitre = () => $('app').querySelector('h1')?.focus({preventScroll: true});
 
 function check() {
   const q = qById(quiz.order[quiz.pos]);
@@ -711,7 +715,7 @@ function vResult() {
   const wrong = r.rows.map(x => ({q: qById(x.id), pick: x.pick})).filter(x => x.q && x.pick !== x.q.answer && !seen.has(x.q.id) && seen.add(x.q.id));
   return `
   <section class="intro">
-    <h1>${!r.all ? 'Série interrompue' : r.retry ? 'Questions ratées revues' : r.theme ? 'Thème terminé' : r.mini ? 'Série terminée' : 'Tout est terminé'}</h1>
+    <h1 tabindex="-1">${!r.all ? 'Série interrompue' : r.retry ? 'Questions ratées revues' : r.theme ? 'Thème terminé' : r.mini ? 'Série terminée' : 'Tout est terminé'}</h1>
     <p>${r.theme ? esc(tlabel(r.theme)) : 'Tout le programme'} · ${plural(r.ok, 'bonne réponse', 'bonnes réponses')} sur ${r.n}</p>
     ${r.all && !r.retry && !r.mini ? `<p>Vous avez répondu à toutes les questions${r.theme ? '' : ' du programme'}.</p>` : ''}
   </section>
@@ -1110,11 +1114,11 @@ function allerLettre(l) {
   scrollTo({top: h.getBoundingClientRect().top + scrollY - document.querySelector('header').offsetHeight - $('az').offsetHeight - 14, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 function vFiches() {
-  const fiche = f => `<details class="fiche" data-nom="${f.nom.replace(/ \((?:et|ou) [^)]*\)/, '')}"><summary><h4>${f.nom}</h4></summary><div class="fc">
+  const fiche = (f, t) => `<details class="fiche" data-nom="${f.nom.replace(/ \((?:et|ou) [^)]*\)/, '')}"><summary><h4${t ? '' : ' aria-level="3"'}>${f.nom}</h4></summary><div class="fc">
     <div class="fdef">${f.def.map(p => Array.isArray(p) ? `<ul>${p.map(t => `<li>${t}</li>`).join('')}</ul>` : `<p>${p}</p>`).join('')}</div>
-    ${f.ex ? `<div><h5>Exemple${f.ex.length > 1 ? 's' : ''} de manquement</h5><ul>${f.ex.map(e => `<li>${e}</li>`).join('')}</ul></div>` : ''}
-    ${f.savoir ? `<div><h5>Bon à savoir</h5>${f.savoir.map(p => `<p>${p}</p>`).join('')}</div>` : ''}${f.points ? `<div><h5>Bon à savoir</h5><ul>${f.points.map(p => `<li>${p}</li>`).join('')}</ul></div>` : ''}${lireFiche(f)}</div></details>`;
-  const partie = p => p.map(g => `${g.titre ? `<h3>${g.titre}</h3>` : ''}${g.fiches.map(fiche).join('')}`).join('');
+    ${f.ex ? `<div><h5${t ? '' : ' aria-level="4"'}>Exemple${f.ex.length > 1 ? 's' : ''} de manquement</h5><ul>${f.ex.map(e => `<li>${e}</li>`).join('')}</ul></div>` : ''}
+    ${f.savoir ? `<div><h5${t ? '' : ' aria-level="4"'}>Bon à savoir</h5>${f.savoir.map(p => `<p>${p}</p>`).join('')}</div>` : ''}${f.points ? `<div><h5${t ? '' : ' aria-level="4"'}>Bon à savoir</h5><ul>${f.points.map(p => `<li>${p}</li>`).join('')}</ul></div>` : ''}${lireFiche(f)}</div></details>`;
+  const partie = p => p.map(g => `${g.titre ? `<h3>${g.titre}</h3>` : ''}${g.fiches.map(f => fiche(f, g.titre)).join('')}`).join('');
   return `
   <section class="intro lxi"><h1>Fiches</h1>
     <p>Vous trouverez ci-dessous des fiches de synthèse sur les notions essentielles du programme et certains thèmes annexes.</p>
@@ -1183,7 +1187,7 @@ function ouvrirNotion(e) {
 after.fiches = () => { for (const f of document.querySelectorAll('.fiche')) lierNotions(f.querySelector('.fc'), f.dataset.nom); };
 // QCM : dans la correction et dans le bilan, jamais avant d'avoir répondu
 function lierCorrection(bloc) { for (const p of bloc.querySelectorAll('p.expl')) lierNotions(p, ''); }
-after.result = () => lierCorrection($('app'));
+after.result = () => { lierCorrection($('app')); allerTitre(); };
 after.lexique = hauteurAz;
 // un toucher hors de la fenêtre la ferme, sans rien déclencher d'autre que ce qui est touché
 document.addEventListener('click', e => {
