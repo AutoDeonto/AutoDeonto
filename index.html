@@ -454,6 +454,7 @@ const lireHtml = (id, nums, texte = '', url = '', objet = '') => `<details class
 const TEXTE_LEXIQUE = {'rin': ['rin', ' du RIN'], 'code de déontologie': ['code-deontologie-2023', ' du code de déontologie'], 'loi du 31 décembre 1971': ['loi-1971', ' de la loi de 1971'], 'décret du 27 novembre 1991': ['decret-1991', ' du décret de 1991'], 'décret du 14 août 2024': ['decret-2024-872', ' du décret de 2024'], 'code pénal': ['code-penal', ' du code pénal'], 'code de commerce': ['code-commerce', ' du code de commerce']};
 // articles à lire en plus de ceux que lireFiche repère dans le texte de la fiche
 const ARTICLES_PLUS = {
+  'Caisse des règlements pécuniaires des avocats (CARPA)': {'décret du 27 novembre 1991': ['236', '237']},
   'Secret professionnel': {'code pénal': ['226-13', '226-14']},
   'Confidentialité des correspondances entre avocats': {'code pénal': ['226-13']},
   'Liquidation judiciaire': {'code de commerce': ['L. 640-1', 'L. 641-9', 'L. 722-6-1', 'R. 641-36']},
@@ -484,7 +485,10 @@ const OBJETS = {
     'loi-1971|11': 'Diplômes exigés pour devenir avocat',
     'loi-1971|14-2': 'Formation continue obligatoire',
     'rin|21.3.1.3': 'Refus d’une affaire hors de sa compétence, sauf à coopérer avec un avocat compétent'},
-  'Prudence': {'rin|1.5': 'Ne pas conseiller sans connaître la situation et le client, et se retirer en cas de projet d’infraction'}
+  'Prudence': {'rin|1.5': 'Ne pas conseiller sans connaître la situation et le client, et se retirer en cas de projet d’infraction'},
+  'Caisse des règlements pécuniaires des avocats (CARPA)': {
+    'decret-1991|236': 'Création de la CARPA par le conseil de l’ordre',
+    'decret-1991|237': 'Forme de la CARPA : une association, sous la responsabilité du barreau'}
 };
 // passages utiles des longs articles, par fiche : début de chaque paragraphe gardé ; les coupures sont marquées (…)
 const EXTRAITS = {
@@ -499,6 +503,7 @@ const EXTRAITS = {
     'loi-1971|14-2': ["La formation continue est obligatoire"]},
   'Conseil de l’ordre': {'loi-1971|17': ["Le conseil de l'ordre a pour attribution", "1° D'arrêter", "9° ", "11° ", "13° "]},
   'Bâtonnier': {'loi-1971|21': ["Le bâtonnier représente le barreau", "II.-Le bâtonnier instruit", "Lorsque la nature de la réclamation", "L'auteur de la réclamation", "III.-Le bâtonnier prévient", "Tout différend entre avocats", "La décision du bâtonnier peut"]},
+  'Caisse des règlements pécuniaires des avocats (CARPA)': {'decret-1991|236': ["La caisse des règlements pécuniaires prévue"]},
   'Conseil national des barreaux (CNB)': {'loi-1971|21-1': ["Le Conseil national des barreaux, établissement d'utilité publique", "Le conseil national peut, devant toutes les juridictions", "Le Conseil national des barreaux est, en outre, chargé de définir"]},
   'Secret professionnel': {
     'loi-1971|66-5': ["En toutes matières"],
@@ -1050,7 +1055,7 @@ const INSTITUTIONS = [
     {nom: "Bâtonnier (et vice-bâtonnier)", lire: ['loi du 31 décembre 1971', ['21'], 'Rôle du bâtonnier'],
       def: ["Le bâtonnier préside le conseil de l’ordre et représente le barreau dans tous les actes de la vie civile.","Il peut être assisté par un vice-bâtonnier, élu avec lui, qui le remplace en cas de décès ou d’empêchement définitif.","<b>Réclamations contre un avocat :</b> le bâtonnier les instruit et peut organiser une conciliation. Si elles n’aboutissent pas, leur auteur peut saisir le procureur général ou la juridiction disciplinaire. Le bâtonnier peut aussi saisir lui-même la juridiction disciplinaire.","<b>Litiges entre avocats :</b> le bâtonnier les concilie ou, à défaut, les tranche comme arbitre. Recours : la cour d’appel.","<b>Litiges sur les honoraires :</b> le bâtonnier est seul compétent, en premier ressort, pour leur montant et leur recouvrement. Recours : le premier président de la cour d’appel.","<u>Durée du mandat</u> : 2 ans, sans réélection immédiate. Deux mandats successifs sont toutefois possibles dans les barreaux de 30 votants ou moins.","<u>Conditions d’éligibilité</u> : être inscrit au tableau et, dans les barreaux de plus de 16 avocats disposant du droit de vote, avoir prêté serment depuis plus de 4 ans.","<u>Mode de scrutin</u> : scrutin majoritaire à deux tours, par l’assemblée générale de l’ordre."],
       points: ["Dans les barreaux de plus de 30 votants, le bâtonnier est élu au moins six mois avant la fin du mandat de son prédécesseur.","Le bâtonnier peut agir en justice au nom du barreau, sous réserve d’obtenir l’autorisation du conseil de l’ordre.","Une perquisition au cabinet ou au domicile d’un avocat ne peut se faire qu’en présence du bâtonnier ou de son délégué, qui peut s’opposer à une saisie qu’il estime irrégulière."]},
-    {nom: "Caisse des règlements pécuniaires des avocats (CARPA)", lire: ['décret du 27 novembre 1991', ['236', '237'], 'Création et forme de la CARPA'],
+    {nom: "Caisse des règlements pécuniaires des avocats (CARPA)",
       def: ["La CARPA est une caisse de dépôt et de contrôle des fonds que les avocats reçoivent pour le compte de leurs clients.","La CARPA est une association loi 1901, créée obligatoirement par chaque barreau, ou en commun par plusieurs barreaux, et placée sous leur responsabilité.","<b>Maniement de fonds :</b> la CARPA reçoit les fonds des clients, puis les verse à leurs bénéficiaires.","<b>Organisation des comptes :</b> la CARPA ouvre un compte unique à son nom, divisé en un compte par avocat ou par structure d’exercice, puis en un sous-compte par affaire.","<b>Contrôle :</b> aucun retrait de fonds ne peut se faire sans le contrôle préalable de la CARPA. La CARPA vérifie notamment la provenance des fonds, l’identité des bénéficiaires et le lien avec un acte juridique ou judiciaire de l’avocat. La CARPA est elle-même soumise aux obligations de lutte contre le blanchiment.","<b>Aide juridictionnelle :</b> la CARPA paie les avocats qui effectuent ces missions, avec la dotation versée pour le compte de l’État."],
       points: ["En 2024, on comptait 102 CARPA pour 164 barreaux.","L’avocat ne peut prélever ses honoraires sur les fonds déposés à la CARPA qu’avec l’autorisation écrite préalable du client.","Les intérêts produits par les fonds déposés à la CARPA financent les services collectifs de la profession (formation, information, prévoyance), les œuvres sociales des barreaux, les frais de fonctionnement du service de l’aide juridictionnelle et l’accès au droit."]}
   ]},
