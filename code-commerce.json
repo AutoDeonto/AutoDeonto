@@ -135,6 +135,31 @@
  },
  {
   "t": "h",
+  "lvl": 3,
+  "text": "Titre V : Des responsabilités et des sanctions",
+  "ab": false
+ },
+ {
+  "t": "a",
+  "num": "L. 654-2",
+  "status": "En vigueur depuis le 15 février 2009",
+  "meta": [
+   "Modifié par Ordonnance n°2008-1345 du 18 décembre 2008 - art. 140"
+  ],
+  "body": [
+   "En cas d'ouverture d'une procédure de redressement judiciaire ou de liquidation judiciaire, sont coupables de banqueroute les personnes mentionnées à l'article L. 654-1 contre lesquelles a été relevé l'un des faits ci-après :",
+   "1° Avoir, dans l'intention d'éviter ou de retarder l'ouverture de la procédure de redressement judiciaire ou de liquidation judiciaire, soit fait des achats en vue d'une revente au-dessous du cours, soit employé des moyens ruineux pour se procurer des fonds ;",
+   "2° Avoir détourné ou dissimulé tout ou partie de l'actif du débiteur ;",
+   "3° Avoir frauduleusement augmenté le passif du débiteur ;",
+   "4° Avoir tenu une comptabilité fictive ou fait disparaître des documents comptables de l'entreprise ou de la personne morale ou s'être abstenu de tenir toute comptabilité lorsque les textes applicables en font obligation ;",
+   "5° Avoir tenu une comptabilité manifestement incomplète ou irrégulière au regard des dispositions légales."
+  ],
+  "ab": false,
+  "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019984474",
+  "info": "L'article L. 654-1, auquel il renvoie, vise notamment les personnes physiques qui exercent une profession libérale réglementée."
+ },
+ {
+  "t": "h",
   "lvl": 2,
   "text": "Livre VII : Des juridictions commerciales et de l'organisation du commerce",
   "ab": false
