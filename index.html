@@ -227,6 +227,8 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 .legal h2{font-size:19px;margin:24px 0 6px}
 .legal p{line-height:1.55}
 .legal p+p{margin-top:8px}
+.legal ul{margin:6px 0 8px;padding-left:22px;line-height:1.55}
+.legal li+li{margin-top:4px}
 .legal .photo{display:block;width:100%;max-width:480px;height:auto;margin:16px auto 0;border-radius:12px}
 /* ajout à l'écran d'accueil */
 .foot .installer{display:block;margin:0 auto 2px;min-height:44px;color:var(--acc);font-weight:600;text-wrap:balance}
@@ -1365,7 +1367,14 @@ function vMentions() {
     <h2>Hébergeur</h2>
     <p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
     <h2>Données personnelles et cookies</h2>
-    <p>Le site n’a ni compte utilisateur, ni publicité, ni mesure d’audience, et l’éditeur ne dépose aucun cookie. Le choix du mode clair ou sombre, une copie du site et des questions, pour pouvoir réviser sans connexion, et la série de QCM en cours, effacée dès qu’elle est terminée, sont enregistrés dans votre navigateur ; ils ne sont pas transmis à l’éditeur.</p>
+    <p>Le site n’a ni compte utilisateur, ni publicité, ni mesure d’audience, et l’éditeur ne dépose aucun cookie.</p>
+    <p>Les éléments suivants sont enregistrés dans votre navigateur :</p>
+    <ul>
+      <li>le choix du mode clair ou sombre ;</li>
+      <li>une copie du site et des questions, pour pouvoir réviser sans connexion ;</li>
+      <li>la série de QCM en cours, effacée dès qu’elle est terminée.</li>
+    </ul>
+    <p>Ces éléments ne sont pas transmis à l’éditeur.</p>
     <p>L’hébergeur, GitHub, enregistre l’adresse IP des visiteurs pour des raisons de sécurité (${a('https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement', 'politique de confidentialité')}).</p>
   </div>`;
 }
