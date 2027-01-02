@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "AutoDéonto",
+  "short_name": "AutoDéonto",
+  "description": "QCM et fiches pour préparer l’examen de déontologie de l’avocat (article 98).",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#1f3fbf",
+  "icons": [
+    {"src": "images/icone-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "images/icone-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "images/icone-512-adaptative.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

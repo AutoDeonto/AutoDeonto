@@ -21,6 +21,7 @@
 <link rel="icon" href="images/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="images/favicon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <script>try { const m = localStorage.getItem('autodeonto-mode'); if (m === 'light' || m === 'dark') document.documentElement.style.colorScheme = m; } catch (e) {}</script>
 <style>
 @font-face{font-family:"Public Sans";font-style:normal;font-display:swap;font-weight:100 900;src:url(polices/public-sans-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -227,6 +228,19 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 .legal p{line-height:1.55}
 .legal p+p{margin-top:8px}
 .legal .photo{display:block;width:100%;max-width:480px;height:auto;margin:16px auto 0;border-radius:12px}
+/* ajout à l'écran d'accueil */
+.foot .installer{display:block;margin:0 auto 2px;min-height:44px;color:var(--acc);font-weight:600;text-wrap:balance}
+#aide{width:min(420px,calc(100vw - 24px));margin:auto auto 12px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink)}
+#aide::backdrop{background:#0008}
+.aide-tete{display:flex;align-items:center;gap:12px}
+.aide-tete img{flex:none;border-radius:10px}
+.aide-tete h2{font-size:19px}
+#aide ol{margin:16px 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:14px}
+#aide li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;gap:12px;line-height:1.45}
+#aide li::before{content:counter(n);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font-weight:700;font-size:15px}
+#aide li svg{width:20px;height:20px;vertical-align:-4px;color:var(--acc)}
+#aide small{display:block;color:var(--soft);font-size:14px}
+#aide ol+small{margin:-2px 0 16px}
 /* lexique */
 .az{position:sticky;z-index:4;background:var(--bg);display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:14px 0 0;padding:8px 0;border-bottom:1px solid var(--line)}
 .az button{flex:0 0 auto;min-width:28px;height:40px;padding:0 6px;border:0;border-radius:8px;background:none;color:var(--acc);font:inherit;font-weight:700;font-size:17px;cursor:pointer}
@@ -294,7 +308,8 @@ textarea{min-height:88px;resize:vertical;line-height:1.45}
 <p class="maj" id="maj" hidden></p>
 <div id="bulle" role="dialog" aria-labelledby="bulle-nom" aria-describedby="bulle-def" hidden><div id="bulle-tete"><p id="bulle-nom"></p><button type="button" id="bulle-x" aria-label="Fermer la définition">×</button></div><p id="bulle-def"></p></div>
 <main class="wrap" id="app" aria-live="polite"><p class="muted" style="padding-top:24px">Chargement…</p></main>
-<footer class="foot" id="foot"><a href="#a-propos">À propos</a><a href="#mentions">Mentions légales</a><button type="button" id="mode">Mode sombre</button></footer>
+<footer class="foot" id="foot"><button type="button" class="installer" id="installer" hidden>Ajouter AutoDéonto à l’écran d’accueil de votre téléphone</button><a href="#a-propos">À propos</a><a href="#mentions">Mentions légales</a><button type="button" id="mode">Mode sombre</button></footer>
+<dialog id="aide" aria-labelledby="aide-titre"><div class="aide-tete"><img src="images/logo.svg" alt="" width="46" height="46"><h2 id="aide-titre">Ajouter AutoDéonto à l’écran d’accueil de votre téléphone</h2></div><div id="aide-corps"></div><button type="button" class="btn main full" id="aide-ok">J’ai compris</button></dialog>
 
 <script>
 {
@@ -524,7 +539,7 @@ function render() {
 const after = {};
 
 /* ---------- accueil : choix du thème ---------- */
-const MAJ = '1er janvier 2027'; // remplacée à chaque publication
+const MAJ = '2 janvier 2027'; // remplacée à chaque publication
 const openGroups = new Set(); // garde les rubriques ouvertes au retour d’un QCM
 after.home = () => { for (const d of document.querySelectorAll('.tgroup')) d.addEventListener('toggle', () => { d.open ? openGroups.add(d.id) : openGroups.delete(d.id); }); };
 function vHome() {
@@ -1411,6 +1426,23 @@ $('mode').addEventListener('click', () => {
 });
 sombre.addEventListener('change', libelleMode);
 libelleMode();
+/* ajout à l'écran d'accueil : lien montré sur téléphone seulement, sauf si le site est déjà ouvert depuis cet écran */
+const surIphone = /iPhone|iPod/.test(navigator.userAgent), surAndroid = /Android.*Mobile/.test(navigator.userAgent);
+const picto = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ETAPES = surIphone
+  ? `<ol><li><div>Dans Safari, touchez <b>Partager</b> ${picto('<path d="M12 15V3M8 7l4-4 4 4M8 11H5v10h14V11h-3"/>')}<small>S’il n’est pas visible, touchez d’abord le bouton de menu de Safari.</small></div></li><li><div>Faites défiler, puis touchez <b>Sur l’écran d’accueil</b>.</div></li><li><div>Activez <b>Ouvrir comme app web</b>, puis touchez <b>Ajouter</b>.</div></li></ol>`
+  : `<ol><li><div>Dans Chrome, touchez le menu ${picto('<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="4"/>')} à droite de l’adresse.</div></li><li><div>Touchez <b>Installer et créer un raccourci</b>.</div></li><li><div>Touchez <b>Installer</b>, puis suivez les instructions.</div></li></ol><small>Dans un autre navigateur, cherchez une option semblable dans le menu.</small>`;
+let installation = null; // fenêtre « Installer » d'Android, quand le navigateur la propose ; elle ne sert qu'une fois
+$('installer').hidden = !(surIphone || surAndroid) || navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+if (surAndroid) {
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installation = e; });
+  addEventListener('appinstalled', () => { installation = null; $('installer').hidden = true; });
+}
+$('installer').addEventListener('click', () => {
+  if (installation) { const e = installation; installation = null; e.prompt(); return; }
+  $('aide-corps').innerHTML = ETAPES; $('aide').showModal();
+});
+$('aide').addEventListener('click', e => { if (e.target === $('aide') || e.target === $('aide-ok')) $('aide').close(); });
 $('quit').addEventListener('click', () => { if (quiz) finish(); });
 addEventListener('popstate', () => {
   const dedans = view === 'quiz' || view === 'result';
