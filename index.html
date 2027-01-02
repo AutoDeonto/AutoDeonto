@@ -462,7 +462,7 @@ const ARTICLES_PLUS = {
 };
 // ordre des boutons : hiérarchie des normes (lois et codes, puis décrets, puis RIN)
 const HIERARCHIE = ['loi du 31 décembre 1971', 'code pénal', 'code de commerce', 'décret du 27 novembre 1991', 'code de déontologie', 'décret du 14 août 2024', 'rin'];
-// ce que dit chaque article, par fiche : la fiche a alors un bouton par article au lieu d'un bouton par texte
+// ce que dit chaque article, par fiche : la fiche a alors un bouton par article décrit ici (un article cité mais non décrit n'a pas de bouton)
 const FAUTE = 'Toute faute, même hors de la profession, expose à une sanction disciplinaire';
 const OBJETS = {
   'Conscience': {
@@ -510,7 +510,6 @@ const OBJETS = {
     'code-commerce|R. 641-36': 'Actes de la profession confiés au représentant de l’ordre'},
   'Omission, suppléance et administration provisoire': {
     'loi-1971|20': 'Recours contre la décision d’omission',
-    'loi-1971|21': 'Litiges entre avocats tranchés par le bâtonnier',
     'loi-1971|22': 'Poursuites possibles contre un ancien avocat',
     'decret-1991|104': 'Cas d’omission obligatoire',
     'decret-1991|105': 'Cas d’omission facultative',
@@ -548,7 +547,6 @@ const EXTRAITS = {
     'code-commerce|L. 654-2': ["En cas d'ouverture", "2° "],
     'code-commerce|R. 641-36': ["Lorsque le débiteur exerce une profession libérale", "Ce représentant peut déléguer"]},
   'Omission, suppléance et administration provisoire': {
-    'loi-1971|21': ["Tout différend entre avocats", "La décision du bâtonnier peut"],
     'loi-1971|22': ["L'instance disciplinaire compétente"],
     'decret-2024-872|55': ["Si l'un des associés"],
     'decret-2024-872|119': ["Si l'un des associés"]}
@@ -575,7 +573,7 @@ function lireFiche(f) {
   const ordre = n => [...n].sort((a, b) => a.localeCompare(b, 'fr', {numeric: true}));
   const objets = OBJETS[f.nom], boutons = ([k, n]) => {
     const [id, suffixe] = TEXTE_LEXIQUE[k];
-    return objets ? ordre(n).map(x => lireHtml(id, [x], suffixe, '', objets[id + '|' + x])).join('') : lireHtml(id, ordre(n), suffixe);
+    return objets ? ordre(n).filter(x => objets[id + '|' + x]).map(x => lireHtml(id, [x], suffixe, '', objets[id + '|' + x])).join('') : lireHtml(id, ordre(n), suffixe);
   };
   return par.size ? `<div>${[...par].sort(([a], [b]) => HIERARCHIE.indexOf(a) - HIERARCHIE.indexOf(b)).map(boutons).join('')}</div>` : '';
 }
